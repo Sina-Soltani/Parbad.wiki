@@ -12,3 +12,9 @@ Parbad is an integrated online payment library which helps developers and site o
 * Created with modern and standard technologies
 * Supports ASP.NET WebForms, ASP.NET MVC and ASP.NET CORE
 
+# Topics
+
+* [Installation](https://github.com/Sina-Soltani/Parbad/wiki/Installation)
+* [Configuration](https://github.com/Sina-Soltani/Parbad/wiki/Configuration)
+* [Payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment)
+* [Virtual Gateway](https://github.com/Sina-Soltani/Parbad/wiki/Virtual-Gateway)
