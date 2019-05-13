@@ -6,8 +6,8 @@ Parbad is an integrated online payment library which helps developers and site o
 * Free and open source
 * Easy installation using Nuget
 * No need to add any web services or have any online payment systems knowledges
-* Supports most known Banks such as Mellat, Melli, Saman, Pasargad, Parsian, Iran Kish, Asan Pardakht
-* Virtual gateway for testing and developing your application
+* Supports most known Banks such as **Mellat**, **Melli**, **Saman**, **Pasargad**, **Parsian**, **Iran Kish**, **Asan Pardakht**
+* Virtual gateway for testing and developing your application.
 * Using Proxy
 * Created with modern and standard technologies
 * Supports ASP.NET WebForms, ASP.NET MVC and ASP.NET CORE
