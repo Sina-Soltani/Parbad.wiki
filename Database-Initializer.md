@@ -23,7 +23,7 @@ You yourself can also define how the database must be initialized like so:
 services.AddParbad()
            .ConfigureDatabase(builder =>
            {
-              // Choose your Entity Framework provider (SQL Server, MySql, Sqlite, etc.)
+              // Choose your database provider (SQL Server, MySql, Sqlite, etc.)
               builder.Use....
            })
            .ConfigureDatabaseInitializer(builder =>
