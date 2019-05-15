@@ -21,5 +21,5 @@ Install-Package Parbad.AspNetCore
 ```
 OR
 ```
-dotnet add package Parbad
+dotnet add package Parbad.AspNetCore
 ```
