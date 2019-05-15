@@ -8,7 +8,7 @@ services.AddParbad()
               // SQL Server
               builder.UseSqlServer("Connection String", options => options.UseParbadMigrations());
            })
-           .ConfigureDatabaseInitializers(builder =>
+           .ConfigureDatabaseInitializer(builder =>
            {
               builder.CreateAndMigrateDatabase();
            });
@@ -26,7 +26,7 @@ services.AddParbad()
               // Choose your Entity Framework provider (SQL Server, MySql, Sqlite, etc.)
               builder.Use....
            })
-           .ConfigureDatabaseInitializers(builder =>
+           .ConfigureDatabaseInitializer(builder =>
            {
               builder.UseInitializer(async context =>
               {
