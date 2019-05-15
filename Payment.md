@@ -1,4 +1,3 @@
-## Here you will learn how to:
 * Requesting a payment
 * Verifying a payment
 * Refunding a payment
