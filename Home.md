@@ -19,3 +19,4 @@ Parbad is an integrated online payment library which helps developers and site o
 * [Payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment)
 * [Invoice Builder](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder)
 * [Virtual Gateway](https://github.com/Sina-Soltani/Parbad/wiki/Virtual-Gateway)
+* [Database Initializer](https://github.com/Sina-Soltani/Parbad/wiki/Database-Initializer)
