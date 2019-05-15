@@ -1,12 +1,12 @@
 ## Here you will learn how to:
-* Request a payment
-* Verify a payment
-* Refund a payment
+* Requesting a payment
+* Verifying a payment
+* Refunding a payment
 
 Before starting, depends on your application choose either IOnlinePayment interface or StaticOnlinePayment class.
 [Learn more](https://github.com/Sina-Soltani/Parbad/wiki/Configuration)
 
-## Request a payment
+## Requesting a payment
 
 ```csharp
 var result = _onlinePayment.Request([Gateway], [Tracking Number], [Amount], [Verify URL]);
@@ -101,7 +101,7 @@ public async Task<IActionResult> Pay()
 }
 ```
 
-## Verify a payment
+## Verifying a payment
 When clients return from gateways, you need to check whether they have paid or not.
 
 ```csharp
@@ -138,7 +138,7 @@ public async Task<IActionResult> Verify()
 }
 ```
 
-## Refund a payment
+## Refunding a payment
 
 ```csharp
 // کد رهگیری صورت حساب مورد نظر
