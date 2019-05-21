@@ -248,7 +248,7 @@ Done.
 
 ## Dynamic Configuration using a JSON file
 
-inside your JSON configuration file define the configuration for the gateway that you want like so:
+Inside your JSON configuration file define the configuration for the gateway that you want like so:
 
 ```
 "Mellat": {
