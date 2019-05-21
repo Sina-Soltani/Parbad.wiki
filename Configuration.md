@@ -5,6 +5,13 @@ Here you will learn how to configure Gateways, HttpContext and Database.
 * Using other Dependency Injection libraries (such as Autofac)
 * Using no Dependency Injection
 
+***
+### Note:
+Parbad database is **ONLY** for **INTERNAL OPERATIONS**.
+You will get the important information (such as Tracking Number, Amount, Transaction Code) when you request a payment or verify a requested payment.
+
+***
+
 ## Using Microsoft Dependency Injection (ASP.NET CORE)
 **Startup.cs** file
 
