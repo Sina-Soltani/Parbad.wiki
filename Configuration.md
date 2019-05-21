@@ -190,3 +190,77 @@ public void Configuration(IAppBuilder app)
 }
 ```
 You can now use **StaticOnlinePayment** class wherever you need.
+
+# Configuring the gateways dynamically
+
+Dynamic configuration gives you an option to configure the gateways dynamically. For example using your database or a JSON file.
+
+### Defining a custom provider
+
+Here we define a dynamic gateway options provider for Mellat Gateway:
+
+```csharp
+public class MellatOptionsProvider : IParbadOptionsProvider<MellatGatewayOptions>
+{
+    private readonly IMySettingsService _settingsService;
+
+    public MellatOptionsProvider(IMySettingsService settingsService)
+    {
+        _settingsService = settingsService;
+    }
+
+    public void Provide(MellatGatewayOptions options)
+    {
+        var settings = _settingsService.GetSettings();
+
+        options.TerminalId = settings.TerminalId;
+        options.UserName = settings.UserName;
+        options.UserPassword = settings.UserPassword;
+    }
+}
+```
+
+As you see, you can also use Dependency Injection and inject the services that you need inside the provider.
+Note: The injected services must be registered before using your dependency injection. Otherwise Parbad cannot create the provider.
+
+### Set the provider
+
+Now it's time to set your dynamic provider as the default provider.
+
+```csharp
+services.AddParbad()
+        .ConfigureGateways(gateways =>
+        {
+            gateways
+                .AddMellat()
+                .WithOptionsProvider<MellatOptionsProvider>(ServiceLifetime.Transient);
+        });
+```
+
+Done.
+
+## Dynamic Configuration using a JSON file
+
+inside your JSON configuration file define the configuration for the gateway that you want like so:
+
+```
+"Mellat": {
+    "TerminalId": 123,
+    "UserName": "MyUsername",
+    "UserPassword": "MyPassword"
+}
+```
+
+Then let Parbad know about your JSON configuration like so:
+
+```csharp
+services.AddParbad()
+        .ConfigureGateways(gateways =>
+        {
+            gateways
+                .AddMellat()
+                .WithConfiguration(IConfiguration.GetSection("Mellat");
+        });
+```
+
+Done.
