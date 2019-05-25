@@ -1,8 +1,3 @@
-## Install Parbad
-```
-Install-Package Parbad
-```
-
 ## ASP.NET WebForms
 ```
 Install-Package Parbad.Owin
