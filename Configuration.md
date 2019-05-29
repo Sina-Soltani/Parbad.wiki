@@ -177,7 +177,7 @@ See also: [Requesting a payment using an account]()
 # HttpContext
 
 Parbad uses HttpContext for communicating with gateway.
-See also the [Installation]() page.
+See also the [Installation](https://github.com/Sina-Soltani/Parbad/wiki/Installation) page.
 
 ### ASP.NET WebForms & ASP.NET MVC
 ```csharp
