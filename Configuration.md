@@ -1,18 +1,20 @@
 # How to configure Parbad?
 
-1. [General Configuration]()
-   * [Using Microsoft Dependency Injection (such as ASP.NET CORE)]()
-   * [Using a Dependency Injection library (such as Autofac)]()
-   * [Using no Dependency Injection]()
-2. [Gateways]()
-   * [Adding an account]()
-   * [Adding an account using IConfiguration (such as JSON files)]()
-   * [Adding an account using a source (such as Database)]()
-   * [Adding multiple accounts]()
-3. [HttpContext]()
-   * [ASP.NET WebForms & ASP.NET MVC]()
-   * [ASP.NET CORE]()
-4. [Database]()
+1. [General Configuration](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/_edit#general-configuration)
+   * [Using Microsoft Dependency Injection (such as ASP.NET CORE)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/_edit#using-microsoft-dependency-injection-such-as-aspnet-core)
+   * [Using a Dependency Injection library (such as Autofac)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/_edit#using-a-dependency-injection-library-such-as-autofac)
+   * [Using no Dependency Injection](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/_edit#using-no-dependency-injection)
+2. [Gateways](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/_edit#gateways)
+   * [Adding an account](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/_edit#adding-an-account)
+   * [Adding an account using IConfiguration (such as JSON files)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/_edit#adding-an-account-using-iconfiguration-such-as-json-files)
+   * [Adding an account using a source (such as Database)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/_edit#adding-an-account-using-a-source-such-as-db)
+   * [Adding multiple accounts](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/_edit#adding-multiple-accounts)
+3. [HttpContext](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/_edit#httpcontext)
+   * [ASP.NET WebForms & ASP.NET MVC](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/_edit#aspnet-webforms--aspnet-mvc)
+   * [ASP.NET CORE](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/_edit#aspnet-core)
+4. [Database](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/_edit#database)
+   * [Choosing a database provider](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/_edit#choosing-a-database-provider)
+   * [Database Initializer](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/_edit#database-initializer)
 
 # General Configuration
 
@@ -198,6 +200,7 @@ Parbad uses the EnityFramework CORE for saving/loading the payment information.
 Parbad database is **ONLY** for **INTERNAL OPERATIONS**.
 You will get the important information (such as Tracking Number, Amount, Transaction Code) when you request a payment or verify a requested payment using the **Result** objects. You don't need to know about this database or merge it with your own db.
 
+### Choosing a database provider
 ```csharp
 .ConfigureDatabase(builder =>
 {
