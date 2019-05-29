@@ -1,6 +1,6 @@
-* Requesting a payment
-* Verifying a payment
-* Refunding a payment
+* [Requesting a payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment/#requesting-a-payment)
+* [Verifying a payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment/#verifying-a-payment)
+* [Refunding a payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment/#refunding-a-payment)
 
 Before starting, depends on your application choose either IOnlinePayment interface or StaticOnlinePayment class.
 [Learn more](https://github.com/Sina-Soltani/Parbad/wiki/Configuration)
@@ -124,7 +124,7 @@ public async Task<IActionResult> Verify()
         }
     });
 
-    if(result.IsSucceed)
+    if (result.IsSucceed)
     {
         // پرداخت موفقیت آمیز بوده است. کد تراکنش بانکی را در پایگاه داده خود ذخیره کنید
         var transactionCode = result.TransactionCode; // کد تراکنش بانکی
