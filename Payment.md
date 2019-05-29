@@ -15,6 +15,8 @@ var result = _onlinePayment.Request([Gateway], [Tracking Number], [Amount], [Ver
 * Amount: The amount that must be paid.
 * Verify URL: An address in your website. Gateways redirect the clients to this URL for verifying the payment.
 
+See also: The [Invoice Builder](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder).
+
 ### Samples:
 
 ### ASP.NET WebForms
