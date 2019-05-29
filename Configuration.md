@@ -172,7 +172,7 @@ Note: The injected services must be registered using your dependency injection b
         });
 })
 ```
-See also: [Requesting a payment using an account]()
+See also: [Requesting a payment using an account](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder#using-an-specific-account-for-payment)
 
 # HttpContext
 
