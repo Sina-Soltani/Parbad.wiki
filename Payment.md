@@ -3,7 +3,7 @@
 * [Refunding a payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment/#refunding-a-payment)
 
 Before starting, depends on your application choose either IOnlinePayment interface or StaticOnlinePayment class.
-[Learn more](https://github.com/Sina-Soltani/Parbad/wiki/Configuration)
+[Learn more](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/#general-configuration)
 
 ## Requesting a payment
 
