@@ -1,18 +1,22 @@
 # How to configure Parbad?
-Here you will learn how to configure Gateways, HttpContext and Database.
 
-* Using Microsoft Dependency Injection (ASP.NET CORE)
-* Using other Dependency Injection libraries (such as Autofac)
-* Using no Dependency Injection
+1. [General Configuration]()
+   * [Using Microsoft Dependency Injection (such as ASP.NET CORE)]()
+   * [Using a Dependency Injection library (such as Autofac)]()
+   * [Using no Dependency Injection]()
+2. [Gateways]()
+   * [Adding an account]()
+   * [Adding an account using IConfiguration (such as JSON files)]()
+   * [Adding an account using a source (such as Database)]()
+   * [Adding multiple accounts]()
+3. [HttpContext]()
+   * [ASP.NET WebForms & ASP.NET MVC]()
+   * [ASP.NET CORE]()
+4. [Database]()
 
-***
-### Note:
-Parbad database is **ONLY** for **INTERNAL OPERATIONS**.
-You will get the important information (such as Tracking Number, Amount, Transaction Code) when you request a payment or verify a requested payment.
+# General Configuration
 
-***
-
-## Using Microsoft Dependency Injection (ASP.NET CORE)
+### Using Microsoft Dependency Injection (such as ASP.NET CORE)
 **Startup.cs** file
 
 ```csharp
@@ -21,235 +25,71 @@ public void ConfigureServices(IServiceCollection services)
    services.AddMvc();
 
    services.AddParbad()
-           .ConfigureGateways(gateways =>
-           {
-              gateways
-                   .AddMellat()
-                   .WithOptions(options =>
-                   {
-                      options.TerminalId = 123;
-                      options.UserName = "MyId";
-                      options.UserPassword = "MyPassword";
-                   });
-
-              gateways
-                   .AddParbadVirtual()
-                   .WithOptions(options => options.GatewayPath = "/MyVirtualGateway");
-           })
-           .ConfigureHttpContext(builder => builder.UseDefaultAspNetCore())
-           .ConfigureDatabase(builder =>
-           {
-              // In-Memory (For testing and development only)
-              builder.UseInMemoryDatabase("MyDatabase");
-
-              // SQL Server
-              //builder.UseSqlServer("Connection String", options => options.UseParbadMigrations());
-
-              // MySQL
-              //builder.UseMySQL("Connection String", options => options.UseParbadMigrations());
-
-              // Sqlite
-              //builder.UseSqlite("Connection String");
-           })
-           .ConfigureDatabaseInitializers(builder =>
-           {
-              // For In-Memory
-              builder.CreateDatabase();
-
-              // (SQL Server, MySQL, etc.)
-              //builder.CreateAndMigrateDatabase();
-
-              // (Sqlite, etc.)
-              //builder.DeleteAndCreateDatabase();
-
-              // Define a custom database initializer
-              //builder.UseInitializer(async context =>
-              //{
-              //    await context.Database.EnsureDeletedAsync();
-              //    await context.Database.EnsureCreatedAsync();
-              //    await context.Database.MigrateAsync();
-              //});
-           });
+         //.configuration...
+         //.configuration...
+         //.configuration...
 }
 ```
 So you can inject the **IOnlinePayment** interface wherever you need.
 
-## Using other Dependency Injection libraries (such as Autofac)
+### Using a Dependency Injection library (such as Autofac)
 **Startup.cs** file
 
 ```csharp
 public void Configuration(IAppBuilder app)
 {
    var parbadBuilder = ParbadBuilder.CreateDefaultBuilder()
-           .ConfigureGateways(gateways =>
-           {
-              gateways
-                   .AddMellat()
-                   .WithOptions(options =>
-                   {
-                      options.TerminalId = 123;
-                      options.UserName = "MyId";
-                      options.UserPassword = "MyPassword";
-                   });
+                                  //.configuration...
+                                  //.configuration...
+                                  //.configuration...
 
-              gateways
-                   .AddParbadVirtual()
-                   .WithOptions(options => options.GatewayPath = "/MyVirtualGateway");
-           })
-           .ConfigureHttpContext(builder => builder.UseOwinFromCurrentHttpContext())
-           .ConfigureDatabase(builder =>
-           {
-              // In-Memory (For testing and development only)
-              builder.UseInMemoryDatabase("MyDatabase");
-
-              // SQL Server
-              //builder.UseSqlServer("Connection String", options => options.UseParbadMigrations());
-
-              // MySQL
-              //builder.UseMySQL("Connection String", options => options.UseParbadMigrations());
-
-              // Sqlite
-              //builder.UseSqlite("Connection String");
-           })
-           .ConfigureDatabaseInitializers(builder =>
-           {
-              // For In-Memory
-              builder.CreateDatabase();
-
-              // (SQL Server, MySQL, etc.)
-              //builder.CreateAndMigrateDatabase();
-
-              // (Sqlite, etc.)
-              //builder.DeleteAndCreateDatabase();
-
-              // Define a custom database initializer
-              //builder.UseInitializer(async context =>
-              //{
-              //    await context.Database.EnsureDeletedAsync();
-              //    await context.Database.EnsureCreatedAsync();
-              //    await context.Database.MigrateAsync();
-              //});
-           });
-
-   // Register Parbad using Autofac.
+   // Register Parbad using Autofac or any other DI libraries.
    containerBuilder.Populate(parbadBuilder.Services);
 }
 ```
 So you can inject the **IOnlinePayment** interface wherever you need.
 
-## Using no Dependency Injection
+### Using no Dependency Injection
 **Startup.cs** file
 
 ```csharp
 public void Configuration(IAppBuilder app)
 {
    var parbadBuilder = ParbadBuilder.CreateDefaultBuilder()
-           .ConfigureGateways(gateways =>
-           {
-              gateways
-                   .AddMellat()
-                   .WithOptions(options =>
-                   {
-                      options.TerminalId = 123;
-                      options.UserName = "MyId";
-                      options.UserPassword = "MyPassword";
-                   });
-
-              gateways
-                   .AddParbadVirtual()
-                   .WithOptions(options => options.GatewayPath = "/MyVirtualGateway");
-           })
-           .ConfigureHttpContext(builder => builder.UseOwinFromCurrentHttpContext())
-           .ConfigureDatabase(builder =>
-           {
-              // In-Memory (For testing and development only)
-              builder.UseInMemoryDatabase("MyDatabase");
-
-              // SQL Server
-              //builder.UseSqlServer("Connection String", options => options.UseParbadMigrations());
-
-              // MySQL
-              //builder.UseMySQL("Connection String", options => options.UseParbadMigrations());
-
-              // Sqlite
-              //builder.UseSqlite("Connection String");
-           })
-           .ConfigureDatabaseInitializers(builder =>
-           {
-              // For In-Memory
-              builder.CreateDatabase();
-
-              // (SQL Server, MySQL, etc.)
-              //builder.CreateAndMigrateDatabase();
-
-              // (Sqlite, etc.)
-              //builder.DeleteAndCreateDatabase();
-
-              // Define a custom database initializer
-              //builder.UseInitializer(async context =>
-              //{
-              //    await context.Database.EnsureDeletedAsync();
-              //    await context.Database.EnsureCreatedAsync();
-              //    await context.Database.MigrateAsync();
-              //});
-           })
-           .Build(); // Important for using the static class (StaticOnlinePayment)
+                                  //.configuration...
+                                  //.configuration...
+                                  //.configuration...
+                                    .Build();
 }
 ```
-You can now use **StaticOnlinePayment** class wherever you need.
+Note: It's important to call the **Build** method for using the static class **StaticOnlinePayment**.
+You can now use the StaticOnlinePayment class wherever you need.
 
-# Configuring the gateways dynamically
+# Gateways
 
-Dynamic configuration gives you an option to configure the gateways dynamically. For example using your database or a JSON file.
-
-### Defining a custom provider
-
-Here we define a dynamic gateway options provider for Mellat Gateway:
+### Adding an account
+First you need to add a gateway and then you can define the accounts of that gateway like so:
 
 ```csharp
-public class MellatOptionsProvider : IParbadOptionsProvider<MellatGatewayOptions>
+.ConfigureGateways(gateways =>
 {
-    private readonly IMySettingsService _settingsService;
-
-    public MellatOptionsProvider(IMySettingsService settingsService)
-    {
-        _settingsService = settingsService;
-    }
-
-    public void Provide(MellatGatewayOptions options)
-    {
-        var settings = _settingsService.GetSettings();
-
-        options.TerminalId = settings.TerminalId;
-        options.UserName = settings.UserName;
-        options.UserPassword = settings.UserPassword;
-    }
-}
-```
-
-As you see, you can also use Dependency Injection and inject the services that you need inside the provider.
-Note: The injected services must be registered before using your dependency injection. Otherwise Parbad cannot create the provider.
-
-### Set the provider
-
-Now it's time to set your dynamic provider as the default provider.
-
-```csharp
-services.AddParbad()
-        .ConfigureGateways(gateways =>
+   gateways
+        .AddMellat()
+        .WithAccounts(accounts =>
         {
-            gateways
-                .AddMellat()
-                .WithOptionsProvider<MellatOptionsProvider>(ServiceLifetime.Transient);
+           accounts.AddInMemory(account =>
+           {
+              account.TerminalId = 123;
+              account.UserName = "MyId";
+              account.UserPassword = "MyPassword";
+           });
         });
+})
 ```
 
-Done.
+### Adding an account using IConfiguration (such as JSON files)
 
-## Dynamic Configuration using a JSON file
-
-Inside your JSON configuration file define the configuration for the gateway that you want like so:
-
+A sample JSON file is something like this:
 ```
 "Mellat": {
     "TerminalId": 123,
@@ -258,16 +98,148 @@ Inside your JSON configuration file define the configuration for the gateway tha
 }
 ```
 
-Then let Parbad know about your JSON configuration like so:
-
+And use it like so:
 ```csharp
-services.AddParbad()
-        .ConfigureGateways(gateways =>
+.ConfigureGateways(gateways =>
+{
+   gateways
+        .AddMellat()
+        .WithAccounts(accounts =>
         {
-            gateways
-                .AddMellat()
-                .WithConfiguration(IConfiguration.GetSection("Mellat");
+           accounts.AddFromConfiguration(Configuration.GetSection("Section Name"));
         });
+})
 ```
 
-Done.
+### Adding an account using a source (such as DB)
+If you have to define the accounts using a source such as database or a service, you need to define a custom source and then add the accounts inside your source.
+
+This is an example of adding Mellat Gateway accounts using a service.
+```csharp
+public class MellatAccountSource : IGatewayAccountSource<MellatGatewayAccount>
+{
+    private readonly IMySettingsService _settingsService;
+
+    public MellatAccountSource(IMySettingsService settingsService)
+    {
+        _settingsService = settingsService;
+    }
+
+    public async Task AddAccountsAsync(IGatewayAccountCollection<MellatGatewayAccount> accounts)
+    {
+        var mellatAccountSettings = _settingsService.GetSettings();
+
+        accounts.Add(mellatAccountSettings);
+    }
+}
+```
+
+Then all you need to do is to tell Parbad about your custom source like so:
+```csharp
+.ConfigureGateways(gateways =>
+{
+   gateways
+        .AddMellat()
+        .WithAccounts(accounts =>
+        {
+           accounts.Add<MellatAccountSource>(ServiceLifetime.Transient);
+        });
+})
+```
+Note: As you see, you can also use Dependency Injection and inject the services that you need inside your source.
+
+Note: The injected services must be registered using your dependency injection before. Otherwise Parbad cannot create the source.
+
+### Adding multiple accounts
+```csharp
+.ConfigureGateways(gateways =>
+{
+   gateways
+        .AddMellat()
+        .WithAccounts(accounts =>
+        {
+           accounts.AddInMemory(account =>
+           {
+              account.Name = "Account 1";
+              // other settings
+           });
+
+           accounts.AddInMemory(account =>
+           {
+              account.Name = "Account 2";
+              // other settings
+           });
+        });
+})
+```
+See also: [Requesting a payment using an account]()
+
+# HttpContext
+
+Parbad uses HttpContext for communicating with gateway.
+See also the [Installation]() page.
+
+### ASP.NET WebForms & ASP.NET MVC
+```csharp
+.ConfigureHttpContext(builder => builder.UseOwinFromCurrentHttpContext())
+```
+Note: The method _builder.UseOwin_ has already other overloads that you can use.
+
+### ASP.NET CORE
+```csharp
+.ConfigureHttpContext(builder => builder.UseDefaultAspNetCore())
+```
+
+# Database
+
+Parbad uses the EnityFramework CORE for saving/loading the payment information.
+
+**Note:**
+Parbad database is **ONLY** for **INTERNAL OPERATIONS**.
+You will get the important information (such as Tracking Number, Amount, Transaction Code) when you request a payment or verify a requested payment using the **Result** objects. You don't need to know about this database or merge it with your own db.
+
+```csharp
+.ConfigureDatabase(builder =>
+{
+   // In-Memory (For testing and development only)
+   builder.UseInMemoryDatabase("MyDatabase");
+
+   // SQL Server
+   builder.UseSqlServer("Connection String", options => options.UseParbadMigrations());
+
+   // MySQL
+   builder.UseMySQL("Connection String", options => options.UseParbadMigrations());
+
+   // Sqlite
+   builder.UseSqlite("Connection String");
+})
+```
+Note: The method _options.UseParbadMigrations()_ equals to this method:
+```csharp
+options.MigrationsAssembly("Parbad")
+```
+
+### Database Initializer
+Database Initializer can be used for creating, deleting, migrating and seeding the database.
+You can decide how the database must be initialized by using one or multiple Database Initializer.
+```csharp
+.ConfigureDatabaseInitializers(builder =>
+{
+   // For creating
+   builder.CreateDatabase();
+
+   // For creating and migrating
+   builder.CreateAndMigrateDatabase();
+
+   // For deleting and recreating
+   builder.DeleteAndCreateDatabase();
+
+   // Define a custom database initializer
+   builder.UseInitializer(async context =>
+   {
+      await context.Database.EnsureDeletedAsync();
+      await context.Database.EnsureCreatedAsync();
+      await context.Database.MigrateAsync();
+   });
+})
+```
