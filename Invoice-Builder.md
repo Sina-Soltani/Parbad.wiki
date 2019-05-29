@@ -1,10 +1,16 @@
 Invoice Builder helps you to create and customize an invoice.
 
+* [Requesting a payment](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder/#requesting-a-payment)
+* [Using Auto Increment Tracking Number](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder/#using-auto-increment-tracking-number)
+* [Using Auto Random Tracking Number](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder/#using-auto-random-tracking-number)
+* [Using an specific account for payment](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder/#using-an-specific-account-for-payment)
+
+### Requesting a payment
+
 A simple payment request is something like:
 ```csharp
 var result = _onlinePayment.Request(Gateways.Mellat, 123, 25000, "http://www.mywebsite.com/foo/bar/");
 ```
-
 You can make the same request by using the Invoice Builder like so:
 ```csharp
 var result = _onlinePayment.Request(invoice =>
@@ -17,8 +23,6 @@ var result = _onlinePayment.Request(invoice =>
 });
 ```
 
-## Generating the Tracking Number automatically
-
 ### Using Auto Increment Tracking Number
 
 ```csharp
@@ -26,12 +30,8 @@ var result = _onlinePayment.Request(invoice =>
 {
     invoice
           .UseAutoIncrementTrackingNumber()
-          .SetAmount(25000)
-          .SetCallbackUrl("http://www.mywebsite.com/foo/bar/")
-          .UseGateway(Gateways.Mellat);
 });
 ```
-
 It generates automatically a new tracking number which is one unit greater than the latest number.
 
 ### Using Auto Random Tracking Number
@@ -40,10 +40,15 @@ var result = _onlinePayment.Request(invoice =>
 {
     invoice
           .UseAutoRandomTrackingNumber()
-          .SetAmount(25000)
-          .SetCallbackUrl("http://www.mywebsite.com/foo/bar/")
-          .UseGateway(Gateways.Mellat);
 });
 ```
-
 It generates automatically a new tracking number which is an Int64 number.
+
+### Using an specific account for payment
+```csharp
+var result = _onlinePayment.Request(invoice =>
+{
+    invoice
+          .UseAccount("Account 1");
+});
+```
