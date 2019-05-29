@@ -2,6 +2,10 @@
 ```
 Install-Package Parbad
 ```
+OR
+```
+dotnet add package Parbad
+```
 
 ## ASP.NET WebForms
 ```
