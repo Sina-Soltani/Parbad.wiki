@@ -1,5 +1,3 @@
-# How to configure Parbad?
-
 1. [General Configuration](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/_edit#general-configuration)
    * [Using Microsoft Dependency Injection (such as ASP.NET CORE)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/_edit#using-microsoft-dependency-injection-such-as-aspnet-core)
    * [Using a Dependency Injection library (such as Autofac)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/_edit#using-a-dependency-injection-library-such-as-autofac)
