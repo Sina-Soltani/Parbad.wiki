@@ -1,9 +1,9 @@
-* [Requesting a payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment/#requesting-a-payment)
-* [Verifying a payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment/#verifying-a-payment)
-* [Refunding a payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment/#refunding-a-payment)
+* [Requesting a payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment#requesting-a-payment)
+* [Verifying a payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment#verifying-a-payment)
+* [Refunding a payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment#refunding-a-payment)
 
 Before starting, depends on your application choose either IOnlinePayment interface or StaticOnlinePayment class.
-[Learn more](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/#general-configuration)
+[Learn more](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#general-configuration)
 
 ## Requesting a payment
 
