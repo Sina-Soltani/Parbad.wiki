@@ -1,8 +1,8 @@
 Invoice Builder helps you to create and customize an invoice.
 
-* [Requesting a payment](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder/#requesting-a-payment)
-* [Using Auto Increment Tracking Number](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder/#using-auto-increment-tracking-number)
-* [Using Auto Random Tracking Number](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder/#using-auto-random-tracking-number)
+* [Requesting a payment](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder#requesting-a-payment)
+* [Using Auto Increment Tracking Number](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder#using-auto-increment-tracking-number)
+* [Using Auto Random Tracking Number](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder#using-auto-random-tracking-number)
 * [Requesting a payment with a specific account](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder#requesting-a-payment-with-a-specific-account)
 
 ### Requesting a payment
@@ -52,3 +52,4 @@ var result = _onlinePayment.Request(invoice =>
           .UseAccount("Account 1");
 });
 ```
+See also [Adding multiple accounts](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#adding-multiple-accounts)
