@@ -10,7 +10,7 @@
 3. [HttpContext](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#httpcontext)
    * [ASP.NET WebForms & ASP.NET MVC](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#aspnet-webforms--aspnet-mvc)
    * [ASP.NET CORE](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#aspnet-core)
-4. [Database](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/database)
+4. [Database](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#database)
    * [Choosing a database provider](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#choosing-a-database-provider)
    * [Database Initializer](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#database-initializer)
 
