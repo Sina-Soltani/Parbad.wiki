@@ -14,4 +14,4 @@ var result = await _onlinePayment.RequestAsync(invoice =>
 });
 ```
 
-The total amount of added accounts must be equal to the invoice amount.
+**Note**: Maximum 10 accounts can be added.
