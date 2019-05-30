@@ -1,18 +1,18 @@
-1. [General Configuration](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/#general-configuration)
-   * [Using Microsoft Dependency Injection (such as ASP.NET CORE)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/#using-microsoft-dependency-injection-such-as-aspnet-core)
-   * [Using a Dependency Injection library (such as Autofac)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/#using-a-dependency-injection-library-such-as-autofac)
-   * [Using no Dependency Injection](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/#using-no-dependency-injection)
-2. [Gateways](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/#gateways)
-   * [Adding an account](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/#adding-an-account)
-   * [Adding an account using IConfiguration (such as JSON files)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/#adding-an-account-using-iconfiguration-such-as-json-files)
-   * [Adding an account using a source (such as Database)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/#adding-an-account-using-a-source-such-as-db)
-   * [Adding multiple accounts](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/#adding-multiple-accounts)
-3. [HttpContext](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/#httpcontext)
-   * [ASP.NET WebForms & ASP.NET MVC](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/#aspnet-webforms--aspnet-mvc)
-   * [ASP.NET CORE](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/#aspnet-core)
-4. [Database](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/#database)
-   * [Choosing a database provider](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/#choosing-a-database-provider)
-   * [Database Initializer](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/#database-initializer)
+1. [General Configuration](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/general-configuration)
+   * [Using Microsoft Dependency Injection (such as ASP.NET CORE)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/using-microsoft-dependency-injection-such-as-aspnet-core)
+   * [Using a Dependency Injection library (such as Autofac)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/using-a-dependency-injection-library-such-as-autofac)
+   * [Using no Dependency Injection](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/using-no-dependency-injection)
+2. [Gateways](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/gateways)
+   * [Adding an account](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/adding-an-account)
+   * [Adding an account using IConfiguration (such as JSON files)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/adding-an-account-using-iconfiguration-such-as-json-files)
+   * [Adding an account using a source (such as Database)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/adding-an-account-using-a-source-such-as-db)
+   * [Adding multiple accounts](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/adding-multiple-accounts)
+3. [HttpContext](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/httpcontext)
+   * [ASP.NET WebForms & ASP.NET MVC](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/aspnet-webforms--aspnet-mvc)
+   * [ASP.NET CORE](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/aspnet-core)
+4. [Database](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/database)
+   * [Choosing a database provider](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/choosing-a-database-provider)
+   * [Database Initializer](https://github.com/Sina-Soltani/Parbad/wiki/Configuration/database-initializer)
 
 # General Configuration
 
@@ -195,7 +195,7 @@ Note: The method _builder.UseOwin_ has already other overloads that you can use.
 Parbad uses the EnityFramework CORE for saving/loading the payment information.
 
 **Note:**
-Parbad database is **ONLY** for **INTERNAL OPERATIONS**.
+Parbad database is **ONLY** for internal operations** like saving and loading the payment information.
 You will get the important information (such as Tracking Number, Amount, Transaction Code) when you request a payment or verify a requested payment using the **Result** objects. You don't need to know about this database or merge it with your own db.
 
 ### Choosing a database provider
