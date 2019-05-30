@@ -3,7 +3,7 @@ Invoice Builder helps you to create and customize an invoice.
 * [Requesting a payment](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder/#requesting-a-payment)
 * [Using Auto Increment Tracking Number](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder/#using-auto-increment-tracking-number)
 * [Using Auto Random Tracking Number](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder/#using-auto-random-tracking-number)
-* [Using an specific account for payment](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder/#using-a-specific-account-for-payment)
+* [Requesting a payment with a specific account](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder/#using-a-specific-account-for-payment)
 
 ### Requesting a payment
 
@@ -44,7 +44,7 @@ var result = _onlinePayment.Request(invoice =>
 ```
 It generates automatically a new tracking number which is an Int64 number.
 
-### Using a specific account for payment
+### Requesting a payment with a specific account
 ```csharp
 var result = _onlinePayment.Request(invoice =>
 {
