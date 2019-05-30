@@ -44,7 +44,7 @@ var result = _onlinePayment.Request(invoice =>
 ```
 It generates automatically a new tracking number which is an Int64 number.
 
-### Using an specific account for payment
+### Using a specific account for payment
 ```csharp
 var result = _onlinePayment.Request(invoice =>
 {
