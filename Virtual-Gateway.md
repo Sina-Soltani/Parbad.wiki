@@ -13,8 +13,9 @@ To use the Virtual Gateway, first you need to configure it.
                    .WithOptions(options => options.GatewayPath = "/MyVirtualGateway");
            })
 ```
+**Note**: Make sure that the GatewayPath starts with a "/".
 
-Then register the gateway middleware.
+Then register the virtual gateway middleware.
 
 ### ASP.NET WebForms
 **Startup.cs** file
