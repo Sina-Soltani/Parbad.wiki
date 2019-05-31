@@ -176,7 +176,7 @@ See also: [Requesting a payment with a specific account](https://github.com/Sina
 
 # HttpContext
 
-Parbad uses HttpContext for communicating with gateway.
+Parbad uses HttpContext for communicating with gateways.
 See also the [Installation](https://github.com/Sina-Soltani/Parbad/wiki/Installation) page.
 
 ### ASP.NET WebForms & ASP.NET MVC
