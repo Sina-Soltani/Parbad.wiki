@@ -112,7 +112,7 @@ And use it like so:
 ```
 
 ### Adding an account using a source (such as database)
-If you have to define the accounts using a source such as database or a service, you need to define a custom source and then add the accounts inside your source.
+For adding the accounts using a source such as database or a service, you need to define a custom source and then add the accounts inside the source.
 
 This is an example of adding Mellat Gateway accounts using a service.
 ```csharp
