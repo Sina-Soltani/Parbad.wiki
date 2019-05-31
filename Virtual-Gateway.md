@@ -13,7 +13,7 @@ To use the Virtual Gateway, first you need to configure it.
                    .WithOptions(options => options.GatewayPath = "/MyVirtualGateway");
            })
 ```
-**Note**: Make sure that the GatewayPath starts with a "/".
+**Note**: Make sure that the _GatewayPath_ starts with a "/".
 
 Then register the virtual gateway middleware.
 
