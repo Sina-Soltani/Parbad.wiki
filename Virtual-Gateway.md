@@ -76,5 +76,4 @@ var result = _onlinePayment.Request(Gateways.ParbadVirtualGateway, 123, 25000, "
 
 Parbad will redirect the client to Virtual Gateway:
 
-
-![Virtual Gateway](https://raw.githubusercontent.com/Sina-Soltani/Parbad/2.1.0/images/ParbadVirtualGateway.v2.png)
+![Virtual Gateway](https://github.com/Sina-Soltani/Parbad/blob/master/images/ParbadVirtualGateway.v2.png)
