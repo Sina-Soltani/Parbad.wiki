@@ -3,7 +3,7 @@
 ### Cumulative Dynamic Payment Request
 
 ```csharp
-var result = await _onlinePayment.RequestAsync(invoice =>
+var result = _onlinePayment.Request(invoice =>
 {
    invoice
        //other info...
