@@ -195,7 +195,7 @@ Note: The method _builder.UseOwin_ has already other overloads that you can use.
 Parbad uses the EnityFramework CORE for saving/loading the payment information.
 
 **Note:**
-Parbad database is **ONLY** for internal operations** like saving and loading the payment information.
+Parbad database is **ONLY for internal operations** like saving and loading the payment information.
 You will get the important information (such as Tracking Number, Amount, Transaction Code) when you request a payment or verify a requested payment using the **Result** objects. You don't need to know about this database or merge it with your own db.
 
 ### Choosing a database provider
