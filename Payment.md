@@ -145,5 +145,5 @@ public async Task<IActionResult> Verify()
 // کد رهگیری صورت حساب مورد نظر
 var trackingNumber = 123;
 
-var result = await _onlinePayment.RefundCompletelyAsync(trackingNumber);
+var result = _onlinePayment.RefundCompletely(trackingNumber);
 ```
