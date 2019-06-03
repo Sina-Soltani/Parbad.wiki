@@ -1,5 +1,3 @@
-# Mellat Gateway extra functions
-
 ### Cumulative Dynamic Payment Request
 
 ```csharp
