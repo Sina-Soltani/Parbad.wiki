@@ -1,6 +1,7 @@
 Virtual Gateway is a very simple simulated gateway which lets you to pay or cancel a payment.
 In another word, you don't need to have a real bank account to test your application.
 
+![Virtual Gateway](https://github.com/Sina-Soltani/Parbad/blob/master/images/ParbadVirtualGateway.v2.png)
 
 To use the Virtual Gateway, first you need to configure it.
 
@@ -73,7 +74,4 @@ public void Configure(IApplicationBuilder app, IHostingEnvironment env)
 var result = _onlinePayment.Request(Gateways.ParbadVirtualGateway, 123, 25000, "http://www.mywebsite.com/foo/bar/");
 ```
 
-
-Parbad will redirect the client to Virtual Gateway:
-
-![Virtual Gateway](https://github.com/Sina-Soltani/Parbad/blob/master/images/ParbadVirtualGateway.v2.png)
+Parbad will redirect the client to Virtual Gateway.
