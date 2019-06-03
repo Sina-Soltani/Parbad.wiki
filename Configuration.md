@@ -215,7 +215,7 @@ You will get the important information (such as Tracking Number, Amount, Transac
    builder.UseSqlite("Connection String");
 })
 ```
-Note: The method _options.UseParbadMigrations()_ equals to this method:
+Note: The method _options.UseParbadMigrations()_ equals to:
 ```csharp
 options.MigrationsAssembly("Parbad")
 ```
