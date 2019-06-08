@@ -68,7 +68,7 @@ You can now use the StaticOnlinePayment class wherever you need.
 # Gateways
 
 ### Adding an account
-First you need to add a gateway and then you can define the accounts of that gateway like so:
+First you need to add a gateway and then you can define the accounts of that gateway as follows:
 
 ```csharp
 .ConfigureGateways(gateways =>
@@ -98,7 +98,7 @@ A sample JSON file is something like this:
 }
 ```
 
-And use it like so:
+And use it as follows:
 ```csharp
 .ConfigureGateways(gateways =>
 {
@@ -134,7 +134,7 @@ public class MellatAccountSource : IGatewayAccountSource<MellatGatewayAccount>
 }
 ```
 
-Then all you need to do is to tell Parbad about your custom source like so:
+Then all you need to do is to tell Parbad about your custom source as follows:
 ```csharp
 .ConfigureGateways(gateways =>
 {
