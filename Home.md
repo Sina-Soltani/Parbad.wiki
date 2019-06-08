@@ -1,9 +1,9 @@
-Parbad is an integrated online payment library which helps developers and website owners to add online payment ability to their websites. It provides a solution to perform payment request, verify the requested payment and refund a payment. 
+Parbad is an integrated online payment library which helps developers and website owners to add the online payment ability to their websites. It provides an easy solution to perform payment request, verify the requested payment and refund a payment. 
 
 ![Parbad](https://raw.githubusercontent.com/Sina-Soltani/Parbad/master/images/Parbad.png)
 
 # Benefits and features
-* Free and open source
+* Free and open-source
 * Easy installation using Nuget
 * No need to add any web services or have any online payment systems knowledges
 * Supports most known Banks such as **Mellat**, **Melli**, **Saman**, **Pasargad**, **Parsian**, **Iran Kish**, **Asan Pardakht**
