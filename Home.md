@@ -1,4 +1,4 @@
-Parbad is an integrated online payment library which helps developers and site owners to add online payment ability to their websites. It provides a solution to perform payment request, verify the requested payment and refund a payment. 
+Parbad is an integrated online payment library which helps developers and website owners to add online payment ability to their websites. It provides a solution to perform payment request, verify the requested payment and refund a payment. 
 
 ![Parbad](https://raw.githubusercontent.com/Sina-Soltani/Parbad/master/images/Parbad.png)
 
