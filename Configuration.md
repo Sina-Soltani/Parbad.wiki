@@ -285,5 +285,14 @@ public class MyStorage : IStorage
 
 And let Parbad know about your storage:
 ```csharp
+.ConfigureStorage(builder => builder.AddStorage(new MyStorage()));
+
+// or
+
 .ConfigureStorage(builder => builder.AddStorage<MyStorage>([SERVICE LIFETIME]));
+
+// or
+
+.ConfigureStorage(builder => builder.AddStorage<MyStorage>(provider => new MyStorage(), [SERVICE LIFETIME]));
 ```
+Note: You can also inject any service inside your storage if you need.
