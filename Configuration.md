@@ -11,8 +11,9 @@
    * [ASP.NET WebForms & ASP.NET MVC](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#aspnet-webforms--aspnet-mvc)
    * [ASP.NET CORE](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#aspnet-core)
 4. [Storage](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#storage)
-   * [Cached Storages (Memory Cache, Distributed Cache)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-cached-storage)
-   * [EntityFramework Core](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-entityframework-core)
+   * [Using Cached Storages (Memory Cache, Distributed Cache)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-cached-storage)
+   * [Using EntityFramework Core](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-entityframework-core)
+   * [Using Custom Storage](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-a-custom-storage)
 
 # General Configuration
 
@@ -194,11 +195,11 @@ Note: The method _builder.UseOwin_ has already other overloads that you can use.
 
 Storage is where Parbad saves and loads the payment information.
 
-You can configure the storage
-* By using the pre-defined storages.
+You can configure the storage by:
+* Using the pre-defined storages.
     * Memory Cache and Distributed Cache
     * EntityFramework Core
-* By implementing a custom storage
+* Using a custom storage
 
 ### Using Cached Storage
 Install using Nuget Package
@@ -272,3 +273,18 @@ You can decide how the database must be initialized by using one or multiple Dat
 **Note:**
 Parbad database is **ONLY FOR INTERNAL OPERATIONS** like saving and loading the payment information.
 You will get the important information (such as Tracking Number, Amount, Transaction Code) when you request a payment or verify a requested payment using the **Result** objects. You don't need to know about this database or merge it with your own db.
+
+### Using a custom storage
+
+If for any reasons you want to use your specific storage then you can implement the IStorage interface as follows:
+```csharp
+public class MyStorage : IStorage
+{
+   // implementations here...
+}
+```
+
+And let Parbad know about your storage:
+```csharp
+.ConfigureStorage(builder => builder.AddStorage<MyStorage>([SERVICE LIFETIME]));
+```
