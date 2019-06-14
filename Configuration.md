@@ -175,21 +175,20 @@ Note: The injected services must be registered using your dependency injection b
 ```
 See also: [Requesting a payment with a specific account](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder#requesting-a-payment-with-a-specific-account)
 
-# HttpContext
+# Web Application Integration
 
-Parbad uses HttpContext for communicating with gateways.
-See also the [Installation](https://github.com/Sina-Soltani/Parbad/wiki/Installation) page.
 
 ### ASP.NET WebForms & ASP.NET MVC
 ```csharp
 .ConfigureHttpContext(builder => builder.UseOwinFromCurrentHttpContext())
 ```
-Note: The method _builder.UseOwin_ has already other overloads that you can use.
+Note: The method _builder.UseOwin_ also has other overloads that you can use.
 
 ### ASP.NET CORE
 ```csharp
 .ConfigureHttpContext(builder => builder.UseDefaultAspNetCore())
 ```
+See also the [Installation](https://github.com/Sina-Soltani/Parbad/wiki/Installation) page.
 
 # Storage
 
