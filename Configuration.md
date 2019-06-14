@@ -7,12 +7,12 @@
    * [Adding an account using IConfiguration (such as JSON files)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#adding-an-account-using-iconfiguration-such-as-json-files)
    * [Adding an account using a source (such as Database)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#adding-an-account-using-a-source-such-as-database)
    * [Adding multiple accounts](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#adding-multiple-accounts)
-3. [HttpContext](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#httpcontext)
+3. [Web Application Integration](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#web-application-integration)
    * [ASP.NET WebForms & ASP.NET MVC](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#aspnet-webforms--aspnet-mvc)
    * [ASP.NET CORE](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#aspnet-core)
-4. [Database](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#database)
-   * [Choosing a database provider](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#choosing-a-database-provider)
-   * [Database Initializer](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#database-initializer)
+4. [Storage](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#database)
+   * [Cached Storages (Memory Cache, Distributed Cache)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-cached-storage)
+   * [EntityFramework Core](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-entityframework-core)
 
 # General Configuration
 
@@ -190,57 +190,85 @@ Note: The method _builder.UseOwin_ has already other overloads that you can use.
 .ConfigureHttpContext(builder => builder.UseDefaultAspNetCore())
 ```
 
-# Database
+# Storage
 
-Parbad uses the EnityFramework CORE for saving/loading the payment information.
+Storage is where Parbad saves and loads the payment information.
 
-**Note:**
-Parbad database is **ONLY FOR INTERNAL OPERATIONS** like saving and loading the payment information.
-You will get the important information (such as Tracking Number, Amount, Transaction Code) when you request a payment or verify a requested payment using the **Result** objects. You don't need to know about this database or merge it with your own db.
+You can configure the storage
+* By using the pre-defined storages.
+    * Memory Cache and Distributed Cache
+    * EntityFramework Core
+* By implementing a custom storage
 
-### Choosing a database provider
+### Using Cached Storage
+Install using Nuget Package
+```
+Install-Package Parbad.Storage.Cache
+```
+Install using .NET CLI
+```
+dotnet add package Parbad.Storage.Cache
+```
+
+Using Memory Cache:
 ```csharp
-.ConfigureDatabase(builder =>
+.ConfigureStorage(builder => builder.UseMemoryCache());
+```
+Note: Don't use this storage for production. It's a suitable storage for testing and developing your applications.
+
+
+Using Distributed Cache:
+```csharp
+.ConfigureStorage(builder => builder.UseDistributedCache());
+```
+Note: Make sure that you already added a distributed cache provider such as Redis or InMemoryDistributedCache.
+
+### Using EntityFramework Core
+If you can have a separate database for Parbad storage and also you want Parbad to take care of all database operations then you should use this storage. By using this storage Parbad can automatically create and migrate the database and also it saves and loads the data itself. You have also the ability to use many database providers such as SQL Server, Sqlite, MySql and so on.
+
+Usage:
+```csharp
+.ConfigureStorage(builder =>
 {
-   // In-Memory (For testing and development only)
-   builder.UseInMemoryDatabase("MyDatabase");
-
-   // SQL Server
-   builder.UseSqlServer("Connection String", options => options.UseParbadMigrations());
-
-   // MySQL
-   builder.UseMySQL("Connection String", options => options.UseParbadMigrations());
-
-   // Sqlite
-   builder.UseSqlite("Connection String");
+   builder.UseEntityFrameworkCore(ef => ef.UseSqlServer("Connection String", options => options.UseParbadMigrations()))
 })
 ```
 Note: The method _options.UseParbadMigrations()_ equals to:
 ```csharp
-options.MigrationsAssembly("Parbad")
+options.MigrationsAssembly("Parbad.Storage.EntityFrameworkCore")
 ```
 
-### Database Initializer
+**EntityFramework Database Initializer**
+
 Database Initializer can be used for creating, deleting, migrating and seeding the database.
 You can decide how the database must be initialized by using one or multiple Database Initializer.
 ```csharp
-.ConfigureDatabaseInitializers(builder =>
+.ConfigureStorage(builder =>
 {
-   // For creating
-   builder.CreateDatabase();
+   builder
+      .UseEntityFrameworkCore(ef => ef.UseSqlServer("Connection String", options => options.UseParbadMigrations()))
+      .ConfigureDatabaseInitializers(builder =>
+      {
+         // For creating
+         builder.CreateDatabase();
 
-   // For creating and migrating
-   builder.CreateAndMigrateDatabase();
+         // For creating and migrating
+         builder.CreateAndMigrateDatabase();
 
-   // For deleting and recreating
-   builder.DeleteAndCreateDatabase();
+         // For deleting and recreating
+         builder.DeleteAndCreateDatabase();
 
-   // Define a custom database initializer
-   builder.UseInitializer(async context =>
-   {
-      await context.Database.EnsureDeletedAsync();
-      await context.Database.EnsureCreatedAsync();
-      await context.Database.MigrateAsync();
-   });
+         // Define a custom database initializer
+         builder.AddInitializer(async context =>
+         {
+            await context.Database.EnsureDeletedAsync();
+            await context.Database.EnsureCreatedAsync();
+            await context.Database.MigrateAsync();
+         });
+      });
 })
 ```
+
+**Note:**
+Parbad database is **ONLY FOR INTERNAL OPERATIONS** like saving and loading the payment information.
+You will get the important information (such as Tracking Number, Amount, Transaction Code) when you request a payment or verify a requested payment using the **Result** objects. You don't need to know about this database or merge it with your own db.
