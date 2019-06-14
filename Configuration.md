@@ -10,7 +10,7 @@
 3. [Web Application Integration](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#web-application-integration)
    * [ASP.NET WebForms & ASP.NET MVC](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#aspnet-webforms--aspnet-mvc)
    * [ASP.NET CORE](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#aspnet-core)
-4. [Storage](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#database)
+4. [Storage](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#storage)
    * [Cached Storages (Memory Cache, Distributed Cache)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-cached-storage)
    * [EntityFramework Core](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-entityframework-core)
 
