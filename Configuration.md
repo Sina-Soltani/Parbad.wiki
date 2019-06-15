@@ -210,14 +210,14 @@ Install-Package Parbad.Storage.Cache
 dotnet add package Parbad.Storage.Cache
 ```
 
-Using Memory Cache:
+Memory Cache usage:
 ```csharp
 .ConfigureStorage(builder => builder.UseMemoryCache());
 ```
 Note: Don't use this storage for production. It's a suitable storage for testing and developing your applications.
 
 
-Using Distributed Cache:
+Distributed Cache usage:
 ```csharp
 .ConfigureStorage(builder => builder.UseDistributedCache());
 ```
