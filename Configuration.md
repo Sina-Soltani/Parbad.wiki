@@ -201,11 +201,11 @@ You can configure the storage by:
 * Using a custom storage
 
 ### Using Cached Storage
-Install using Nuget Package
+Nuget Package Manager:
 ```
 Install-Package Parbad.Storage.Cache
 ```
-Install using .NET CLI
+.NET CLI:
 ```
 dotnet add package Parbad.Storage.Cache
 ```
@@ -224,7 +224,17 @@ Using Distributed Cache:
 Note: Make sure that you already added a distributed cache provider such as Redis or InMemoryDistributedCache.
 
 ### Using EntityFramework Core
+
 If you can have a separate database for Parbad storage and also you want Parbad to take care of all database operations then you should use this storage. By using this storage Parbad can automatically create and migrate the database and also it saves and loads the data itself. You have also the ability to use many database providers such as SQL Server, Sqlite, MySql and so on.
+
+Nuget Package Manager:
+```
+Install-Package Parbad.Storage.EntityFrameworkCore
+```
+.NET CLI:
+```
+dotnet add package Parbad.Storage.EntityFrameworkCore
+```
 
 Usage:
 ```csharp
