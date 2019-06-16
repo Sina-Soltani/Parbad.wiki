@@ -306,3 +306,27 @@ And let Parbad know about your storage:
 .ConfigureStorage(builder => builder.AddStorage<MyStorage>(provider => new MyStorage(), [SERVICE LIFETIME]));
 ```
 Note: You can also inject any service inside your storage if you need.
+
+### Payment
+Name | .Net type | SQL type
+------------ | ------------- | -------------
+Id | long | bigint
+TrackingNumber | long | bigint
+Amount | decimal | decimal(18,2)
+Token | string | nvarchar(max)
+TransactionCode | string | nvarchar(max)
+GatewayName | string | nvarchar(max)
+GatewayAccountName | string | nvarchar(max)
+IsCompleted | bool | bit
+IsPaid | bool | bit
+
+### Transaction
+Name | .Net type | SQL type
+------------ | ------------- | -------------
+Id | long | bigint
+Amount | decimal | decimal(18,2)
+Type | TransactionType | tinyint
+IsSucceed | bool | bit
+Message | string | nvarchar(max)
+AdditionalData | string | nvarchar(max)
+PaymentId | long | bigint
