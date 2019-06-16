@@ -285,7 +285,7 @@ You will get the important information (such as Tracking Number, Amount, Transac
 
 ### Using a custom storage
 
-If for any reasons you want to use your specific storage then you can implement the IStorage interface as follows:
+If for any reasons you want to use your specific storage then you can implement the _IStorage_ interface as follows:
 ```csharp
 public class MyStorage : IStorage
 {
