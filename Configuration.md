@@ -308,7 +308,7 @@ And let Parbad know about your storage:
 Note: You can also inject any service inside your storage if you need.
 
 ### Payment
-Name | .Net type | SQL type
+Property name | .Net type | SQL type
 ------------ | ------------- | -------------
 Id | long | bigint
 TrackingNumber | long | bigint
@@ -321,7 +321,7 @@ IsCompleted | bool | bit
 IsPaid | bool | bit
 
 ### Transaction
-Name | .Net type | SQL type
+Property name | .Net type | SQL type
 ------------ | ------------- | -------------
 Id | long | bigint
 Amount | decimal | decimal(18,2)
