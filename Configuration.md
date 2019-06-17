@@ -331,4 +331,4 @@ Message | string | nvarchar(max)
 AdditionalData | string | nvarchar(max)
 PaymentId | long | bigint
 
-**Note**: You must create unique id for Payment and Transaction.
+**Note**: You must create unique ID for Payment and Transaction.
