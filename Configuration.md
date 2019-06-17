@@ -330,3 +330,5 @@ IsSucceed | bool | bit
 Message | string | nvarchar(max)
 AdditionalData | string | nvarchar(max)
 PaymentId | long | bigint
+
+**Note**: You must create unique id for Payment and Transaction.
