@@ -33,6 +33,7 @@ dotnet add package Parbad.AspNetCore
 ```
 
 ## Storages
+[What is storage?](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#storage)
 
 ### Memory Cache and Distributed Cache
 Nuget Package Manager:
