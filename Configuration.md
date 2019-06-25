@@ -214,7 +214,7 @@ Memory Cache usage:
 ```csharp
 .ConfigureStorage(builder => builder.UseMemoryCache());
 ```
-Note: Don't use this storage for production. It's a suitable storage for testing and developing your applications.
+**Note**: It's a suitable storage for testing and developing your applications. But don't use it for production.
 
 
 Distributed Cache usage:
