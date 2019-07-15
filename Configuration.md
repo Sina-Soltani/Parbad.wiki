@@ -5,7 +5,7 @@
 2. [Gateways](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#gateways)
    * [Adding an account](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#adding-an-account)
    * [Adding an account using IConfiguration (such as JSON files)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#adding-an-account-using-iconfiguration-such-as-json-files)
-   * [Adding an account using a source (such as Database)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#adding-an-account-using-a-source-such-as-database)
+   * [Adding an account using a custom source (such as Database)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#adding-an-account-using-a-custom-source-such-as-database)
    * [Adding multiple accounts](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#adding-multiple-accounts)
 3. [Web Application Integration](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#web-application-integration)
    * [ASP.NET WebForms & ASP.NET MVC](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#aspnet-webforms--aspnet-mvc)
@@ -112,7 +112,7 @@ And use it as follows:
 })
 ```
 
-### Adding an account using a source (such as database)
+### Adding an account using a custom source (such as database)
 For adding the accounts using a source such as database or a service, you need to define a custom source and then add the accounts inside the source.
 
 This is an example of adding Mellat Gateway accounts using a service.
