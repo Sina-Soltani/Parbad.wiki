@@ -76,9 +76,9 @@ First you need to add a gateway and then you can define the accounts of that gat
 {
    gateways
         .AddMellat()
-        .WithAccounts(accounts =>
+        .WithAccounts(source =>
         {
-           accounts.AddInMemory(account =>
+           source.AddInMemory(account =>
            {
               account.TerminalId = 123;
               account.UserName = "MyId";
@@ -105,9 +105,9 @@ And use it as follows:
 {
    gateways
         .AddMellat()
-        .WithAccounts(accounts =>
+        .WithAccounts(source =>
         {
-           accounts.AddFromConfiguration(Configuration.GetSection("Section Name"));
+           source.AddFromConfiguration(Configuration.GetSection("Section Name"));
         });
 })
 ```
@@ -141,9 +141,9 @@ Then all you need to do is to tell Parbad about your custom source as follows:
 {
    gateways
         .AddMellat()
-        .WithAccounts(accounts =>
+        .WithAccounts(source =>
         {
-           accounts.Add<MellatAccountSource>(ServiceLifetime.Transient);
+           source.Add<MellatAccountSource>(ServiceLifetime.Transient);
         });
 })
 ```
@@ -157,15 +157,15 @@ Note: The injected services must be registered using your dependency injection b
 {
    gateways
         .AddMellat()
-        .WithAccounts(accounts =>
+        .WithAccounts(source =>
         {
-           accounts.AddInMemory(account =>
+           source.AddInMemory(account =>
            {
               account.Name = "Account 1";
               // other settings
            });
 
-           accounts.AddInMemory(account =>
+           source.AddInMemory(account =>
            {
               account.Name = "Account 2";
               // other settings
