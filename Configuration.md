@@ -305,6 +305,8 @@ And let Parbad know about your storage:
 ```
 Note: You can also inject any service inside your storage if you need.
 
+## Data Model
+
 ### Payment
 Property name | .Net type | SQL type
 ------------ | ------------- | -------------
