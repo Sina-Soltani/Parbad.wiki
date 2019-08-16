@@ -271,8 +271,6 @@ You can decide how the database must be initialized by using one or multiple Dat
          // Define a custom database initializer
          builder.AddInitializer(async context =>
          {
-            await context.Database.EnsureDeletedAsync();
-            await context.Database.EnsureCreatedAsync();
             await context.Database.MigrateAsync();
          });
       });
