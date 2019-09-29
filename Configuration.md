@@ -196,9 +196,9 @@ Storage is where Parbad saves and loads the payment information.
 
 You can configure the storage by:
 * Using the pre-defined storages.
-    * Memory Cache and Distributed Cache
-    * EntityFramework Core
-* Using a custom storage
+    * [Memory Cache and Distributed Cache](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-cached-storage)
+    * [EntityFramework Core](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-entityframework-core)
+* [Using a custom storage](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-a-custom-storage)
 
 ### Using Cached Storage
 Nuget Package Manager:
