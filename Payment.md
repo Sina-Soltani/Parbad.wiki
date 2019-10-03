@@ -108,35 +108,20 @@ When clients return from gateways, you need to check whether they have paid or n
 ```csharp
 public async Task<IActionResult> Verify()
 {
-    var result = await _onlinePayment.VerifyAsync(invoice =>
-    {
-        // در این مرحله پَرباد به شما صورت حساب درخواست شده جهت تایید را می‌دهد
-        // بنابراین شما می‌توانید اطلاعات صورتحساب را با پایگاه داده خود چک کنید
-        // و در صورت لزوم تراکنش را لغو کنید
-        // توجه: در صورتیکه قصد دارید تراکنش مورد نظر تایید نشود و مبلع به حساب کاربر برگشت داده شود، 
-        // باید حتما درخواست را به صورت زیر لغو کنید
-        // در صورت لغو درخواست، مبلغ پرداخت شده بین ۱۵ دقیقه تا ۳ روز به حساب مشتری برگشت داده می‌شود
-        // مدت زمان برگشت مبلغ به حساب مشتری برای هر بانک متفاوت است
+   var invoice = await _onlinePayment.FetchAsync();
 
-        // در این مثال، ما فاکتور مورد نظر را با توجه به شماره رهگیری در پایگاه داده خود بررسی می‌کنیم
-        if (!Is_There_Still_Enough_SmartPhone_In_Shop(invoice.TrackingNumber))
-        {
-            // لغو عملیات پرداخت
-            invoice.CancelPayment("We have no more smart phones to sell.");
-        }
-    });
-
-    if (result.IsSucceed)
-    {
-        // پرداخت موفقیت آمیز بوده است. کد تراکنش بانکی را در پایگاه داده خود ذخیره کنید
-        var transactionCode = result.TransactionCode; // کد تراکنش بانکی
-    }
-    else
-    {
-        // پرداخت به دلایلی موفقیت آمیز نبوده.
-        // در صورت تمایل می‌توانید پراپرتی پیام در شئ نتیجه را مشاهده کنید و یا به کاربر نمایش دهید
-    }
+   if (Is_There_Still_Product_In_Shop(invoice.TrackingNumber))
+   {
+      // Verify the payment.
+      var verifyResult = await _onlinePayment.VerifyAsync(invoice);
+   }
+   else
+   {
+      // Cancel the payment.
+      var cancelResult = await _onlinePayment.CancelAsync(invoice, cancellationReason: "Sorry, We have no more products to sell.");
+   }
 }
+
 ```
 
 ## Refunding a payment
