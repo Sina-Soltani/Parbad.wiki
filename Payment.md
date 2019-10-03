@@ -110,6 +110,7 @@ public async Task<IActionResult> Verify()
 {
    var invoice = await _onlinePayment.FetchAsync();
 
+   // Decide here if the invoice must be verified or canceled.
    if (Is_There_Still_Product_In_Shop(invoice.TrackingNumber))
    {
       // Verify the payment.
