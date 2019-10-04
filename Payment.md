@@ -115,6 +115,8 @@ public async Task<IActionResult> Verify()
    {
       // Verify the payment.
       var verifyResult = await _onlinePayment.VerifyAsync(invoice);
+
+      // Save verifyResult.TransactionCode inside your database.
    }
    else
    {
