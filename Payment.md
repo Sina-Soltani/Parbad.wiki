@@ -10,10 +10,12 @@ Before starting, depends on your application choose either IOnlinePayment interf
 ```csharp
 var result = _onlinePayment.Request([Gateway Name], [Tracking Number], [Amount], [Verify URL]);
 ```
-* Gateway: The invoice will be sent to this gateway.
+* Gateway: The invoice will be sent to this gateway. 
 * Tracking Number: A unique number for each request.
 * Amount: The amount that must be paid.
 * Verify URL: An address in your website. Gateways redirect the clients to this URL for verifying the payment.
+
+**Note:** Gateway name is **not** case sensitive. "Mellat" == "mellat" == "MELLAT"
 
 See also: The [Invoice Builder](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder).
 
