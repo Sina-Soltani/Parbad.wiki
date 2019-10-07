@@ -9,7 +9,7 @@ Invoice Builder helps you to create and customize an invoice.
 
 A simple payment request is something like:
 ```csharp
-var result = _onlinePayment.Request(Gateways.Mellat, 123, 25000, "http://www.mywebsite.com/foo/bar/");
+var result = _onlinePayment.Request("Mellat", 123, 25000, "http://www.mywebsite.com/foo/bar/");
 ```
 You can make the same request by using the Invoice Builder like so:
 ```csharp
@@ -19,7 +19,11 @@ var result = _onlinePayment.Request(invoice =>
           .SetTrackingNumber(123)
           .SetAmount(25000)
           .SetCallbackUrl("http://www.mywebsite.com/foo/bar/")
-          .UseGateway(Gateways.Mellat);
+          .UseGateway("Mellat");
+
+        // OR
+
+          .UseMellat();
 });
 ```
 
