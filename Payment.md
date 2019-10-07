@@ -10,7 +10,7 @@ Before starting, depends on your application choose either IOnlinePayment interf
 ```csharp
 var result = _onlinePayment.Request([Gateway Name], [Tracking Number], [Amount], [Verify URL]);
 ```
-* Gateway: Your selected gateway (Bank).
+* Gateway: The invoice will be sent to this gateway.
 * Tracking Number: A unique number for each request.
 * Amount: The amount that must be paid.
 * Verify URL: An address in your website. Gateways redirect the clients to this URL for verifying the payment.
