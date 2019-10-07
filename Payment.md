@@ -8,7 +8,7 @@ Before starting, depends on your application choose either IOnlinePayment interf
 ## Requesting a payment
 
 ```csharp
-var result = _onlinePayment.Request([Gateway], [Tracking Number], [Amount], [Verify URL]);
+var result = _onlinePayment.Request([Gateway Name], [Tracking Number], [Amount], [Verify URL]);
 ```
 * Gateway: Your selected gateway (Bank).
 * Tracking Number: A unique number for each request.
@@ -27,7 +27,7 @@ protected void BtnPay_Click(object sender, EventArgs e)
 {
     // استفاده به صورت استاتیک و بدون تزریق وابستگی
 
-    var result = StaticOnlinePayment.Instance.Request(Gateways.Mellat, 123, 25000, "http://www.mywebsite.com/foo/bar/");
+    var result = StaticOnlinePayment.Instance.Request("Mellat", 123, 25000, "http://www.mywebsite.com/foo/bar/");
 
     if (result.IsSucceed)
     {
@@ -57,7 +57,7 @@ public PaymentController(IOnlinePayment onlinePayment)
 
 public async Task<ActionResult> Pay()
 {
-    var result = await _onlinePayment.RequestAsync(Gateways.Mellat, 123, 25000, "http://www.mywebsite.com/foo/bar/");
+    var result = await _onlinePayment.RequestAsync("Mellat", 123, 25000, "http://www.mywebsite.com/foo/bar/");
 
     if (result.IsSucceed)
     {
@@ -86,7 +86,7 @@ public PaymentController(IOnlinePayment onlinePayment)
 
 public async Task<IActionResult> Pay()
 {
-    var result = await _onlinePayment.RequestAsync(Gateways.Mellat, 123, 25000, "http://www.mywebsite.com/foo/bar/");
+    var result = await _onlinePayment.RequestAsync("Mellat", 123, 25000, "http://www.mywebsite.com/foo/bar/");
 
     if (result.IsSucceed)
     {
