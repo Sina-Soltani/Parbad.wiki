@@ -13,7 +13,7 @@ var result = _onlinePayment.Request([Gateway Name], [Tracking Number], [Amount],
 * Gateway: The invoice will be sent to this gateway. 
 * Tracking Number: A unique number for each request.
 * Amount: The amount that must be paid.
-* Verify URL: An address in your website. Gateways redirect the clients to this URL for verifying the payment.
+* Verify URL: Or Callback URL, is an address in your website. Gateways redirect the clients to this URL for verifying the payment.
 
 **Note:** Gateway name is **not** case sensitive. "Mellat" = "mellat" = "MELLAT"
 
