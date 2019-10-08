@@ -27,7 +27,7 @@ var result = _onlinePayment.Request(invoice =>
 });
 ```
 
-**Note:** Gateway name is **not** case sensitive. "Mellat" == "mellat" == "MELLAT"
+**Note:** Gateway name is **not** case sensitive. "Mellat" = "mellat" = "MELLAT"
 
 ### Using Auto Increment Tracking Number
 
