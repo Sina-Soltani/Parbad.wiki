@@ -15,7 +15,7 @@ var result = _onlinePayment.Request([Gateway Name], [Tracking Number], [Amount],
 * Amount: The amount that must be paid.
 * Verify URL: An address in your website. Gateways redirect the clients to this URL for verifying the payment.
 
-**Note:** Gateway name is **not** case sensitive. "Mellat" == "mellat" == "MELLAT"
+**Note:** Gateway name is **not** case sensitive. "Mellat" = "mellat" = "MELLAT"
 
 See also: The [Invoice Builder](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder).
 
