@@ -17,7 +17,7 @@ In this article you will learn:
 * [Creating and publishing a Nuget]()
   * [Configuring the Nuget package]()
   * [Publishing the Nuget]()
-* [Gateways Samples]()
+* [Gateways Samples](https://github.com/Sina-Soltani/Parbad/tree/master/src/Parbad/GatewayProviders)
 
 # Starting from the beginning
 
