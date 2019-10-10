@@ -13,6 +13,7 @@ In this article you will learn:
   * [Getting the accounts]()
   * [Communicating with the banks by using HttpClient]()
   * [Reading the requests by using HttpContext]()
+  * [Transporting the user to banks]()
 * [Creating and publishing a Nuget]()
   * [Configuring the Nuget package]()
   * [Publishing the Nuget]()
@@ -133,7 +134,7 @@ public class MyGateway : Gateway<MyGatewayAccount>
       _httpClient = _httpClientFactory.CreateClient(this);
    }
 }
-
+```
 The method `_httpClientFactory.CreateClient(this)` gives you the HttpClient that you need.
 
 **Note:** The created HttpClient has already the base URL. So you can easily send and receive with the relational URLs like: `"/request"`
@@ -144,5 +145,26 @@ Now you can communicate with the bank that you want like so:
 public async Task<IPaymentRequestResult> RequestAsnyc(Invoice invoice, CancellationToken cancellationToken = default)
 {
    var responseMessage = await _httpClient.PostAsync([URL], [DATA], cancellationToken);
+}
+```
+
+### Reading the requests by using HttpContext
+When the clients pay the money inside the bank website, they will return to your website and this is the moment that you must read the information that the bank has sent to you. You can do this like so:
+```csharp
+public class MyGateway : Gateway<MyGatewayAccount>
+{
+   private readonly IHttpContextAccessor _httpContextAccessor;
+
+   public MyGateway(IGatewayAccountProvider<MyGatewayAccount> accountProvider,
+                    IHttpContextAccessor httpContextAccessor) : base(accountProvider)
+   {
+      _httpContextAccessor = httpContextAccessor;
+   }
+
+   public Task<IPaymentVerifyResult> VerifyAsnyc(VerifyContext context, CancellationToken cancellationToken = default)
+   {
+      var key1 = _httpContextAccessor.HttpContext.Request.Form["key1"];
+      var key2 = _httpContextAccessor.HttpContext.Request.Form["key1"];
+   }
 }
 ```
