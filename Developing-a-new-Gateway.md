@@ -8,6 +8,7 @@ In this article you will learn:
   * [Installing the Parbad package]()
   * [Creating the Gateway Account]()
   * [Creating the Gateway]()
+  * [Creating the extension methods]()
 * [Implementing the methods and using the Parbad features]()
   * [Communicating with the banks by using HttpClient]()
   * [Reading the requests by using HttpContext]()
