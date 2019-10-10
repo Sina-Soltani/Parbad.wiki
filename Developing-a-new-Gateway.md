@@ -1,10 +1,34 @@
-## How to create a new Gateway and publishing it in Nuget.org
+## How to create a new Gateway and publish it in Nuget.org
+
+If you want to develop the new gateways for Parbad and publish it in package managers like nuget.org, then this is the right article for you.
+
+In this article you will learn:
+* [Starting from the beginning]()
+  * [Creating the project]()
+  * [Installing the Parbad package]()
+  * [Creating the Gateway Account]()
+  * [Creating the Gateway]()
+* [Implementing the methods and using the Parbad features]()
+  * [Communicating with the banks by using HttpClient]()
+  * [Reading the requests by using HttpContext]()
+* [Creating and publishing a Nuget]()
+  * [Configuring the Nuget package]()
+  * [Publishing the Nuget]()
+* [Gateways Samples]()
+
+# Starting from the beginning
 
 ### Creating the project
 First of all, let's create the project.
 * Open the Visual Studio
-* Create a Class Library project (.NET Standard 2 or later)
-* Let's name the project: **MyGateway.Gateway.Parbad** (This is the name of your nuget package that users will see)
+* File -> New -> Project -> Class Library (.NET Standard 2 or later)
+* Enter the project name. Suggestion: **MyGateway.Gateway.Parbad** (This is the name of your nuget package that users will see)
+
+### Installing the Parbad package
+Enter the bellow command inside the Package Manager Console or install it using the Visual Package Manager.
+```
+Install-Package Parbad
+```
 
 ### Creating the Gateway Account
 
@@ -17,12 +41,15 @@ public class MyGatewayAccount : GatewayAccount
    public int MyPropertyB { get; set; }
 }
 ```
-### Implementing the Gateway
+### Creating the Gateway
 
 Then define your gateway class and implement the methods:
 ```csharp
 public class MyGateway : Gateway<MyGatewayAccount>
 {
+   public MyGateway(IGatewayAccountProvider<MellatGatewayAccount> accountProvider) : base(accountProvider)
+   {
+   }
    public Task<IPaymentRequestResult> RequestAsnyc(Invoice invoice, CancellationToken cancellationToken = default)
    {
       // implementation...
@@ -50,7 +77,8 @@ public static class MyGatewayBuilderExtensions
 {
    public static IGatewayConfigurationBuilder<MyGateway> AddMyGateway(this IGatewayBuilder builder)
    {
-      return builder.AddGateway<MyGateway>(new Uri("The URL of the gateway's API / WebService "));
+      // Set the base URL of the bank like: "https://www.bank.com/"
+      return builder.AddGateway<MyGateway>(new Uri("The URL of the bank"));
    }
 
    public static IGatewayConfigurationBuilder<MyGateway> WithAccounts(this IGatewayConfigurationBuilder<MyGateway> builder, Action<IGatewayAccountBuilder<MyGatewayAccount>> configureAccounts)
@@ -60,5 +88,33 @@ public static class MyGatewayBuilderExtensions
 }
 ```
 
-### All Done.
-Congratulations. You defined a gateway.
+# Implementing the methods and using the Parbad features
+
+### Communicating with the banks by using HttpClient
+Parbad can give you a specific HttpClient for communicating with the bank. You only need to inject it inside the constructor of your gateway class like so:
+
+```csharp
+public class MyGateway : Gateway<MyGatewayAccount>
+{
+   private readonly HttpClient _httpClient;
+
+   public MyGateway(IGatewayAccountProvider<MellatGatewayAccount> accountProvider,
+                    IHttpClientFactory httpClientFactory) : base(accountProvider)
+   {
+      _httpClient = _httpClientFactory.CreateClient(this);
+   }
+}
+```
+
+The method `_httpClientFactory.CreateClient(this)` gives you the HttpClient that you need.
+
+**Note:** The created HttpClient has already the base URL. So you can easily send and receive with the relational URLs like: `"/request"`
+
+Now you can communicate with the bank that you want like so:
+
+```csharp
+public async Task<IPaymentRequestResult> RequestAsnyc(Invoice invoice, CancellationToken cancellationToken = default)
+{
+   var responseMessage = await _httpClient.PostAsync([URL], [DATA], cancellationToken);
+}
+```
