@@ -10,6 +10,7 @@ In this article you will learn:
   * [Creating the Gateway]()
   * [Creating the extension methods]()
 * [Implementing the methods and using the Parbad features]()
+  * [Getting the accounts]()
   * [Communicating with the banks by using HttpClient]()
   * [Reading the requests by using HttpContext]()
 * [Creating and publishing a Nuget]()
@@ -61,7 +62,7 @@ public class MyGateway : Gateway<MyGatewayAccount>
       // implementation...
    }
 
-   public Task<IPaymentRefundResult> RefundAsnyc(RefundInvoice invoice, Money amount, CancellationToken cancellationToken = default)
+   public Task<IPaymentRefundResult> RefundAsnyc(VerifyContext context, Money amount, CancellationToken cancellationToken = default)
    {
       // implementation...
    }
@@ -91,21 +92,47 @@ public static class MyGatewayBuilderExtensions
 
 # Implementing the methods and using the Parbad features
 
+### Getting the accounts
+Users can add their bank account information in startup of their websites. You can get the accounts like so:
+```csharp
+public class MyGateway : Gateway<MyGatewayAccount>
+{
+   public MyGateway(IGatewayAccountProvider<MyGatewayAccount> accountProvider) : base(accountProvider)
+   {
+   }
+
+   public async Task<IPaymentRequestResult> RequestAsnyc(Invoice invoice, CancellationToken cancellationToken = default)
+   {
+      var account = await GetAccountAsync(invoice);
+   }
+
+   public Task<IPaymentVerifyResult> VerifyAsnyc(VerifyContext context, CancellationToken cancellationToken = default)
+   {
+      var account = await GetAccountAsync(context.Payment);
+   }
+
+   public Task<IPaymentRefundResult> RefundAsnyc(VerifyContext context, Money amount, CancellationToken cancellationToken = default)
+   {
+      var account = await GetAccountAsync(context.Payment);
+   }
+}
+```
+Parbad will give you an account for the specified invoice.
+
+
 ### Communicating with the banks by using HttpClient
 Parbad can give you a specific HttpClient for communicating with the bank. You only need to inject it inside the constructor of your gateway class like so:
-
 ```csharp
 public class MyGateway : Gateway<MyGatewayAccount>
 {
    private readonly HttpClient _httpClient;
 
-   public MyGateway(IGatewayAccountProvider<MellatGatewayAccount> accountProvider,
+   public MyGateway(IGatewayAccountProvider<MyGatewayAccount> accountProvider,
                     IHttpClientFactory httpClientFactory) : base(accountProvider)
    {
       _httpClient = _httpClientFactory.CreateClient(this);
    }
 }
-```
 
 The method `_httpClientFactory.CreateClient(this)` gives you the HttpClient that you need.
 
