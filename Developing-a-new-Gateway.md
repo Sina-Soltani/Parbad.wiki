@@ -25,7 +25,7 @@ In this article you will learn:
 First of all, let's create the project.
 * Open the Visual Studio
 * File -> New -> Project -> Class Library (.NET Standard 2 or later)
-* Enter the project name. Suggestion: **MyGateway.Gateway.Parbad** (This is the name of your nuget package that users will see)
+* Enter the project name. Suggested name: **MyGateway.Gateway.Parbad** (This is the name of your nuget package that users will see)
 
 ### Installing the Parbad package
 Enter the bellow command inside the Package Manager Console or install it using the Visual Package Manager.
