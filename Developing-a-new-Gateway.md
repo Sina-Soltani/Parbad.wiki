@@ -3,13 +3,13 @@
 If you want to develop the new gateways for Parbad and publish it in package managers like nuget.org, then this is the right article for you.
 
 In this article you will learn:
-* [Starting from the beginning]()
-  * [Creating the project]()
-  * [Installing the Parbad package]()
-  * [Creating the Gateway Account]()
-  * [Creating the Gateway]()
-  * [Creating the extension methods]()
-* [Implementing the methods and using the Parbad features]()
+* [Starting from the beginning](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#starting-from-the-beginning)
+  * [Creating the project](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#creating-the-project)
+  * [Installing the Parbad package](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#installing-the-parbad-package)
+  * [Creating the Gateway Account](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#creating-the-gateway-account)
+  * [Creating the Gateway](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#creating-the-gateway)
+  * [Creating the extension methods](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#creating-the-extension-methods)
+* [Implementing the methods and using the Parbad features](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#implementing-the-methods-and-using-the-parbad-features)
   * [Getting the accounts]()
   * [Communicating with the banks by using HttpClient]()
   * [Reading the requests by using HttpContext]()
