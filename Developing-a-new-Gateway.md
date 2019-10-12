@@ -1,6 +1,6 @@
 ## How to create a new Gateway and publish it in Nuget.org
 
-If you want to develop the new gateways for Parbad and publish it in package managers like nuget.org, then this is the right article for you.
+Do you like to develop the new gateways for Parbad and publish it in package managers like nuget.org? Then this is the right article for you.
 
 In this article you will learn:
 * [Starting from the beginning](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#starting-from-the-beginning)
