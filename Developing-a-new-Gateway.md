@@ -102,6 +102,11 @@ public static class MyGatewayBuilderExtensions
    {
       return builder.WithAccounts(configureAccounts);
    }
+
+   public static IInvoiceBuilder UseMy(this IInvoiceBuilder builder)
+   {
+      return builder.UseGateway("My");
+   }
 }
 ```
 
