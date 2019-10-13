@@ -14,9 +14,9 @@ In this article you will learn:
   * [Communicating with the banks by using HttpClient](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#communicating-with-the-banks-by-using-httpclient)
   * [Reading the requests by using HttpContext](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#reading-the-requests-by-using-httpcontext)
   * [Transporting the user to banks](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#transporting-the-user-to-banks)
-  * [Implementing the Request method]()
-  * [Implementing the Verify method]()
-  * [Implementing the Refund method]()
+  * [Implementing the Request method](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#implementing-the-request-method)
+  * [Implementing the Verify method](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#implementing-the-verify-method)
+  * [Implementing the Refund method](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#implementing-the-refund-method)
 * [Saving data inside the Storage](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#saving-data-inside-the-storage)
 * [Creating and publishing a Nuget](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#creating-and-publishing-a-nuget)
 * [Gateways Samples](https://github.com/Sina-Soltani/Parbad/tree/master/src/Parbad/GatewayProviders)
@@ -314,6 +314,37 @@ public class HeroGateway : Gateway<HeroGatewayAccount>
          IsSucceed = True | False,
          GatewayAccountName = "GATEWAY ACCOUNT NAME",
          TransactionCode = "THE IMPORTANT CODE THAT YOU RECEIVED FROM THE BANK",
+         Message = "" // optional
+      }
+   }
+}
+```
+
+### Implementing the Refund method
+```csharp
+public class HeroGateway : Gateway<HeroGatewayAccount>
+{
+   private readonly IHttpContextAccessor _httpContextAccessor;
+   private readonly HttpClient _httpClient;
+
+   public HeroGateway(IGatewayAccountProvider<HeroGatewayAccount> accountProvider,
+                      IHttpContextAccessor httpContextAccessor,
+                      IHttpClientFactory httpClientFactory) : base(accountProvider)
+   {
+      _httpContextAccessor = httpContextAccessor;
+      _httpClient = httpClientFactory.CreateClient("HeroGateway");
+   }
+
+   public Task<IPaymentVerifyResult> RefundAsnyc(InvoiceContext context, Money amount, CancellationToken cancellationToken = default)
+   {
+      var account = await GetAccountAsync(context.Payment);
+
+      // Use the HttpContext and HttpClient to communicate with banks
+
+      return new PaymentRefundResult
+      {
+         IsSucceed = True | False,
+         GatewayAccountName = "GATEWAY ACCOUNT NAME",
          Message = "" // optional
       }
    }
