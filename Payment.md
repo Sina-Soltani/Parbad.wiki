@@ -15,9 +15,18 @@ var result = _onlinePayment.Request([Gateway Name], [Tracking Number], [Amount],
 * Amount: The amount that must be paid.
 * Verify URL: Or Callback URL, is an address in your website. Gateways redirect the clients to this URL for verifying the payment.
 
+The gateways names are:
+* Mellat
+* Melli
+* Saman
+* Parsian
+* Pasargad
+* IranKish
+* ParbadVirtual
+
 **Note:** Gateway name is **not** case sensitive. "Mellat" = "mellat" = "MELLAT"
 
-See also: The [Invoice Builder](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder).
+You can also use the [Invoice Builder](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder).
 
 ### Samples:
 
