@@ -70,7 +70,7 @@ public class MyGateway : Gateway<MyGatewayAccount>
 }
 ```
 Users can use your gateway by giving the name "My" (without "Gateway") when they create an invoice.
-You can also set the name of your gateway by using the [Gateway] attribute like so:
+Another way to set the name of your gateway is using the [Gateway] attribute like so:
 ```csharp
 [Gateway("NAME OF THE GATEWAY")]
 public class MyGateway : Gateway<MyGatewayAccount>
