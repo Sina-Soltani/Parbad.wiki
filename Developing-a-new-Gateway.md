@@ -351,15 +351,6 @@ public class HeroGateway : Gateway<HeroGatewayAccount>
 }
 ```
 
-# Creating and publishing a Nuget
-
-* Inside the Visual Studio, click on your project and then press `Alt + Enter` to open the project settings.
-* Open the `Package` tab and fill the information of your project there.
-* Make sure again that the package name is the correct one (For example: Hero.Parbad.Gateway).
-* Change the Solution Configuration to `Release` and finally right click on your project and select the `Pack` menu.
-
-You can now publish your created Nuget package in package managers like nuget.org.
-
 # Saving data inside the Storage
 
 Sometimes you need to save some data inside the Storage and load them sometime later for example in verifying an invoice.
@@ -398,3 +389,12 @@ public class HeroGateway : Gateway<HeroGatewayAccount>
    }
 }
 ```
+
+# Creating and publishing a Nuget
+
+* Inside the Visual Studio, click on your project and then press `Alt + Enter` to open the project settings.
+* Open the `Package` tab and fill the information of your project there.
+* Make sure again that the package name is the correct one (For example: Hero.Parbad.Gateway).
+* Change the Solution Configuration to `Release` and finally right click on your project and select the `Pack` menu.
+
+You can now publish your created Nuget package in package managers like nuget.org.
