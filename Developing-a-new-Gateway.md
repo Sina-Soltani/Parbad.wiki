@@ -13,7 +13,7 @@ In this article you will learn:
   * [Getting the accounts](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#getting-the-accounts)
   * [Communicating with the banks by using HttpClient](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#communicating-with-the-banks-by-using-httpclient)
   * [Reading the requests by using HttpContext](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#reading-the-requests-by-using-httpcontext)
-  * [Transporting the user to banks]()
+  * [Transporting the user to banks](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#transporting-the-user-to-banks)
 * [Creating and publishing a Nuget]()
   * [Configuring the Nuget package]()
   * [Publishing the Nuget]()
@@ -244,3 +244,12 @@ public class MyGateway : Gateway<MyGatewayAccount>
    }
 }
 ```
+
+# Creating and publishing a Nuget
+
+* Inside the Visual Studio, click on your project and then press `Alt + Enter` to open the project settings.
+* Open the Package tab and fill the information of your project there.
+* Make sure again that the package name is the correct one (For example: MyGateway.Parbad.Gateway).
+* Change the Solution Configuration to `Release` and finally right click on your project and select the `Pack` menu.
+
+You can now publish your created Nuget package in package managers like nuget.org.
