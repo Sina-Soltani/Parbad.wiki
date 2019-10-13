@@ -248,7 +248,7 @@ public class MyGateway : Gateway<MyGatewayAccount>
 # Creating and publishing a Nuget
 
 * Inside the Visual Studio, click on your project and then press `Alt + Enter` to open the project settings.
-* Open the Package tab and fill the information of your project there.
+* Open the `Package` tab and fill the information of your project there.
 * Make sure again that the package name is the correct one (For example: MyGateway.Parbad.Gateway).
 * Change the Solution Configuration to `Release` and finally right click on your project and select the `Pack` menu.
 
