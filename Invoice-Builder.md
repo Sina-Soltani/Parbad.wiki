@@ -27,6 +27,15 @@ var result = _onlinePayment.Request(invoice =>
 });
 ```
 
+The gateways names are:
+* Mellat
+* Melli
+* Saman
+* Parsian
+* Pasargad
+* IranKish
+* ParbadVirtual
+
 **Note:** Gateway name is **not** case sensitive. "Mellat" = "mellat" = "MELLAT"
 
 ### Using Auto Increment Tracking Number
