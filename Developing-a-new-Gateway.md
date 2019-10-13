@@ -14,6 +14,7 @@ In this article you will learn:
   * [Communicating with the banks by using HttpClient](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#communicating-with-the-banks-by-using-httpclient)
   * [Reading the requests by using HttpContext](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#reading-the-requests-by-using-httpcontext)
   * [Transporting the user to banks](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#transporting-the-user-to-banks)
+* [Saving data inside the Storage](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway/#saving-data-inside-the-storage)
 * [Creating and publishing a Nuget](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#creating-and-publishing-a-nuget)
 * [Gateways Samples](https://github.com/Sina-Soltani/Parbad/tree/master/src/Parbad/GatewayProviders)
 
@@ -265,3 +266,42 @@ public class HeroGateway : Gateway<HeroGatewayAccount>
 * Change the Solution Configuration to `Release` and finally right click on your project and select the `Pack` menu.
 
 You can now publish your created Nuget package in package managers like nuget.org.
+
+# Saving data inside the Storage
+
+Sometimes you need to save some data inside the Storage and load them sometime later for example in verifying an invoice.
+
+All you need to do is to add your data inside the `DatabaseAdditionalData` property of your current method.
+
+Parbad saves the DatabaseAdditionalData inside the Storage as string JSON and you can get them later in other methods.
+
+Example:
+```csharp
+public class HeroGateway : Gateway<HeroGatewayAccount>
+{
+   public HeroGateway(IGatewayAccountProvider<HeroGatewayAccount> accountProvider) : base(accountProvider)
+   {
+   }
+
+   public async Task<IPaymentRequestResult> RequestAsnyc(Invoice invoice, CancellationToken cancellationToken = default)
+   {
+      var result = new PaymentRequestResult
+      {
+      };
+
+      // Saving some data inside the Storage.
+      result.DatabaseAdditionalData.Add("KEY", "VALUE");
+
+      return result;
+   }
+
+   public Task<IPaymentVerifyResult> VerifyAsnyc(InvoiceContext context, CancellationToken cancellationToken = default)
+   {
+      var transaction = context.Transactions.FirstOrDefault(); // geting a specific Transaction
+
+      var data = JsonConvert.DeserializeObject<IDictionary<string, string>>(transaction.AdditionalData);
+
+      var value = data["KEY"];
+   }
+}
+```
