@@ -3,7 +3,7 @@
 Do you like to develop a new gateway for Parbad and publish it in package managers like nuget.org? Then this is the right article for you.
 
 In this article you will learn:
-* [Starting from the beginning](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#starting-from-the-beginning)
+* [Start from the beginning](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#starting-from-the-beginning)
   * [Creating the project](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#creating-the-project)
   * [Installing the Parbad package](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#installing-the-parbad-package)
   * [Creating the Gateway Account](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#creating-the-gateway-account)
