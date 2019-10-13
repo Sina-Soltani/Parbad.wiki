@@ -177,3 +177,70 @@ public class MyGateway : Gateway<MyGatewayAccount>
    }
 }
 ```
+
+### Transporting the user to banks
+
+
+Transporting by posting a form:
+```csharp
+public class MyGateway : Gateway<MyGatewayAccount>
+{
+   private readonly IHttpContextAccessor _httpContextAccessor;
+
+   public MyGateway(IGatewayAccountProvider<MyGatewayAccount> accountProvider,
+                    IHttpContextAccessor httpContextAccessor) : base(accountProvider)
+   {
+      _httpContextAccessor = httpContextAccessor;
+   }
+
+   public async Task<IPaymentRequestResult> RequestAsnyc(Invoice invoice, CancellationToken cancellationToken = default)
+   {
+      var transporter = new GatewayPost(
+                httpContextAccessor: httpContextAccessor,
+                url: "BANK PAYMENT PAGE URL",
+                formData: new Dictionary<string, string>
+                {
+                    {"FORM FIELD NAME", FORM FIELD VALUE},
+                    {"FORM FIELD NAME", FORM FIELD VALUE},
+                    // other form fields...
+                });
+
+      return new PaymentRequestResult
+      {
+         IsSucceed = true,
+         GatewayAccountName = "Gateway Account Name",
+         GatewayTransporter = transporter,
+         Message = "" // optional
+      };
+   }
+}
+```
+
+Transporting by redirecting the user:
+```csharp
+public class MyGateway : Gateway<MyGatewayAccount>
+{
+   private readonly IHttpContextAccessor _httpContextAccessor;
+
+   public MyGateway(IGatewayAccountProvider<MyGatewayAccount> accountProvider,
+                    IHttpContextAccessor httpContextAccessor) : base(accountProvider)
+   {
+      _httpContextAccessor = httpContextAccessor;
+   }
+
+   public async Task<IPaymentRequestResult> RequestAsnyc(Invoice invoice, CancellationToken cancellationToken = default)
+   {
+      var transporter = new GatewayRedirect(
+                httpContextAccessor: httpContextAccessor,
+                url: "BANK PAYMENT PAGE URL");
+
+      return new PaymentRequestResult
+      {
+         IsSucceed = true,
+         GatewayAccountName = "Gateway Account Name",
+         GatewayTransporter = transporter,
+         Message = "" // optional
+      };
+   }
+}
+```
