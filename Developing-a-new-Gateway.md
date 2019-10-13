@@ -62,7 +62,7 @@ public class HeroGateway : Gateway<HeroGatewayAccount>
       // implementation...
    }
 
-   public async Task<IPaymentVerifyResult> VerifyAsnyc(InvoiceContext context, CancellationToken cancellationToken = default)
+   public Task<IPaymentVerifyResult> VerifyAsnyc(InvoiceContext context, CancellationToken cancellationToken = default)
    {
       // implementation...
    }
