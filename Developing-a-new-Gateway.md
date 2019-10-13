@@ -14,9 +14,7 @@ In this article you will learn:
   * [Communicating with the banks by using HttpClient](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#communicating-with-the-banks-by-using-httpclient)
   * [Reading the requests by using HttpContext](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#reading-the-requests-by-using-httpcontext)
   * [Transporting the user to banks](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#transporting-the-user-to-banks)
-* [Creating and publishing a Nuget]()
-  * [Configuring the Nuget package]()
-  * [Publishing the Nuget]()
+* [Creating and publishing a Nuget](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#creating-and-publishing-a-nuget)
 * [Gateways Samples](https://github.com/Sina-Soltani/Parbad/tree/master/src/Parbad/GatewayProviders)
 
 # Start from the beginning
