@@ -65,13 +65,6 @@ public class HeroGateway : Gateway<HeroGatewayAccount>
    public async Task<IPaymentVerifyResult> VerifyAsnyc(InvoiceContext context, CancellationToken cancellationToken = default)
    {
       // implementation...
-      return new PaymentVerifyResult
-      {
-         IsSucceed = [True | False],
-         GatewayAccountName = "GATEWAY ACCOUNT NAME",
-         TransactionCode = "THE IMPORTANT CODE THAT YOU RECEIVED FROM THE BANK",
-         Message = "" // optional
-      }
    }
 
    public Task<IPaymentRefundResult> RefundAsnyc(InvoiceContext context, Money amount, CancellationToken cancellationToken = default)
