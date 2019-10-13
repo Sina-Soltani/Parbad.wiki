@@ -19,11 +19,13 @@ In this article you will learn:
 
 # Start from the beginning
 
+We want to create a new gateway which called **HeroGateway**
+
 ### Creating the project
 First of all, let's create the project.
 * Open the Visual Studio
 * File -> New -> Project -> Class Library (.NET Standard 2 or later)
-* Enter the project name. Suggested name: **[GATEWAY NAME].Parbad.Gateway** - This is the name of your nuget package that users will see. (Please don't use the Parbad prefix name)
+* Enter the project name. Suggested name: **Hero.Parbad.Gateway** - This is the name of your nuget package that users will see. (Please don't use the Parbad prefix name)
 
 ### Installing the Parbad package
 Enter the bellow command inside the Package Manager Console or install it using the Visual Package Manager.
@@ -35,7 +37,7 @@ Install-Package Parbad
 
 We start with defining the Account class like so:
 ```csharp
-public class MyGatewayAccount : GatewayAccount
+public class HeroGatewayAccount : GatewayAccount
 {
    public int MyPropertyA { get; set; }
 
@@ -46,9 +48,9 @@ public class MyGatewayAccount : GatewayAccount
 
 Then define your gateway class and implement the methods:
 ```csharp
-public class MyGateway : Gateway<MyGatewayAccount>
+public class HeroGateway : Gateway<HeroGatewayAccount>
 {
-   public MyGateway(IGatewayAccountProvider<MellatGatewayAccount> accountProvider) : base(accountProvider)
+   public HeroGateway(IGatewayAccountProvider<HeroGatewayAccount> accountProvider) : base(accountProvider)
    {
    }
    public Task<IPaymentRequestResult> RequestAsnyc(Invoice invoice, CancellationToken cancellationToken = default)
@@ -74,11 +76,11 @@ public class MyGateway : Gateway<MyGatewayAccount>
    }
 }
 ```
-Users can use your gateway by giving the name "My" (without "Gateway") when they create an invoice.
+Users can use your gateway by giving the name "Hero" (without "Gateway") when they create an invoice.
 Another way to set the name of your gateway is using the [Gateway] attribute like so:
 ```csharp
-[Gateway("NAME OF THE GATEWAY")]
-public class MyGateway : Gateway<MyGatewayAccount>
+[Gateway("Hero")]
+public class HeroGateway : Gateway<HeroGatewayAccount>
 {
 }
 ```
@@ -90,22 +92,22 @@ Until here is everything done with the definitions.
 
 Let's create some extension methods to make it easier for users to use our gateway.
 ```csharp
-public static class MyGatewayBuilderExtensions
+public static class HeroGatewayBuilderExtensions
 {
-   public static IGatewayConfigurationBuilder<MyGateway> AddMyGateway(this IGatewayBuilder builder)
+   public static IGatewayConfigurationBuilder<HeroGateway> AddHero(this IGatewayBuilder builder)
    {
       // Set the base URL of the bank like: "https://www.bank.com/"
-      return builder.AddGateway<MyGateway>(new Uri("The URL of the bank"));
+      return builder.AddGateway<HeroGateway>(new Uri("The URL of the bank"));
    }
 
-   public static IGatewayConfigurationBuilder<MyGateway> WithAccounts(this IGatewayConfigurationBuilder<MyGateway> builder, Action<IGatewayAccountBuilder<MyGatewayAccount>> configureAccounts)
+   public static IGatewayConfigurationBuilder<HeroGateway> WithAccounts(this IGatewayConfigurationBuilder<HeroGateway> builder, Action<IGatewayAccountBuilder<HeroGatewayAccount>> configureAccounts)
    {
       return builder.WithAccounts(configureAccounts);
    }
 
-   public static IInvoiceBuilder UseMy(this IInvoiceBuilder builder)
+   public static IInvoiceBuilder UseHero(this IInvoiceBuilder builder)
    {
-      return builder.UseGateway("My");
+      return builder.UseGateway("Hero");
    }
 }
 ```
@@ -115,9 +117,9 @@ public static class MyGatewayBuilderExtensions
 ### Getting the accounts
 Users can add their bank account information in startup of their websites. You can get the accounts like so:
 ```csharp
-public class MyGateway : Gateway<MyGatewayAccount>
+public class HeroGateway : Gateway<HeroGatewayAccount>
 {
-   public MyGateway(IGatewayAccountProvider<MyGatewayAccount> accountProvider) : base(accountProvider)
+   public HeroGateway(IGatewayAccountProvider<HeroGatewayAccount> accountProvider) : base(accountProvider)
    {
    }
 
@@ -143,14 +145,14 @@ Parbad will give you an account for the specified invoice.
 ### Communicating with the banks by using HttpClient
 Parbad can give you a specific HttpClient for communicating with the bank. You only need to inject it inside the constructor of your gateway class like so:
 ```csharp
-public class MyGateway : Gateway<MyGatewayAccount>
+public class HeroGateway : Gateway<HeroGatewayAccount>
 {
    private readonly HttpClient _httpClient;
 
-   public MyGateway(IGatewayAccountProvider<MyGatewayAccount> accountProvider,
+   public HeroGateway(IGatewayAccountProvider<HeroGatewayAccount> accountProvider,
                     IHttpClientFactory httpClientFactory) : base(accountProvider)
    {
-      _httpClient = _httpClientFactory.CreateClient("MyGateway"); // complete name of your gateway
+      _httpClient = _httpClientFactory.CreateClient("HeroGateway"); // complete name of your gateway
    }
 }
 ```
@@ -170,11 +172,11 @@ public async Task<IPaymentRequestResult> RequestAsnyc(Invoice invoice, Cancellat
 ### Reading the requests by using HttpContext
 When the clients pay the money inside the bank website, they will return to your website and this is the moment that you must read the information that the bank has sent to you. You can do this like so:
 ```csharp
-public class MyGateway : Gateway<MyGatewayAccount>
+public class HeroGateway : Gateway<HeroGatewayAccount>
 {
    private readonly IHttpContextAccessor _httpContextAccessor;
 
-   public MyGateway(IGatewayAccountProvider<MyGatewayAccount> accountProvider,
+   public HeroGateway(IGatewayAccountProvider<HeroGatewayAccount> accountProvider,
                     IHttpContextAccessor httpContextAccessor) : base(accountProvider)
    {
       _httpContextAccessor = httpContextAccessor;
@@ -193,11 +195,11 @@ public class MyGateway : Gateway<MyGatewayAccount>
 
 Transporting by posting a form:
 ```csharp
-public class MyGateway : Gateway<MyGatewayAccount>
+public class HeroGateway : Gateway<HeroGatewayAccount>
 {
    private readonly IHttpContextAccessor _httpContextAccessor;
 
-   public MyGateway(IGatewayAccountProvider<MyGatewayAccount> accountProvider,
+   public HeroGateway(IGatewayAccountProvider<HeroGatewayAccount> accountProvider,
                     IHttpContextAccessor httpContextAccessor) : base(accountProvider)
    {
       _httpContextAccessor = httpContextAccessor;
@@ -228,11 +230,11 @@ public class MyGateway : Gateway<MyGatewayAccount>
 
 Transporting by redirecting the user:
 ```csharp
-public class MyGateway : Gateway<MyGatewayAccount>
+public class HeroGateway : Gateway<HeroGatewayAccount>
 {
    private readonly IHttpContextAccessor _httpContextAccessor;
 
-   public MyGateway(IGatewayAccountProvider<MyGatewayAccount> accountProvider,
+   public HeroGateway(IGatewayAccountProvider<HeroGatewayAccount> accountProvider,
                     IHttpContextAccessor httpContextAccessor) : base(accountProvider)
    {
       _httpContextAccessor = httpContextAccessor;
@@ -259,7 +261,7 @@ public class MyGateway : Gateway<MyGatewayAccount>
 
 * Inside the Visual Studio, click on your project and then press `Alt + Enter` to open the project settings.
 * Open the `Package` tab and fill the information of your project there.
-* Make sure again that the package name is the correct one (For example: MyGateway.Parbad.Gateway).
+* Make sure again that the package name is the correct one (For example: Hero.Parbad.Gateway).
 * Change the Solution Configuration to `Release` and finally right click on your project and select the `Pack` menu.
 
 You can now publish your created Nuget package in package managers like nuget.org.
