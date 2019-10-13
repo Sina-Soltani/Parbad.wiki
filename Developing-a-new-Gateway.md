@@ -216,7 +216,7 @@ public class HeroGateway : Gateway<HeroGatewayAccount>
 
       return new PaymentRequestResult
       {
-         IsSucceed = true,
+         IsSucceed = True | False,
          GatewayAccountName = "Gateway Account Name",
          GatewayTransporter = transporter,
          Message = "" // optional
