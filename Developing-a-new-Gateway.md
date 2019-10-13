@@ -145,7 +145,7 @@ public class MyGateway : Gateway<MyGatewayAccount>
    public MyGateway(IGatewayAccountProvider<MyGatewayAccount> accountProvider,
                     IHttpClientFactory httpClientFactory) : base(accountProvider)
    {
-      _httpClient = _httpClientFactory.CreateClient(this);
+      _httpClient = _httpClientFactory.CreateClient("My"); // name of your gateway
    }
 }
 ```
