@@ -58,12 +58,12 @@ public class MyGateway : Gateway<MyGatewayAccount>
       // implementation...
    }
 
-   public Task<IPaymentVerifyResult> VerifyAsnyc(VerifyContext context, CancellationToken cancellationToken = default)
+   public Task<IPaymentVerifyResult> VerifyAsnyc(InvoiceContext context, CancellationToken cancellationToken = default)
    {
       // implementation...
    }
 
-   public Task<IPaymentRefundResult> RefundAsnyc(VerifyContext context, Money amount, CancellationToken cancellationToken = default)
+   public Task<IPaymentRefundResult> RefundAsnyc(InvoiceContext context, Money amount, CancellationToken cancellationToken = default)
    {
       // implementation...
    }
@@ -116,12 +116,12 @@ public class MyGateway : Gateway<MyGatewayAccount>
       var account = await GetAccountAsync(invoice);
    }
 
-   public Task<IPaymentVerifyResult> VerifyAsnyc(VerifyContext context, CancellationToken cancellationToken = default)
+   public Task<IPaymentVerifyResult> VerifyAsnyc(InvoiceContext context, CancellationToken cancellationToken = default)
    {
       var account = await GetAccountAsync(context.Payment);
    }
 
-   public Task<IPaymentRefundResult> RefundAsnyc(VerifyContext context, Money amount, CancellationToken cancellationToken = default)
+   public Task<IPaymentRefundResult> RefundAsnyc(InvoiceContext context, Money amount, CancellationToken cancellationToken = default)
    {
       var account = await GetAccountAsync(context.Payment);
    }
@@ -170,7 +170,7 @@ public class MyGateway : Gateway<MyGatewayAccount>
       _httpContextAccessor = httpContextAccessor;
    }
 
-   public Task<IPaymentVerifyResult> VerifyAsnyc(VerifyContext context, CancellationToken cancellationToken = default)
+   public Task<IPaymentVerifyResult> VerifyAsnyc(InvoiceContext context, CancellationToken cancellationToken = default)
    {
       var key1 = _httpContextAccessor.HttpContext.Request.Form["key1"];
       var key2 = _httpContextAccessor.HttpContext.Request.Form["key1"];
