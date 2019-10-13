@@ -19,7 +19,7 @@ In this article you will learn:
 
 # Start from the beginning
 
-We want to create a new gateway which called **HeroGateway**
+We want to create a new gateway which called **Hero**
 
 ### Creating the project
 First of all, let's create the project.
