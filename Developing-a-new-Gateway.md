@@ -153,7 +153,7 @@ public class HeroGateway : Gateway<HeroGatewayAccount>
    }
 }
 ```
-The method `_httpClientFactory.CreateClient("HerGateway")` gives you the unique HttpClient with pre defined base address that you need.
+The method `_httpClientFactory.CreateClient("HeroGateway")` gives you the unique HttpClient with pre defined base address that you need.
 
 **Note:** The created HttpClient has already the base URL. So you can easily send and receive with the relational URLs like: `"/request"`
 
