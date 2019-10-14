@@ -149,7 +149,7 @@ public class HeroGateway : Gateway<HeroGatewayAccount>
    public HeroGateway(IGatewayAccountProvider<HeroGatewayAccount> accountProvider,
                     IHttpClientFactory httpClientFactory) : base(accountProvider)
    {
-      _httpClient = _httpClientFactory.CreateClient("HeroGateway"); // complete name of your gateway
+      _httpClient = _httpClientFactory.CreateClient("HeroGateway"); // The complete name of your gateway
    }
 }
 ```
