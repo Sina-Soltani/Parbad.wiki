@@ -1,4 +1,4 @@
-## Install Parbad
+## Install Parbad (Main Package)
 Nuget Package Manager:
 ```
 Install-Package Parbad
