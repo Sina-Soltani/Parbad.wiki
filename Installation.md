@@ -8,20 +8,6 @@ Install-Package Parbad
 dotnet add package Parbad
 ```
 
-## ASP.NET WebForms
-Nuget Package Manager:
-```
-Install-Package Parbad.Owin
-```
-
-
-## ASP.NET MVC
-Nuget Package Manager:
-```
-Install-Package Parbad.Mvc5
-```
-
-
 ## ASP.NET CORE
 Nuget Package Manager:
 ```
@@ -30,6 +16,18 @@ Install-Package Parbad.AspNetCore
 .NET CLI:
 ```
 dotnet add package Parbad.AspNetCore
+```
+
+## ASP.NET MVC
+Nuget Package Manager:
+```
+Install-Package Parbad.Mvc5
+```
+
+## ASP.NET WebForms
+Nuget Package Manager:
+```
+Install-Package Parbad.Owin
 ```
 
 ## Storages
