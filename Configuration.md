@@ -8,8 +8,8 @@
    * [Adding an account using a custom source (such as Database)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#adding-an-account-using-a-custom-source-such-as-database)
    * [Adding multiple accounts](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#adding-multiple-accounts)
 3. [Web Application Integration](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#web-application-integration)
-   * [ASP.NET WebForms & ASP.NET MVC](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#aspnet-webforms--aspnet-mvc)
    * [ASP.NET CORE](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#aspnet-core)
+   * [ASP.NET WebForms & ASP.NET MVC](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#aspnet-webforms--aspnet-mvc)
 4. [Storage](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#storage)
    * [Using Cached Storages (Memory Cache, Distributed Cache)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-cached-storage)
    * [Using EntityFramework Core](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-entityframework-core)
@@ -177,6 +177,10 @@ See also: [Requesting a payment with a specific account](https://github.com/Sina
 
 # Web Application Integration
 
+### ASP.NET CORE
+```csharp
+.ConfigureHttpContext(builder => builder.UseDefaultAspNetCore())
+```
 
 ### ASP.NET WebForms & ASP.NET MVC
 ```csharp
@@ -184,10 +188,6 @@ See also: [Requesting a payment with a specific account](https://github.com/Sina
 ```
 Note: The method _builder.UseOwin_ also has other overloads that you can use.
 
-### ASP.NET CORE
-```csharp
-.ConfigureHttpContext(builder => builder.UseDefaultAspNetCore())
-```
 See also the [Installation](https://github.com/Sina-Soltani/Parbad/wiki/Installation) page.
 
 # Storage
