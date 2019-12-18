@@ -18,18 +18,20 @@ To use the Virtual Gateway, first you need to configure it.
 
 Then register the virtual gateway middleware.
 
-### ASP.NET WebForms
-**Startup.cs** file
+### ASP.NET CORE
 
 ```csharp
-public void Configuration(IAppBuilder app)
+public void Configure(IApplicationBuilder app, IHostingEnvironment env)
 {
-   var parbadBuilder = ParbadBuilder.CreateDefaultBuilder()
-                                    // configurations
-                                    .Build();
+   app.UseMvc(routes =>
+   {
+      routes.MapRoute(
+               name: "default",
+               template: "{controller=Home}/{action=Index}/{id?}");
+   });
 
-   // Add the Parbad Virtual Gateway
-   app.UseParbadVirtualGateway(parbadBuilder.Services);
+   // Register the Virtual Gateway
+   app.UseParbadVirtualGateway();
 }
 ```
 
@@ -52,20 +54,18 @@ public void Configuration(IAppBuilder app)
 }
 ```
 
-### ASP.NET CORE
+### ASP.NET WebForms
+**Startup.cs** file
 
 ```csharp
-public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+public void Configuration(IAppBuilder app)
 {
-   app.UseMvc(routes =>
-   {
-      routes.MapRoute(
-               name: "default",
-               template: "{controller=Home}/{action=Index}/{id?}");
-   });
+   var parbadBuilder = ParbadBuilder.CreateDefaultBuilder()
+                                    // configurations
+                                    .Build();
 
-   // Register the Virtual Gateway
-   app.UseParbadVirtualGateway();
+   // Add the Parbad Virtual Gateway
+   app.UseParbadVirtualGateway(parbadBuilder.Services);
 }
 ```
 
