@@ -71,7 +71,14 @@ public void Configuration(IAppBuilder app)
 
 ## Usage
 ```csharp
-var result = _onlinePayment.Request(Gateways.ParbadVirtualGateway, 123, 25000, "http://www.mywebsite.com/foo/bar/");
+var result = await _onlinePayment.RequestAsync(invoice =>
+{
+   invoice
+      .SetTrackingNumber(123)
+      .SetAmount(2000)
+      .SetCallbackUrl("http://www.mywebsite.com/foo/bar/")
+      .UseParbadVirtual();
+});
 ```
 
 Parbad will redirect the client to Virtual Gateway.
