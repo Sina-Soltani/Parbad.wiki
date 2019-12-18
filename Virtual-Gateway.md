@@ -79,6 +79,11 @@ var result = await _onlinePayment.RequestAsync(invoice =>
       .SetCallbackUrl("http://www.mywebsite.com/foo/bar/")
       .UseParbadVirtual();
 });
+
+if (result.IsSucceed)
+{
+   return result.GatewayTransporter.TransportToGateway();
+}
 ```
 
 Parbad will redirect the client to Virtual Gateway.
