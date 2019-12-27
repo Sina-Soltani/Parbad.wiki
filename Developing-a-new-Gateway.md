@@ -93,8 +93,7 @@ public static class HeroGatewayBuilderExtensions
 {
    public static IGatewayConfigurationBuilder<HeroGateway> AddHero(this IGatewayBuilder builder)
    {
-      // Set the base URL of the bank like: "https://www.bank.com/"
-      return builder.AddGateway<HeroGateway>(new Uri("The URL of the bank"));
+      return builder.AddGateway<HeroGateway>();
    }
 
    public static IGatewayConfigurationBuilder<HeroGateway> WithAccounts(this IGatewayConfigurationBuilder<HeroGateway> builder, Action<IGatewayAccountBuilder<HeroGatewayAccount>> configureAccounts)
@@ -149,13 +148,11 @@ public class HeroGateway : Gateway<HeroGatewayAccount>
    public HeroGateway(IGatewayAccountProvider<HeroGatewayAccount> accountProvider,
                     IHttpClientFactory httpClientFactory) : base(accountProvider)
    {
-      _httpClient = _httpClientFactory.CreateClient("HeroGateway"); // The complete name of your gateway
+      _httpClient = _httpClientFactory.CreateClient(this); // The complete name of your gateway
    }
 }
 ```
-The method `_httpClientFactory.CreateClient("HeroGateway")` gives you the unique HttpClient with pre defined base address that you need.
-
-**Note:** The created HttpClient has already the base URL. So you can easily send and receive with the relational URLs like: `"/request"`
+The method `_httpClientFactory.CreateClient(this)` gives you the unique HttpClient with pre defined base address that you need.
 
 Now you can communicate with the bank that you want like so:
 
@@ -266,7 +263,7 @@ public class HeroGateway : Gateway<HeroGatewayAccount>
                       IHttpClientFactory httpClientFactory) : base(accountProvider)
    {
       _httpContextAccessor = httpContextAccessor;
-      _httpClient = httpClientFactory.CreateClient("HeroGateway");
+      _httpClient = httpClientFactory.CreateClient(this);
    }
 
    public async Task<IPaymentRequestResult> RequestAsnyc(Invoice invoice, CancellationToken cancellationToken = default)
@@ -300,7 +297,7 @@ public class HeroGateway : Gateway<HeroGatewayAccount>
                       IHttpClientFactory httpClientFactory) : base(accountProvider)
    {
       _httpContextAccessor = httpContextAccessor;
-      _httpClient = httpClientFactory.CreateClient("HeroGateway");
+      _httpClient = httpClientFactory.CreateClient(this);
    }
 
    public Task<IPaymentVerifyResult> VerifyAsnyc(InvoiceContext context, CancellationToken cancellationToken = default)
@@ -332,7 +329,7 @@ public class HeroGateway : Gateway<HeroGatewayAccount>
                       IHttpClientFactory httpClientFactory) : base(accountProvider)
    {
       _httpContextAccessor = httpContextAccessor;
-      _httpClient = httpClientFactory.CreateClient("HeroGateway");
+      _httpClient = httpClientFactory.CreateClient(this);
    }
 
    public Task<IPaymentVerifyResult> RefundAsnyc(InvoiceContext context, Money amount, CancellationToken cancellationToken = default)
