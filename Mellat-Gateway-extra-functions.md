@@ -9,8 +9,7 @@ var result = _onlinePayment.Request(invoice =>
    invoice
        //other info...
        .SetAmount(50000)
-       .AddMellatCumulativeAccount(subServiceId: 330, amount: 20000, payerId: 22)
-       .AddMellatCumulativeAccount(subServiceId: 333, amount: 30000);
+       .UseMellat(mellat => mellat.AddMellatCumulativeAccount(<SUB SERVICE ID>, <AMOUNT>));
 });
 ```
 
