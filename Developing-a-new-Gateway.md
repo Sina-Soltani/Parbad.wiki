@@ -52,7 +52,7 @@ public class HeroGatewayAccount : GatewayAccount
 
 Then define your gateway class and implement the methods:
 ```csharp
-public class HeroGateway : Gateway<HeroGatewayAccount>
+public class HeroGateway : GatewayBase<HeroGatewayAccount>
 {
    public HeroGateway(IGatewayAccountProvider<HeroGatewayAccount> accountProvider) : base(accountProvider)
    {
@@ -77,7 +77,7 @@ Users can use your gateway by giving the name "Hero" (without "Gateway") when th
 Another way to set the name of your gateway is using the [Gateway] attribute like so:
 ```csharp
 [Gateway("Hero")]
-public class HeroGateway : Gateway<HeroGatewayAccount>
+public class HeroGateway : GatewayBase<HeroGatewayAccount>
 {
 }
 ```
@@ -113,7 +113,7 @@ public static class HeroGatewayBuilderExtensions
 ### Getting the accounts
 Users can add their bank account information in startup of their websites. You can get the accounts like so:
 ```csharp
-public class HeroGateway : Gateway<HeroGatewayAccount>
+public class HeroGateway : GatewayBase<HeroGatewayAccount>
 {
    public HeroGateway(IGatewayAccountProvider<HeroGatewayAccount> accountProvider) : base(accountProvider)
    {
@@ -141,7 +141,7 @@ Parbad will give you an account for the specified invoice.
 ### Communicating with the banks by using HttpClient
 Parbad can give you a specific HttpClient for communicating with the bank. You only need to inject it inside the constructor of your gateway class like so:
 ```csharp
-public class HeroGateway : Gateway<HeroGatewayAccount>
+public class HeroGateway : GatewayBase<HeroGatewayAccount>
 {
    private readonly HttpClient _httpClient;
 
@@ -166,7 +166,7 @@ public async Task<IPaymentRequestResult> RequestAsnyc(Invoice invoice, Cancellat
 ### Reading the requests by using HttpContext
 When the clients pay the money inside the bank website, they will return to your website and this is the moment that you must read the information that the bank has sent to you. You can do this like so:
 ```csharp
-public class HeroGateway : Gateway<HeroGatewayAccount>
+public class HeroGateway : GatewayBase<HeroGatewayAccount>
 {
    private readonly IHttpContextAccessor _httpContextAccessor;
 
@@ -189,7 +189,7 @@ public class HeroGateway : Gateway<HeroGatewayAccount>
 
 Transporting by posting a form:
 ```csharp
-public class HeroGateway : Gateway<HeroGatewayAccount>
+public class HeroGateway : GatewayBase<HeroGatewayAccount>
 {
    private readonly IHttpContextAccessor _httpContextAccessor;
 
@@ -224,7 +224,7 @@ public class HeroGateway : Gateway<HeroGatewayAccount>
 
 Transporting by redirecting the user:
 ```csharp
-public class HeroGateway : Gateway<HeroGatewayAccount>
+public class HeroGateway : GatewayBase<HeroGatewayAccount>
 {
    private readonly IHttpContextAccessor _httpContextAccessor;
 
@@ -253,7 +253,7 @@ public class HeroGateway : Gateway<HeroGatewayAccount>
 
 ### Implementing the Request method
 ```csharp
-public class HeroGateway : Gateway<HeroGatewayAccount>
+public class HeroGateway : GatewayBase<HeroGatewayAccount>
 {
    private readonly IHttpContextAccessor _httpContextAccessor;
    private readonly HttpClient _httpClient;
@@ -287,7 +287,7 @@ public class HeroGateway : Gateway<HeroGatewayAccount>
 
 ### Implementing the Verify method
 ```csharp
-public class HeroGateway : Gateway<HeroGatewayAccount>
+public class HeroGateway : GatewayBase<HeroGatewayAccount>
 {
    private readonly IHttpContextAccessor _httpContextAccessor;
    private readonly HttpClient _httpClient;
@@ -319,7 +319,7 @@ public class HeroGateway : Gateway<HeroGatewayAccount>
 
 ### Implementing the Refund method
 ```csharp
-public class HeroGateway : Gateway<HeroGatewayAccount>
+public class HeroGateway : GatewayBase<HeroGatewayAccount>
 {
    private readonly IHttpContextAccessor _httpContextAccessor;
    private readonly HttpClient _httpClient;
@@ -358,7 +358,7 @@ Parbad saves the DatabaseAdditionalData inside the Storage as string JSON and yo
 
 Example:
 ```csharp
-public class HeroGateway : Gateway<HeroGatewayAccount>
+public class HeroGateway : GatewayBase<HeroGatewayAccount>
 {
    public HeroGateway(IGatewayAccountProvider<HeroGatewayAccount> accountProvider) : base(accountProvider)
    {
