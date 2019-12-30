@@ -19,7 +19,7 @@ var result = _onlinePayment.Request(invoice =>
           .SetTrackingNumber(123)
           .SetAmount(25000)
           .SetCallbackUrl("http://www.mywebsite.com/foo/bar/")
-          .UseGateway("Mellat");
+          .SetGateway("Mellat");
 
         // OR
 
