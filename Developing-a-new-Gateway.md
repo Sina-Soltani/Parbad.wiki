@@ -103,7 +103,7 @@ public static class HeroGatewayBuilderExtensions
 
    public static IInvoiceBuilder UseHero(this IInvoiceBuilder builder)
    {
-      return builder.UseGateway("Hero");
+      return builder.SetGateway("Hero");
    }
 }
 ```
