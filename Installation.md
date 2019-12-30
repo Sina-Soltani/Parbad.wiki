@@ -52,3 +52,15 @@ Install-Package Parbad.Storage.EntityFrameworkCore
 ```
 dotnet add package Parbad.Storage.EntityFrameworkCore
 ```
+
+## Gateways
+
+### ZarinPal Gateway
+Nuget Package Manager:
+```
+Install-Package Parbad.Gateway.ZarinPal
+```
+.NET CLI:
+```
+dotnet add package Parbad.Gateway.ZarinPal
+```
