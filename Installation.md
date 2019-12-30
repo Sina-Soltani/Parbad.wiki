@@ -1,4 +1,11 @@
-## Install Parbad (Main Package)
+* [Main Package](https://github.com/Sina-Soltani/Parbad/wiki/Installation/#install-parbad-main-package)
+* [ASP.NET CORE](https://github.com/Sina-Soltani/Parbad/wiki/Installation/#aspnet-core)
+* [ASP.NET MVC](https://github.com/Sina-Soltani/Parbad/wiki/Installation/#aspnet-mvc)
+* [ASP.NET WebForms](https://github.com/Sina-Soltani/Parbad/wiki/Installation/#aspnet-webforms)
+* [Storage](https://github.com/Sina-Soltani/Parbad/wiki/Installation/#storage)
+* [Gateways](https://github.com/Sina-Soltani/Parbad/wiki/Installation/#gateways)
+
+## Main Package
 Nuget Package Manager:
 ```
 Install-Package Parbad
@@ -30,7 +37,7 @@ Nuget Package Manager:
 Install-Package Parbad.Owin
 ```
 
-## Storages
+## Storage
 [What is storage?](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#storage)
 
 ### Memory Cache and Distributed Cache
