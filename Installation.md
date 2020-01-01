@@ -6,6 +6,8 @@
 * [Gateways](https://github.com/Sina-Soltani/Parbad/wiki/Installation#gateways)
 
 ## Main Package
+Including Mellat, Asan Pardakht, Melli, Saman, Parsian, Pasargad and Iran Kish gateways.
+
 Nuget Package Manager:
 ```
 Install-Package Parbad
