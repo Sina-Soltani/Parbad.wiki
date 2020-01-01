@@ -3,6 +3,14 @@ In another word, you don't need to have a real bank account to test your applica
 
 ![Virtual Gateway](https://github.com/Sina-Soltani/Parbad/blob/master/images/ParbadVirtualGateway.v2.png)
 
+* [Configuration](https://github.com/Sina-Soltani/Parbad/wiki/Virtual-Gateway#configuration)
+* [Enabling the Virtual Gateway](https://github.com/Sina-Soltani/Parbad/wiki/Virtual-Gateway#enabling-the-virtual-gateway)
+* * [ASP.NET CORE](https://github.com/Sina-Soltani/Parbad/wiki/Virtual-Gateway#aspnet-core)
+* * [ASP.NET MVC](https://github.com/Sina-Soltani/Parbad/wiki/Virtual-Gateway#aspnet-mvc)
+* * [ASP.NET WebForms](https://github.com/Sina-Soltani/Parbad/wiki/Virtual-Gateway#aspnet-webforms)
+* [Usage](https://github.com/Sina-Soltani/Parbad/wiki/Virtual-Gateway#usage)
+
+## Configuration
 To use the Virtual Gateway, first you need to configure it.
 
 ```csharp
@@ -16,10 +24,14 @@ To use the Virtual Gateway, first you need to configure it.
 ```
 **Note**: Make sure that the _GatewayPath_ starts with a "/".
 
-Then register the virtual gateway middleware.
+## Enabling the Virtual Gateway
 
 ### ASP.NET CORE
-
+Install the ASP.NET CORE package:
+```
+Install-Package Parbad.AspNetCore
+```
+`Startup.cs` file:
 ```csharp
 public void Configure(IApplicationBuilder app, IHostingEnvironment env)
 {
@@ -36,7 +48,11 @@ public void Configure(IApplicationBuilder app, IHostingEnvironment env)
 ```
 
 ### ASP.NET MVC
-**Startup.cs** file
+Install the ASP.NET MVC package:
+```
+Install-Package Parbad.Mvc5
+```
+`Startup.cs` file:
 
 ```csharp
 public void Configuration(IAppBuilder app)
@@ -55,7 +71,11 @@ public void Configuration(IAppBuilder app)
 ```
 
 ### ASP.NET WebForms
-**Startup.cs** file
+Install the ASP.NET WebForms package:
+```
+Install-Package Parbad.Owin
+```
+`Startup.cs` file:
 
 ```csharp
 public void Configuration(IAppBuilder app)
