@@ -182,7 +182,7 @@ See also: [Requesting a payment with a specific account](https://github.com/Sina
 .ConfigureHttpContext(builder => builder.UseDefaultAspNetCore())
 ```
 
-### ASP.NET WebForms & ASP.NET MVC
+### ASP.NET MVC & ASP.NET WebForms
 ```csharp
 .ConfigureHttpContext(builder => builder.UseOwinFromCurrentHttpContext())
 ```
