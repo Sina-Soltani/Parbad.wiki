@@ -9,7 +9,7 @@
    * [Adding multiple accounts](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#adding-multiple-accounts)
 3. [Web Application Integration](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#web-application-integration)
    * [ASP.NET CORE](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#aspnet-core)
-   * [ASP.NET WebForms & ASP.NET MVC](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#aspnet-webforms--aspnet-mvc)
+   * [ASP.NET MVC & ASP.NET WebForms](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#aspnet-mvc--aspnet-webforms)
 4. [Storage](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#storage)
    * [Using Cached Storages (Memory Cache, Distributed Cache)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-cached-storage)
    * [Using EntityFramework Core](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-entityframework-core)
