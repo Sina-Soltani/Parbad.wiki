@@ -1,4 +1,4 @@
-* [Main Package](https://github.com/Sina-Soltani/Parbad/wiki/Installation#install-parbad-main-package)
+* [Main Package](https://github.com/Sina-Soltani/Parbad/wiki/Installation#main-package)
 * [Web Integration](https://github.com/Sina-Soltani/Parbad/wiki/Installation#web-integration)
   * [ASP.NET CORE](https://github.com/Sina-Soltani/Parbad/wiki/Installation#aspnet-core)
   * [ASP.NET MVC](https://github.com/Sina-Soltani/Parbad/wiki/Installation#aspnet-mvc)
