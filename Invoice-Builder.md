@@ -45,8 +45,7 @@ The gateways names are:
 ```csharp
 var result = _onlinePayment.Request(invoice =>
 {
-    invoice
-          .UseAutoIncrementTrackingNumber()
+    invoice.UseAutoIncrementTrackingNumber()
 });
 ```
 It generates automatically a new tracking number which is one unit greater than the latest number.
@@ -55,8 +54,7 @@ It generates automatically a new tracking number which is one unit greater than 
 ```csharp
 var result = _onlinePayment.Request(invoice =>
 {
-    invoice
-          .UseAutoRandomTrackingNumber()
+    invoice.UseAutoRandomTrackingNumber()
 });
 ```
 It generates automatically a new tracking number which is an Int64 number.
@@ -65,8 +63,7 @@ It generates automatically a new tracking number which is an Int64 number.
 ```csharp
 var result = _onlinePayment.Request(invoice =>
 {
-    invoice
-          .UseAccount("Account 1");
+    invoice.UseAccount("Account 1");
 });
 ```
 See also [Adding multiple accounts](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#adding-multiple-accounts)
