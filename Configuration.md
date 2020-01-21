@@ -128,7 +128,7 @@ public class MellatAccountSource : IGatewayAccountSource<MellatGatewayAccount>
 
     public async Task AddAccountsAsync(IGatewayAccountCollection<MellatGatewayAccount> accounts)
     {
-        var mellatAccountSettings = _settingsService.GetSettings();
+        var mellatAccountSettings = await _settingsService.GetSettingsAsync();
 
         accounts.Add(mellatAccountSettings);
     }
