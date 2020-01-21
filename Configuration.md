@@ -290,7 +290,7 @@ public class MyStorage : IStorage
    // implementations here...
 }
 ```
-Note: You can also inject any service inside your storage if you need.
+Note: You can also inject any service inside your storage if you need. The injected services must be registered with your dependency injection.
 
 Now just add it like so:
 ```csharp
