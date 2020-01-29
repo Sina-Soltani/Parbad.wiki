@@ -49,7 +49,7 @@ Install-Package Parbad.Owin
 ```
 
 ## Storage
-[What is storage?](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#storage)
+[What is Storage?](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#storage)
 
 ### [Memory Cache and Distributed Cache](https://www.nuget.org/packages/Parbad.Storage.Cache/)
 Nuget Package Manager:
