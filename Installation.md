@@ -10,6 +10,7 @@
   * [Mellat, Melli, Saman, Parsian, Pasargad, Iran Kish, Asan Pardakht](https://github.com/Sina-Soltani/Parbad/wiki/Installation#mellat-melli-saman-parsian-pasargad-iran-kish-asan-pardakht)
   * [ZarinPal](https://github.com/Sina-Soltani/Parbad/wiki/Installation#zarinpal)
   * [Pay.ir](https://github.com/Sina-Soltani/Parbad/wiki/Installation#payir)
+  * [IdPay.ir](https://github.com/Sina-Soltani/Parbad/wiki/Installation#idpay)
 
 ## [Main Package](https://www.nuget.org/packages/Parbad/)
 Including Mellat, Asan Pardakht, Melli, Saman, Parsian, Pasargad and Iran Kish gateways.
@@ -92,4 +93,14 @@ Install-Package Parbad.Gateway.PayIr
 .NET CLI:
 ```
 dotnet add package Parbad.Gateway.PayIr
+```
+
+### [IDPay.ir](https://www.nuget.org/packages/Parbad.Gateway.IdPay/)
+Nuget Package Manager:
+```
+Install-Package Parbad.Gateway.IdPay
+```
+.NET CLI:
+```
+dotnet add package Parbad.Gateway.IdPay
 ```
