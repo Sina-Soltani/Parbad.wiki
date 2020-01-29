@@ -10,7 +10,7 @@
   * [Mellat, Melli, Saman, Parsian, Pasargad, Iran Kish, Asan Pardakht](https://github.com/Sina-Soltani/Parbad/wiki/Installation#mellat-melli-saman-parsian-pasargad-iran-kish-asan-pardakht)
   * [ZarinPal](https://github.com/Sina-Soltani/Parbad/wiki/Installation#zarinpal)
   * [Pay.ir](https://github.com/Sina-Soltani/Parbad/wiki/Installation#payir)
-  * [IdPay.ir](https://github.com/Sina-Soltani/Parbad/wiki/Installation#idpay)
+  * [IdPay.ir](https://github.com/Sina-Soltani/Parbad/wiki/Installation#idpayir)
 
 ## [Main Package](https://www.nuget.org/packages/Parbad/)
 Including Mellat, Asan Pardakht, Melli, Saman, Parsian, Pasargad and Iran Kish gateways.
