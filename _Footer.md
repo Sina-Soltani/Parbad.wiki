@@ -1,1 +1,1 @@
-Do you use Parbad? Do you like it? Then click on the Star button!
+Do you like Parbad? Then click on the Star button!
