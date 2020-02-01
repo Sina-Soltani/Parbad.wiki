@@ -134,6 +134,7 @@ public class MellatAccountSource : IGatewayAccountSource<MellatGatewayAccount>
     }
 }
 ```
+Note: As you see, you can also inject the services that you need inside your source. The injected services (IMySettingService in the above example) must be registered using your DI library before. Otherwise Parbad cannot create the source.
 
 Then all you need to do is to tell Parbad about your custom source as follows:
 ```csharp
@@ -147,9 +148,6 @@ Then all you need to do is to tell Parbad about your custom source as follows:
         });
 })
 ```
-Note: As you see, you can also use Dependency Injection and inject the services that you need inside your source.
-
-Note: The injected services must be registered using your dependency injection before. Otherwise Parbad cannot create the source.
 
 ### Adding multiple accounts
 ```csharp
