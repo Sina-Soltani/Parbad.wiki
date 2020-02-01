@@ -128,9 +128,14 @@ public class MellatAccountSource : IGatewayAccountSource<MellatGatewayAccount>
 
     public async Task AddAccountsAsync(IGatewayAccountCollection<MellatGatewayAccount> accounts)
     {
-        var mellatAccountSettings = await _settingsService.GetSettingsAsync();
+        var settings = await _settingsService.GetSettingsAsync();
 
-        accounts.Add(mellatAccountSettings);
+        accounts.Add(new MellatGatewayAccount
+        {
+           TerminalId = settings.TerminalId,
+           UserName = settings.UserName,
+           UserPassword = settings.UserPassword
+        });
     }
 }
 ```
