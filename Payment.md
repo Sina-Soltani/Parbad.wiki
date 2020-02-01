@@ -33,60 +33,6 @@ You can also use the [Invoice Builder](https://github.com/Sina-Soltani/Parbad/wi
 
 ### Samples:
 
-### ASP.NET WebForms
-```csharp
-using Parbad;
-
-protected void BtnPay_Click(object sender, EventArgs e)
-{
-    // استفاده به صورت استاتیک و بدون تزریق وابستگی
-
-    var result = StaticOnlinePayment.Instance.Request("Mellat", 123, 25000, "http://www.mywebsite.com/foo/bar/");
-
-    if (result.IsSucceed)
-    {
-        // شما باید کد رهگیری که در شئ نتیجه است را، برای فاکتور مورد نظر در پایگاه داده خودتان ذخیره کنید
-
-        // کاربر را به سمت درگاه بانکی هدایت میکند
-        result.GatewayTransporter.Transport();
-    }
-    else
-    {
-        // درخواست پرداخت موفقیت آمیز نبود
-    }
-}
-```
-
-### ASP.NET MVC
-```csharp
-using Parbad.Mvc5;
-
-private readonly IOnlinePayment _onlinePayment;
-
-// تزریق وابستگی به کنترلر
-public PaymentController(IOnlinePayment onlinePayment)
-{
-    _onlinePayment = onlinePayment;
-}
-
-public async Task<ActionResult> Pay()
-{
-    var result = await _onlinePayment.RequestAsync("Mellat", 123, 25000, "http://www.mywebsite.com/foo/bar/");
-
-    if (result.IsSucceed)
-    {
-        // شما باید کد رهگیری که در شئ نتیجه است را، برای فاکتور مورد نظر در پایگاه داده خودتان ذخیره کنید
-
-        // کاربر را به سمت درگاه بانکی هدایت میکند
-        return result.GatewayTransporter.TransportToGateway();
-    }
-    else
-    {
-        // درخواست پرداخت موفقیت آمیز نبود
-    }
-}
-```
-
 ### ASP.NET CORE
 ```csharp
 using Parbad.AspNetCore;
@@ -104,14 +50,66 @@ public async Task<IActionResult> Pay()
 
     if (result.IsSucceed)
     {
-        // شما باید کد رهگیری که در شئ نتیجه است را، برای فاکتور مورد نظر در پایگاه داده خودتان ذخیره کنید
+        // Don't forget to save the TrackingNumber inside your database.
 
-        // کاربر را به سمت درگاه بانکی هدایت میکند
+        // It will redirect the client to the gateway.
         return result.GatewayTransporter.TransportToGateway();
     }
     else
     {
-        // do something else
+        // The request was not successful. You can see the Message property for more information.
+    }
+}
+```
+
+### ASP.NET MVC
+```csharp
+using Parbad.Mvc5;
+
+private readonly IOnlinePayment _onlinePayment;
+
+public PaymentController(IOnlinePayment onlinePayment)
+{
+    _onlinePayment = onlinePayment;
+}
+
+public async Task<ActionResult> Pay()
+{
+    var result = await _onlinePayment.RequestAsync("Mellat", 123, 25000, "http://www.mywebsite.com/foo/bar/");
+
+    if (result.IsSucceed)
+    {
+        // Don't forget to save the TrackingNumber inside your database.
+
+        // It will redirect the client to the gateway.
+        return result.GatewayTransporter.TransportToGateway();
+    }
+    else
+    {
+        // The request was not successful. You can see the Message property for more information.
+    }
+}
+```
+
+### ASP.NET WebForms
+```csharp
+using Parbad;
+
+protected void BtnPay_Click(object sender, EventArgs e)
+{
+    // Static Usage
+    var result = StaticOnlinePayment.Instance.Request("Mellat", 123, 25000, "http://www.mywebsite.com/foo/bar/");
+
+    if (result.IsSucceed)
+    {
+        // Don't forget to save the TrackingNumber inside your database.
+
+        // It will redirect the client to the gateway.
+        result.GatewayTransporter.Transport();
+    }
+    else
+    {
+        // The request was not successful. You can see the Message property for more information.
     }
 }
 ```
@@ -144,7 +142,6 @@ public async Task<IActionResult> Verify()
 ## Refunding a payment
 
 ```csharp
-// کد رهگیری صورت حساب مورد نظر
 var trackingNumber = 123;
 
 var result = _onlinePayment.RefundCompletely(trackingNumber);
