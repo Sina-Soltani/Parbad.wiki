@@ -60,11 +60,11 @@ public void Configuration(IAppBuilder app)
    var parbadBuilder = ParbadBuilder.CreateDefaultBuilder()
                                     // configurations
 
-   // Register Parbad using Autofac.
+   // Register Parbad using a DI library such as Autofac.
    containerBuilder.Populate(parbadBuilder.Services);
 
    // Add the Parbad Virtual Gateway
-   // Get IServiceProvider required by Parbad Virtual Gateway from Autofac (or your Dependency Injection library).
+   // Get IServiceProvider required by Parbad Virtual Gateway from the DI library.
    var serviceProvider = container.Resolve<IServiceProvider>();
    app.UseParbadVirtualGateway(serviceProvider);
 }
