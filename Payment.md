@@ -122,21 +122,26 @@ public async Task<IActionResult> Verify()
 {
    var invoice = await _onlinePayment.FetchAsync();
 
-   // Decide here if the invoice must be verified or canceled.
-   if (Is_There_Still_Product_In_Shop(invoice.TrackingNumber))
+   // Check if the invoice is new or it's already processed before.
+   if (invoice.Status == PaymentFetchResultStatus.AlreadyProcessed)
    {
-      // Verify the payment.
-      var verifyResult = await _onlinePayment.VerifyAsync(invoice);
-
-      // Save verifyResult.TransactionCode inside your database.
+      // You can also see if the invoice is already verified before.
+      var isAlreadyVerified = invoice.IsAlreadyVerified;
+      return Content("The payment is already processed before.");
    }
-   else
+
+   // An example of checking the invoice in your website.
+   if (!Is_There_Still_Product_In_Shop(invoice.TrackingNumber))
    {
-      // Cancel the payment.
       var cancelResult = await _onlinePayment.CancelAsync(invoice, cancellationReason: "Sorry, We have no more products to sell.");
-   }
-}
 
+      return View("CancelResult", cancelResult);
+   }
+
+   var verifyResult = await _onlinePayment.VerifyAsync(invoice);
+
+   return View(verifyResult);
+}
 ```
 
 ## Refunding a payment
