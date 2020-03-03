@@ -29,7 +29,7 @@ We want to create a new gateway which called **Hero**.
 First of all, let's create the project.
 * Open the Visual Studio
 * File -> New -> Project -> Class Library (.NET Standard 2 or later)
-* Enter the project name. Suggested name pattern: **Hero.Parbad.Gateway** - This is the name of your nuget package that users will see. (Please don't use the Parbad prefix name)
+* Enter the project name. Suggested name pattern: **Hero.Parbad.Gateway** - This is the name of your nuget package that users will see.
 
 ### Installing the Parbad package
 Enter the bellow command inside the Package Manager Console or install it using the Visual Package Manager.
