@@ -1,4 +1,8 @@
 * [Requesting a payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment#requesting-a-payment)
+  * [ASP.NET CORE](#asp.net-CORE)
+  * [ASP.NET MVC](#asp.net-mvc)
+  * [ASP.NET WebForms](#asp.net-webforms)
+  * [APIs and Client-Side Applications](#apis-client-side-applications)
 * [Verifying a payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment#verifying-a-payment)
 * [Refunding a payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment#refunding-a-payment)
 
@@ -114,7 +118,10 @@ protected async void BtnPay_Click(object sender, EventArgs e)
 }
 ```
 
-### APIs and Client-Side applications such as Angular, React and Vue
+### APIs and Client-Side Applications
+For APIs and Client-Side applications such as Angular, React and Vue you can send the `Descriptor` to the client.
+The `Descriptor` contains all information which you need for transportation.
+
 ```csharp
 using Parbad.AspNetCore;
 
