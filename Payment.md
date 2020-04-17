@@ -95,10 +95,10 @@ public async Task<ActionResult> Pay()
 ```csharp
 using Parbad;
 
-protected void BtnPay_Click(object sender, EventArgs e)
+protected async void BtnPay_Click(object sender, EventArgs e)
 {
     // Static Usage
-    var result = StaticOnlinePayment.Instance.Request("Mellat", 123, 25000, "http://www.mywebsite.com/foo/bar/");
+    var result = await StaticOnlinePayment.Instance.RequestAsync("Mellat", 123, 25000, "http://www.mywebsite.com/foo/bar/");
 
     if (result.IsSucceed)
     {
@@ -106,6 +106,35 @@ protected void BtnPay_Click(object sender, EventArgs e)
 
         // It will redirect the client to the gateway.
         result.GatewayTransporter.Transport();
+    }
+    else
+    {
+        // The request was not successful. You can see the Message property for more information.
+    }
+}
+```
+
+### APIs and Client-Side applications such as Angular, React and Vue
+```csharp
+using Parbad.AspNetCore;
+
+private readonly IOnlinePayment _onlinePayment;
+
+public PaymentController(IOnlinePayment onlinePayment)
+{
+    _onlinePayment = onlinePayment;
+}
+
+public async Task<IActionResult> Pay()
+{
+    var result = await _onlinePayment.RequestAsync("Mellat", 123, 25000, "http://www.mywebsite.com/foo/bar/");
+
+    if (result.IsSucceed)
+    {
+        // Don't forget to save the TrackingNumber inside your database.
+
+        // Descriptor contains all information about the transportation to the specified gateway.
+        return Ok(result.GatewayTransporter.Descriptor);
     }
     else
     {
