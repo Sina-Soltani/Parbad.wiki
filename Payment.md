@@ -2,7 +2,7 @@
   * [ASP.NET CORE](#aspnet-CORE)
   * [ASP.NET MVC](#aspnet-mvc)
   * [ASP.NET WebForms](#aspnet-webforms)
-  * [APIs and Client-Side Applications](#apis-client-side-applications)
+  * [APIs and Client-Side Applications](#apis-and-client-side-applications)
 * [Verifying a payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment#verifying-a-payment)
 * [Refunding a payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment#refunding-a-payment)
 
