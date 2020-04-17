@@ -1,10 +1,10 @@
-* [Requesting a payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment#requesting-a-payment)
+* [Requesting a payment](#requesting-a-payment)
   * [ASP.NET CORE](#aspnet-CORE)
   * [ASP.NET MVC](#aspnet-mvc)
   * [ASP.NET WebForms](#aspnet-webforms)
   * [APIs and Client-Side Applications](#apis-and-client-side-applications)
-* [Verifying a payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment#verifying-a-payment)
-* [Refunding a payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment#refunding-a-payment)
+* [Verifying a payment](#verifying-a-payment)
+* [Refunding a payment](#refunding-a-payment)
 
 Before starting, depends on your application choose either IOnlinePayment interface or StaticOnlinePayment class.
 [Learn more](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#general-configuration)
