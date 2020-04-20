@@ -15,12 +15,16 @@
         });
 })
 ```
+Note: MerchantID is not important if the Sandbox mode is true.
+
 
 ### Making a request
 
 ```c#
 var result = _onlinePayment.RequestAsync(invoice => 
 {
-   invoice.UseZarinPal("<Description>");
+   invoice
+      .  // other invoice info
+      .UseZarinPal("<Description>");
 })
 ```
