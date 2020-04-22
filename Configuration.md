@@ -1,19 +1,20 @@
-1. [General Configuration](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#general-configuration)
-   * [Using Microsoft Dependency Injection (such as ASP.NET CORE)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-microsoft-dependency-injection-such-as-aspnet-core)
-   * [Using a Dependency Injection library (such as Autofac)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-a-dependency-injection-library-such-as-autofac)
-   * [Using no Dependency Injection](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-no-dependency-injection)
-2. [Gateways](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#gateways)
-   * [Adding an account](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#adding-an-account)
-   * [Adding an account using IConfiguration (such as JSON files)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#adding-an-account-using-iconfiguration-such-as-json-files)
-   * [Adding an account using a custom source (such as Database)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#adding-an-account-using-a-custom-source-such-as-database)
-   * [Adding multiple accounts](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#adding-multiple-accounts)
-3. [Web Application Integration](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#web-application-integration)
-   * [ASP.NET CORE](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#aspnet-core)
-   * [ASP.NET MVC & ASP.NET WebForms](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#aspnet-mvc--aspnet-webforms)
-4. [Storage](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#storage)
-   * [Using Cached Storages (Memory Cache, Distributed Cache)](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-cached-storage)
-   * [Using EntityFramework Core](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-entityframework-core)
-   * [Using Custom Storage](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-a-custom-storage)
+1. [General Configuration](#general-configuration)
+   * [Using Microsoft Dependency Injection (such as ASP.NET CORE)](#using-microsoft-dependency-injection-such-as-aspnet-core)
+   * [Using a Dependency Injection library (such as Autofac)](#using-a-dependency-injection-library-such-as-autofac)
+   * [Using no Dependency Injection](#using-no-dependency-injection)
+2. [Gateways](#gateways)
+   * [Adding an account](#adding-an-account)
+   * [Adding an account using IConfiguration (such as JSON files)](#adding-an-account-using-iconfiguration-such-as-json-files)
+   * [Adding an account using a custom source (such as Database)](#adding-an-account-using-a-custom-source-such-as-database)
+   * [Adding multiple accounts](#adding-multiple-accounts)
+3. [Web Application Integration](#web-application-integration)
+   * [ASP.NET CORE](#aspnet-core)
+   * [ASP.NET MVC & ASP.NET WebForms](#aspnet-mvc--aspnet-webforms)
+4. [Storage](#storage)
+   * [Using Cached Storages (Memory Cache, Distributed Cache)](#using-cached-storage)
+   * [Using EntityFramework Core](#using-entityframework-core)
+   * [Using Custom Storage](#using-a-custom-storage)
+5. [Messages](#messages)
 
 # General Configuration
 
@@ -335,3 +336,13 @@ AdditionalData | string | nvarchar(max)
 PaymentId | long | bigint
 
 **Note**: You must create unique ID for Payment and Transaction.
+
+# Messages
+
+To configure the messages use the `ConfigureMessages` method like so:
+```c#
+.ConfigureMessages(options =>
+{
+   options.PaymentSucceed = "YOUR MESSAGE";
+});
+```
