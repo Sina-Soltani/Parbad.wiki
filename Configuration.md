@@ -344,5 +344,6 @@ To configure the messages use the `ConfigureMessages` method like so:
 .ConfigureMessages(options =>
 {
    options.PaymentSucceed = "YOUR MESSAGE";
+   // other messages...
 });
 ```
