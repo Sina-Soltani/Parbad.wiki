@@ -109,7 +109,7 @@ protected async void BtnPay_Click(object sender, EventArgs e)
         // Don't forget to save the TrackingNumber inside your database.
 
         // It will redirect the client to the gateway.
-        result.GatewayTransporter.Transport();
+        await result.GatewayTransporter.TransportAsync();
     }
     else
     {
