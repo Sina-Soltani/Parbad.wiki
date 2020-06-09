@@ -119,7 +119,7 @@ protected async void BtnPay_Click(object sender, EventArgs e)
 ```
 
 #### APIs and Client-Side Applications
-For APIs and Client-Side applications such as Angular, React and Vue you can send the `Descriptor` to the client.
+For APIs and Client-Side applications such as Angular, React, Ajax and so on you can send the `Descriptor` to the client.
 The `Descriptor` contains all information which you need for transportation.
 
 ```csharp
