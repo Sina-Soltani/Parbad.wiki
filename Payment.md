@@ -54,7 +54,7 @@ public async Task<IActionResult> Pay()
 
     if (result.IsSucceed)
     {
-        // Don't forget to save the TrackingNumber inside your database.
+        // Save the TrackingNumber inside your database.
 
         // It will redirect the client to the gateway.
         return result.GatewayTransporter.TransportToGateway();
@@ -83,7 +83,7 @@ public async Task<ActionResult> Pay()
 
     if (result.IsSucceed)
     {
-        // Don't forget to save the TrackingNumber inside your database.
+        // Save the TrackingNumber inside your database.
 
         // It will redirect the client to the gateway.
         return result.GatewayTransporter.TransportToGateway();
@@ -106,7 +106,7 @@ protected async void BtnPay_Click(object sender, EventArgs e)
 
     if (result.IsSucceed)
     {
-        // Don't forget to save the TrackingNumber inside your database.
+        // Save the TrackingNumber inside your database.
 
         // It will redirect the client to the gateway.
         await result.GatewayTransporter.TransportAsync();
@@ -138,7 +138,7 @@ public async Task<IActionResult> Pay()
 
     if (result.IsSucceed)
     {
-        // Don't forget to save the TrackingNumber inside your database.
+        // Save the TrackingNumber inside your database.
 
         // Descriptor contains all information about the transportation to the specified gateway.
         return Ok(result.GatewayTransporter.Descriptor);
