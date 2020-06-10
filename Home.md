@@ -40,10 +40,7 @@ Parbad is a free and open-source integrated online payment library which helps d
 * [Virtual Gateway](https://github.com/Sina-Soltani/Parbad/wiki/Virtual-Gateway)
 * [Developing a new Gateway](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway)
 * [Messages](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#messages)
-* Gateways extra functions
-  * [Mellat Gateway extra functions](https://github.com/Sina-Soltani/Parbad/wiki/Mellat-Gateway-extra-functions)
-  * [ZarinPal Gateway](https://github.com/Sina-Soltani/Parbad/wiki/ZarinPal-Gateway)
-  * [Pay.ir Gateway extra functions](https://github.com/Sina-Soltani/Parbad/wiki/Pay.ir-Gateway-extra-functions)
+* [Gateway's specific functions](https://github.com/Sina-Soltani/Parbad/wiki/Gateway's-specific-functions)
 * [Samples](https://github.com/Sina-Soltani/Parbad/wiki/Samples)
 * [Any question, problem or suggestion?](https://github.com/Sina-Soltani/Parbad/issues/new/choose)
 
