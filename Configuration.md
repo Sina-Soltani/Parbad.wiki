@@ -1,5 +1,5 @@
 1. [General Configuration](#general-configuration)
-   * [Using Microsoft Dependency Injection (such as ASP.NET CORE)](#using-microsoft-dependency-injection-such-as-aspnet-core)
+   * [Using Microsoft Dependency Injection (such as in ASP.NET CORE)](#using-microsoft-dependency-injection-such-as-aspnet-core)
    * [Using a Dependency Injection library (such as Autofac)](#using-a-dependency-injection-library-such-as-autofac)
    * [Using no Dependency Injection](#using-no-dependency-injection)
 2. [Gateways](#gateways)
