@@ -16,7 +16,7 @@
    * [Using Custom Storage](#using-a-custom-storage)
 5. [Parbad options](#parbad-options)
    * [Messages](#messages)
-   * [Enabling/Disabling the Logging](#logging)
+   * [Enabling/Disabling the Logging](#enablingdisabling-the-logging)
 
 # General Configuration
 
@@ -343,7 +343,6 @@ PaymentId | long | bigint
 
 ### Messages
 
-To configure the messages use the `ConfigureMessages` method like so:
 ```c#
 .ConfigureOptions(options =>
 {
@@ -353,6 +352,7 @@ To configure the messages use the `ConfigureMessages` method like so:
 ```
 
 ### Enabling/Disabling the Logging
+
 ```c#
 .ConfigureOptions(options =>
 {
