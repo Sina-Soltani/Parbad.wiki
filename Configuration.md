@@ -14,7 +14,9 @@
    * [Using Cached Storages (Memory Cache, Distributed Cache)](#using-cached-storage)
    * [Using EntityFramework Core](#using-entityframework-core)
    * [Using Custom Storage](#using-a-custom-storage)
-5. [Messages](#messages)
+5. [Parbad options](#parbad-options)
+   * [Messages](#messages)
+   * [Enabling/Disabling the Logging](#logging)
 
 # General Configuration
 
@@ -337,13 +339,23 @@ PaymentId | long | bigint
 
 **Note**: You must create unique ID for Payment and Transaction.
 
-# Messages
+# Parbad options
+
+### Messages
 
 To configure the messages use the `ConfigureMessages` method like so:
 ```c#
-.ConfigureMessages(options =>
+.ConfigureOptions(options =>
 {
-   options.PaymentSucceed = "YOUR MESSAGE";
+   options.Messages.PaymentSucceed = "YOUR MESSAGE";
    // other messages...
+});
+```
+
+### Enabling/Disabling the Logging
+```c#
+.ConfigureOptions(options =>
+{
+   options.EnableLogging = true | false;
 });
 ```
