@@ -186,12 +186,12 @@ See also: [Requesting a payment with a specific account](https://github.com/Sina
 # Web Application Integration
 Depends on your web application choose on of the integration packages to make your app compatible with Parbad.
 
-### ASP.NET CORE
+### [ASP.NET CORE](https://github.com/Sina-Soltani/Parbad/wiki/Installation#aspnet-core)
 ```csharp
 .ConfigureHttpContext(builder => builder.UseDefaultAspNetCore())
 ```
 
-### ASP.NET MVC & ASP.NET WebForms
+### [ASP.NET MVC & ASP.NET WebForms](https://github.com/Sina-Soltani/Parbad/wiki/Installation#aspnet-mvc)
 ```csharp
 .ConfigureHttpContext(builder => builder.UseOwinFromCurrentHttpContext())
 ```
