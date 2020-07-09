@@ -72,7 +72,7 @@ You can now use the StaticOnlinePayment class wherever you need.
 # Gateways
 
 ### Adding an account
-First you need to add a gateway and then you can define the accounts of that gateway as follows:
+Add the gateway you want with its accounts as follows:
 
 ```csharp
 .ConfigureGateways(gateways =>
