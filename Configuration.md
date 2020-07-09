@@ -74,6 +74,7 @@ You can now use the StaticOnlinePayment class wherever you need.
 ### Adding an account
 Add the gateway you want with its accounts as follows:
 
+Example: Adding the Mellat gatway with an account
 ```csharp
 .ConfigureGateways(gateways =>
 {
