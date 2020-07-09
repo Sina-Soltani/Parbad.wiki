@@ -91,6 +91,7 @@ Example: Adding the Mellat gatway with an account
         });
 })
 ```
+The `AddInMemory` method means you can add an account with the static data.
 
 ### Adding an account using IConfiguration (such as JSON files)
 
