@@ -283,7 +283,7 @@ dotnet ef migrations add Migration1 -c ParbadDataContext
 
 It will automatically add the Parbad Migrations in your project.
 
-If you prefer to have a separate folder for Parbad Migrations add an output parameter to the above command like so:
+If you prefer to have a separate folder for Parbad Migrations you can add an output parameter to the above command like so:
 ```
 dotnet ef migrations add Migration1 -c ParbadDataContext -o Parbad/Migrations
 ```
