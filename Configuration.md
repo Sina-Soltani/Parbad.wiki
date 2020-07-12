@@ -234,7 +234,8 @@ Note: Make sure that you already added a distributed cache provider such as Redi
 
 ### Using EntityFramework Core
 
-If you can have a separate database for Parbad storage and also you want Parbad to take care of all database operations then you should use this storage. By using this storage Parbad can automatically create and migrate the database and also it saves and loads the data itself. You have also the ability to use many database providers such as SQL Server, Sqlite, MySql and so on.
+By using the EntityFrameworkCore Storage you have the ability to save the Parbad information inside your own database.
+You can also use many database providers such as SQL Server, Sqlite, MySql and so on.
 
 Nuget Package Manager:
 ```
@@ -245,45 +246,52 @@ Install-Package Parbad.Storage.EntityFrameworkCore
 dotnet add package Parbad.Storage.EntityFrameworkCore
 ```
 
-Usage:
+Configuration:
 ```csharp
 .ConfigureStorage(builder =>
 {
-   builder.UseEntityFrameworkCore(ef => ef.UseSqlServer("Connection String", options => options.UseParbadMigrations()))
-})
-```
-Note: The method _options.UseParbadMigrations()_ equals to:
-```csharp
-options.MigrationsAssembly("Parbad.Storage.EntityFrameworkCore")
-```
+   builder.UseEfCore(options => 
+   {
+      // Using SQL Server
+      var assemblyName = typeof(Startup).Assembly.GetName().Name;
+      options.ConfigureDbContext = db => db.UseSqlServer("Your Connection String", sql => sql.MigrationsAssembly(assemblyName));
 
-**EntityFramework Database Initializer**
-
-Database Initializer can be used for creating, deleting, migrating and seeding the database.
-You can decide how the database must be initialized by using one or multiple Database Initializer.
-```csharp
-.ConfigureStorage(builder =>
-{
-   builder
-      .UseEntityFrameworkCore(ef => ef.UseSqlServer("Connection String", options => options.UseParbadMigrations()))
-      .ConfigureDatabaseInitializers(builder =>
+      // If you prefer to have a separate MigrationHistory table for Parbad, you can change the above line to this:
+      options.ConfigureDbContext = db => db.UseSqlServer("Your Connection String", sql =>
       {
-         // For creating
-         builder.CreateDatabase();
-
-         // For creating and migrating
-         builder.CreateAndMigrateDatabase();
-
-         // For deleting and recreating
-         builder.DeleteAndCreateDatabase();
-
-         // Define a custom database initializer
-         builder.AddInitializer(async context =>
-         {
-            await context.Database.MigrateAsync();
-         });
+         sql.MigrationsAssembly(assemblyName);
+         sql.MigrationsHistoryTable("TABLE NAME");
       });
+
+      options.DefaultSchema = "SCHEMA NAME"; // optional
+
+      options.PaymentTableOptions.Name = "TABLE NAME"; // optional
+      options.PaymentTableOptions.Schema = "SCHEMA NAME"; // optional
+
+      options.TransactionTableOptions.Name = "TABLE NAME"; // optional
+      options.TransactionTableOptions.Schema = "SCHEMA NAME"; // optional
+   })
 })
+```
+
+**Adding the Migrations:**
+
+Open the Command Prompt (CMD) in your project folder and run:
+```
+dotnet ef migrations add Migration1 -c ParbadDataContext
+```
+
+It will automatically add the Parbad Migrations in your project.
+
+If you prefer to have a separate folder for Parbad Migrations add an output parameter to the above command like so:
+```
+dotnet ef migrations add Migration1 -c ParbadDataContext -o Parbad/Migrations
+```
+
+**Applying the Migrations on the database:**
+
+```
+dotnet ef database update -c ParbadDataContext
 ```
 
 **Note:**
