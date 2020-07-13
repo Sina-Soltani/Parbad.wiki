@@ -296,7 +296,7 @@ dotnet ef database update -c ParbadDataContext
 
 **Note:**
 Parbad database is **ONLY FOR INTERNAL OPERATIONS** like saving and loading the payment information.
-You will get the important information such as Tracking Number, Amount and Transaction Code when you request a payment or verify a requested payment using the **Result** objects. You don't need to know about this database or merge it with your own db.
+You will get the important information such as Tracking Number, Amount and Transaction Code when you request a payment or verify a requested payment using the **Result** objects.
 
 ### Using a custom storage
 
