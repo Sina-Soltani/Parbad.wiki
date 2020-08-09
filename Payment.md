@@ -12,12 +12,28 @@ Before starting, depends on your application choose either IOnlinePayment interf
 ## Requesting a payment
 
 ```csharp
-var result = _onlinePayment.Request([Gateway Name], [Tracking Number], [Amount], [Verify URL]);
+var result = _onlinePayment.Request("<GATEWAY NAME>", <TRACKING NUMBER>, <AMOUNT>, "<CALLBACK URL>");
+```
+
+You can also use the [Invoice Builder](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder) like so:
+```csharp
+var result = _onlinePayment.Request(invoice =>
+{
+    invoice
+          .SetTrackingNumber(<TRACKING NUMBER>)
+          .SetAmount(<AMOUNT>)
+          .SetCallbackUrl("<CALLBACK URL>")
+          .SetGateway("<GATEWAY NAME>");
+
+        // Or use a gateway directly
+
+          .UseMellat();
+});
 ```
 * Gateway: The invoice will be sent to this gateway. 
 * Tracking Number: A unique number for each request.
 * Amount: The amount that must be paid.
-* Verify URL: Or Callback URL, is an address in your website. Gateways redirect the clients to this URL for verifying the payment.
+* Callback URL: Is an absolute URL in your website. Gateways redirect the clients to this URL for verifying the payments.
 
 The gateways names are:
 * Mellat
@@ -33,7 +49,7 @@ The gateways names are:
 
 **Note:** Gateway name is **not** case sensitive. "Mellat" = "mellat" = "MELLAT"
 
-You can also use the [Invoice Builder](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder).
+See the [Invoice Builder](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder) for more functions.
 
 ### Samples:
 
