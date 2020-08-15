@@ -5,6 +5,7 @@ Gateways:
 - [ZarinPal](#zarinpal)
 - [Pay.ir](#payir)
 - [Sepehr](#sepehr)
+- [YekPay](#yekpay)
 
 # Mellat
 ### Cumulative Dynamic Payment Request
@@ -77,4 +78,20 @@ To get the TraceNumber, DigitalReceipt, RRN and CardNumber do like so:
 var verifyResult = await _onlinePayment.VerifyAsync(invoice);
 
 var additionalData = verifyResult.GetSepehrAdditionalData();
+```
+
+# YekPay
+### Using the YekPay Gateway
+```csharp
+var result = _onlinePayment.Request(invoice =>
+{
+    invoice
+          .SetTrackingNumber(<TRACKING NUMBER>)
+          .SetAmount(<AMOUNT>)
+          .SetCallbackUrl("<CALLBACK URL>")
+          .UseYekPay(yekPay => 
+          {
+             // payment details go here...
+          });
+});
 ```
