@@ -48,7 +48,7 @@ The gateways names are:
 * YekPay
 * ParbadVirtual
 
-**Note:** Gateway name is **not** case sensitive. "Mellat" = "mellat" = "MELLAT"
+**Note:** Gateway name is **NOT** case sensitive. "Mellat" = "mellat" = "MELLAT"
 
 See the [Invoice Builder](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder) for more functions.
 
