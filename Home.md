@@ -42,7 +42,6 @@ Parbad is a free and open-source integrated online payment library which helps d
 * [Invoice Builder](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder)
 * [Virtual Gateway](https://github.com/Sina-Soltani/Parbad/wiki/Virtual-Gateway)
 * [Developing a new Gateway](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway)
-* [Messages](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#messages)
 * [Gateways specific functions](https://github.com/Sina-Soltani/Parbad/wiki/Gateways-specific-functions)
 * [Samples](https://github.com/Sina-Soltani/Parbad/wiki/Samples)
 * [Any question, problem or suggestion?](https://github.com/Sina-Soltani/Parbad/issues/new/choose)
