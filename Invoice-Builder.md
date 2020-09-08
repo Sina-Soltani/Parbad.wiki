@@ -34,9 +34,11 @@ The gateways names are:
 * Parsian
 * Pasargad
 * IranKish
+* Sepehr
 * ZarinPal
 * PayIr
 * IdPay
+* YekPay
 * ParbadVirtual
 
 **Note:** Gateway name is **not** case sensitive. "Mellat" = "mellat" = "MELLAT"
