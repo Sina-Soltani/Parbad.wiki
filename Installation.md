@@ -8,9 +8,11 @@
   * [EntityFramework CORE](https://github.com/Sina-Soltani/Parbad/wiki/Installation#entityframework-core)
 * [Gateways](https://github.com/Sina-Soltani/Parbad/wiki/Installation#gateways)
   * [Mellat, Melli, Saman, Parsian, Pasargad, Iran Kish, Asan Pardakht](https://github.com/Sina-Soltani/Parbad/wiki/Installation#mellat-melli-saman-parsian-pasargad-iran-kish-asan-pardakht)
+  * [Sepehr](https://github.com/Sina-Soltani/Parbad/wiki/Installation#sepehr)
   * [ZarinPal](https://github.com/Sina-Soltani/Parbad/wiki/Installation#zarinpal)
   * [Pay.ir](https://github.com/Sina-Soltani/Parbad/wiki/Installation#payir)
   * [IdPay.ir](https://github.com/Sina-Soltani/Parbad/wiki/Installation#idpayir)
+  * [YekPay](https://github.com/Sina-Soltani/Parbad/wiki/Installation#yekpay)
 
 ## [Main Package](https://www.nuget.org/packages/Parbad/)
 Including Mellat, Asan Pardakht, Melli, Saman, Parsian, Pasargad and Iran Kish gateways.
@@ -75,6 +77,16 @@ dotnet add package Parbad.Storage.EntityFrameworkCore
 ### Mellat, Melli, Saman, Parsian, Pasargad, Iran Kish, Asan Pardakht
 These gateways are included inside the main [Parbad](https://www.nuget.org/packages/Parbad/) package.
 
+### [Sepehr](https://www.nuget.org/packages/Parbad.Gateway.Sepehr/)
+Nuget Package Manager:
+```
+Install-Package Parbad.Gateway.Sepehr
+```
+.NET CLI:
+```
+dotnet add package Parbad.Gateway.Sepehr
+```
+
 ### [ZarinPal](https://www.nuget.org/packages/Parbad.Gateway.ZarinPal/)
 Nuget Package Manager:
 ```
@@ -103,4 +115,14 @@ Install-Package Parbad.Gateway.IdPay
 .NET CLI:
 ```
 dotnet add package Parbad.Gateway.IdPay
+```
+
+### [YekPay](https://www.nuget.org/packages/Parbad.Gateway.YekPay/)
+Nuget Package Manager:
+```
+Install-Package Parbad.Gateway.YekPay
+```
+.NET CLI:
+```
+dotnet add package Parbad.Gateway.YekPay
 ```
