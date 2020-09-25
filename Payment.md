@@ -42,6 +42,7 @@ The gateways names are:
 * Parsian
 * Pasargad
 * IranKish
+* Sepehr
 * ZarinPal
 * PayIr
 * IdPay
