@@ -276,7 +276,7 @@ Configuration:
 
 **Adding the Migrations:**
 
-Open the Command Prompt (CMD) in your project folder and run:
+Open the Command Prompt (CMD) in your project's folder and run the following command:
 ```
 dotnet ef migrations add Migration1 -c ParbadDataContext
 ```
