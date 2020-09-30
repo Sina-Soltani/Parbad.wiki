@@ -1,4 +1,4 @@
-Invoice Builder helps you to create and customize an invoice.
+The Invoice Builder helps you to create and customize an invoice.
 
 * [Requesting a payment](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder#requesting-a-payment)
 * [Using Auto Increment Tracking Number](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder#using-auto-increment-tracking-number)
