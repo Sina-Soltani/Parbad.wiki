@@ -237,6 +237,7 @@ Note: Make sure that you already added a distributed cache provider such as Redi
 By using the EntityFrameworkCore Storage you have the ability to save the Parbad information inside your own database.
 You can also use many database providers such as SQL Server, Sqlite, MySql and so on.
 
+**Step 1) Installation**
 Nuget Package Manager:
 ```
 Install-Package Parbad.Storage.EntityFrameworkCore
@@ -246,7 +247,7 @@ Install-Package Parbad.Storage.EntityFrameworkCore
 dotnet add package Parbad.Storage.EntityFrameworkCore
 ```
 
-**Step 1) Configuration:**
+**Step 2) Configuration:**
 ```csharp
 .ConfigureStorage(builder =>
 {
@@ -274,7 +275,7 @@ dotnet add package Parbad.Storage.EntityFrameworkCore
 })
 ```
 
-**Step 2) Adding the Migrations:**
+**Step 3) Adding the Migrations:**
 
 Open the Command Prompt (CMD) in your project's folder and run the following command:
 ```
@@ -288,7 +289,7 @@ If you prefer to have a separate folder for Parbad Migrations you can add an out
 dotnet ef migrations add Migration1 -c ParbadDataContext -o Parbad/Migrations
 ```
 
-**Step 3) Applying the Migrations on the database:**
+**Step 4) Applying the Migrations on the database:**
 
 ```
 dotnet ef database update -c ParbadDataContext
