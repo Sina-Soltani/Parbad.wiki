@@ -246,7 +246,7 @@ Install-Package Parbad.Storage.EntityFrameworkCore
 dotnet add package Parbad.Storage.EntityFrameworkCore
 ```
 
-Configuration:
+**Step 1) Configuration:**
 ```csharp
 .ConfigureStorage(builder =>
 {
@@ -274,7 +274,7 @@ Configuration:
 })
 ```
 
-**Adding the Migrations:**
+**Step 2) Adding the Migrations:**
 
 Open the Command Prompt (CMD) in your project's folder and run the following command:
 ```
@@ -288,7 +288,7 @@ If you prefer to have a separate folder for Parbad Migrations you can add an out
 dotnet ef migrations add Migration1 -c ParbadDataContext -o Parbad/Migrations
 ```
 
-**Applying the Migrations on the database:**
+**Step 3) Applying the Migrations on the database:**
 
 ```
 dotnet ef database update -c ParbadDataContext
