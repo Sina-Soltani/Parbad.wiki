@@ -130,7 +130,7 @@ public class GatewaysSource :
 {
     private readonly IMySettingsService _settingsService;
 
-    public MellatAccountSource(IMySettingsService settingsService)
+    public GatewaysSource(IMySettingsService settingsService)
     {
         _settingsService = settingsService;
     }
