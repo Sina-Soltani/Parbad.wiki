@@ -120,9 +120,13 @@ And use it as follows:
 ### Adding an account using a custom source (such as database)
 For adding the accounts using a source such as database or a service, you need to define a custom source and then add the accounts inside the source.
 
-This is an example of adding Mellat Gateway accounts using a service.
+This is an example of adding multiple gateways accounts using a service. You can define a source by implemeting the `IGatewayAccountSource` interface like so:
+
 ```csharp
-public class MellatAccountSource : IGatewayAccountSource<MellatGatewayAccount>
+public class GatewaysSource : 
+   IGatewayAccountSource<MellatGatewayAccount>,
+   IGatewayAccountSource<ParsianGatewayAccount>,
+   IGatewayAccountSource<SamanGatewayAccount>
 {
     private readonly IMySettingsService _settingsService;
 
@@ -142,6 +146,27 @@ public class MellatAccountSource : IGatewayAccountSource<MellatGatewayAccount>
            UserPassword = settings.UserPassword
         });
     }
+
+    public async Task AddAccountsAsync(IGatewayAccountCollection<ParsianGatewayAccount> accounts)
+    {
+        var settings = await _settingsService.GetSettingsAsync();
+
+        accounts.Add(new ParsianGatewayAccount
+        {
+           LoginAccount = settings.LoginAccount
+        });
+    }
+
+    public async Task AddAccountsAsync(IGatewayAccountCollection<SamanGatewayAccount> accounts)
+    {
+        var settings = await _settingsService.GetSettingsAsync();
+
+        accounts.Add(new SamanGatewayAccount
+        {
+           MerchantId = settings.MerchantId,
+           Password = settings.Password
+        });
+    }
 }
 ```
 Note: As you see, you can also inject the services that you need inside your source. The injected services (IMySettingService in the above example) must be registered using your DI library before. Otherwise Parbad cannot create the source.
@@ -154,8 +179,10 @@ Then all you need to do is to tell Parbad about your custom source as follows:
         .AddMellat()
         .WithAccounts(source =>
         {
-           source.Add<MellatAccountSource>(ServiceLifetime.Transient);
+           source.Add<GatewaysSource>(ServiceLifetime.Transient);
         });
+
+   // other gateways...
 })
 ```
 
