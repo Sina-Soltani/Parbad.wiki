@@ -177,10 +177,7 @@ Then all you need to do is to tell Parbad about your custom source as follows:
 {
    gateways
         .AddMellat()
-        .WithAccounts(source =>
-        {
-           source.Add<GatewaysSource>(ServiceLifetime.Transient);
-        });
+        .WithAccounts(source => source.Add<GatewaysSource>(ServiceLifetime.Transient));
 
    // other gateways...
 })
