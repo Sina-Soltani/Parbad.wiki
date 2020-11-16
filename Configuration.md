@@ -5,7 +5,7 @@
 2. [Gateways](#gateways)
    * [Adding an account](#adding-an-account)
    * [Adding an account using IConfiguration (such as JSON files)](#adding-an-account-using-iconfiguration-such-as-json-files)
-   * [Adding the accounts dynamically using a custom source (such as Database)](#adding-an-account-using-a-custom-source-such-as-database)
+   * [Adding the accounts dynamically using a custom source (such as Database)](#adding-the-accounts-dynamically-using-a-custom-source)
    * [Adding multiple accounts](#adding-multiple-accounts)
 3. [Web Application Integration](#web-application-integration)
    * [ASP.NET CORE](#aspnet-core)
