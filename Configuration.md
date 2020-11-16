@@ -5,7 +5,7 @@
 2. [Gateways](#gateways)
    * [Adding an account](#adding-an-account)
    * [Adding an account using IConfiguration (such as JSON files)](#adding-an-account-using-iconfiguration-such-as-json-files)
-   * [Adding an account using a custom source (such as Database)](#adding-an-account-using-a-custom-source-such-as-database)
+   * [Adding the accounts dynamically using a custom source (such as Database)](#adding-an-account-using-a-custom-source-such-as-database)
    * [Adding multiple accounts](#adding-multiple-accounts)
 3. [Web Application Integration](#web-application-integration)
    * [ASP.NET CORE](#aspnet-core)
@@ -117,7 +117,7 @@ And use it as follows:
 })
 ```
 
-### Adding an account using a custom source (such as database)
+### Adding the accounts dynamically using a custom source
 For adding the accounts using a source such as database or a service, you need to define a custom source and then add the accounts inside the source.
 
 This is an example of adding multiple gateways accounts using a service. You can define a source by implemeting the `IGatewayAccountSource` interface like so:
