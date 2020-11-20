@@ -97,7 +97,9 @@ var result = await _onlinePayment.RequestAsync(invoice =>
       .SetTrackingNumber(123)
       .SetAmount(2000)
       .SetCallbackUrl("http://www.mywebsite.com/foo/bar/")
-      .UseParbadVirtual();
+      .SetGateway("ParbadVirtual")
+      // OR
+      .UseParbadVirtual()
 });
 
 if (result.IsSucceed)
