@@ -1,4 +1,4 @@
-## These 6 steps are everything you need to do for having all gateways in your application
+### These 6 steps are everything you need to do for having all gateways in your application
 
 1. [Install the Parbad main package](https://github.com/Sina-Soltani/Parbad/wiki/Installation)
 2. [Depends on your web application type, install one of the web integration packages](https://github.com/Sina-Soltani/Parbad/wiki/Installation#web-integration)
