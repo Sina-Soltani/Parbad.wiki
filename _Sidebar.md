@@ -1,6 +1,6 @@
 **Getting Started**
 * [Home](https://github.com/Sina-Soltani/Parbad/wiki)
-* [6 easy steps to run](https://github.com/Sina-Soltani/Parbad/wiki/6-easy-steps-to-run)
+* [How to run it](https://github.com/Sina-Soltani/Parbad/wiki/How-to-run-it)
 * [Installation](https://github.com/Sina-Soltani/Parbad/wiki/Installation)
 * [Configuration](https://github.com/Sina-Soltani/Parbad/wiki/Configuration)
 * [Payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment)
