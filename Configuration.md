@@ -16,7 +16,7 @@
    * [Using Custom Storage](#using-a-custom-storage)
 5. [Parbad options](#parbad-options)
    * [Messages](#messages)
-   * [Enabling/Disabling the Logging](#enablingdisabling-the-logging)
+   * [Enabling/Disabling the Logger](#enablingdisabling-the-logger)
 
 # General Configuration
 
@@ -388,7 +388,7 @@ PaymentId (Foreign Key) | long | bigint
 });
 ```
 
-### Enabling/Disabling the Logging
+### Enabling/Disabling the Logger
 
 ```c#
 .ConfigureOptions(options =>
