@@ -353,7 +353,7 @@ Now just add it like so:
 ### Payment
 Property name | .Net type | SQL type
 ------------ | ------------- | -------------
-Id | long | bigint
+Id (Primary Key) | long | bigint
 TrackingNumber | long | bigint
 Amount | decimal | decimal(18,2)
 Token | string | nvarchar(max)
@@ -366,13 +366,13 @@ IsPaid | bool | bit
 ### Transaction
 Property name | .Net type | SQL type
 ------------ | ------------- | -------------
-Id | long | bigint
+Id (Primary Key) | long | bigint
 Amount | decimal | decimal(18,2)
 Type | TransactionType | tinyint
 IsSucceed | bool | bit
 Message | string | nvarchar(max)
 AdditionalData | string | nvarchar(max)
-PaymentId | long | bigint
+PaymentId (Foreign Key) | long | bigint
 
 **Note**: You must create unique ID for Payment and Transaction.
 
