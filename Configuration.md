@@ -374,8 +374,6 @@ Message | string | nvarchar(max)
 AdditionalData | string | nvarchar(max)
 PaymentId (Foreign Key) | long | bigint
 
-**Note**: You must create unique ID for Payment and Transaction.
-
 # Parbad options
 
 ### Messages
