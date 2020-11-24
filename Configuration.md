@@ -234,7 +234,7 @@ You can configure the storage by:
 * [Using a custom storage](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-a-custom-storage)
 
 ### Using Cached Storage
-It's a suitable storage for testing and developing your applications. But don't use it for production.
+**Note**: Use `MemoryCache` for testing and developing your applications. You should not use it for production.
 
 Nuget Package Manager:
 ```
