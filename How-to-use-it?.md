@@ -5,4 +5,4 @@
 3. [Choose a Storage](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#storage)
 4. [Configure Parbad and gateways](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#gateways)
 5. [Make a payment request](https://github.com/Sina-Soltani/Parbad/wiki/Payment#requesting-a-payment)
-6. [Verify the payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment#verifying-a-payment)
+6. [Verify a payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment#verifying-a-payment)
