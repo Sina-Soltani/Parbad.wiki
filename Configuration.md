@@ -258,7 +258,7 @@ Note: Make sure that you already added a distributed cache provider such as Redi
 
 ### Using EntityFramework Core
 
-By using the EntityFrameworkCore Storage you have the ability to save the Parbad information inside your own database.
+By using the EntityFrameworkCore Storage you have the ability to save Parbad information inside your own database.
 You can also use many database providers such as SQL Server, Sqlite, MySql and so on.
 
 **Step 1) Installation**
