@@ -4,5 +4,5 @@
 2. [Depends on your web application type, install one of the web integration packages](https://github.com/Sina-Soltani/Parbad/wiki/Installation#web-integration)
 3. [Choose a Storage](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#storage)
 4. [Configure Parbad and gateways](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#gateways)
-5. [Request a paymenthttps://github.com/Sina-Soltani/Parbad/wiki/Payment#requesting-a-payment)
+5. [Request a payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment#requesting-a-payment)
 6. [Verify a payment](https://github.com/Sina-Soltani/Parbad/wiki/Payment#verifying-a-payment)
