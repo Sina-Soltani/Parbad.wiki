@@ -128,9 +128,9 @@ public class GatewaysSource :
    IGatewayAccountSource<ParsianGatewayAccount>,
    IGatewayAccountSource<SamanGatewayAccount>
 {
-    private readonly IMySettingsService _settingsService;
+    private readonly IYourSettingsService _settingsService;
 
-    public GatewaysSource(IMySettingsService settingsService)
+    public GatewaysSource(IYourSettingsService settingsService)
     {
         _settingsService = settingsService;
     }
@@ -169,7 +169,7 @@ public class GatewaysSource :
     }
 }
 ```
-Note: As you see, you can also inject the services that you need inside your source. The injected services (IMySettingService in the above example) must be registered using your DI library before. Otherwise Parbad cannot create the source.
+Note: As you see, you can also inject the services that you need inside your source. The injected services (IYourSettingsService in the above example) must be registered using your DI library before. Otherwise Parbad cannot create the source.
 
 Then all you need to do is to tell Parbad about your custom source as follows:
 ```csharp
