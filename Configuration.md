@@ -234,7 +234,6 @@ You can configure the storage by:
 * [Using a custom storage](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-a-custom-storage)
 
 ### Using Cached Storage
-**Note**: Use `MemoryCache` for testing and developing your applications. You should not use it for production.
 
 Nuget Package Manager:
 ```
@@ -249,6 +248,8 @@ Memory Cache usage:
 ```csharp
 .ConfigureStorage(builder => builder.UseMemoryCache());
 ```
+
+**Note**: Use `MemoryCache` for testing and developing your applications. You should not use it for production.
 
 Distributed Cache usage:
 ```csharp
