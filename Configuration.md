@@ -255,7 +255,7 @@ Distributed Cache usage:
 ```csharp
 .ConfigureStorage(builder => builder.UseDistributedCache());
 ```
-Note: Make sure that you already added a distributed cache provider such as Redis or InMemoryDistributedCache.
+Note: Make sure that you already added a distributed cache provider such as Redis or SQL Server.
 
 ### Using EntityFramework Core
 
