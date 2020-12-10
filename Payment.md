@@ -30,10 +30,10 @@ var result = _onlinePayment.Request(invoice =>
           .UseMellat();
 });
 ```
-* Gateway: The invoice will be sent to this gateway. 
 * Tracking Number: A unique number for each request.
 * Amount: The amount that must be paid.
 * Callback URL: Is an absolute URL in your website. Gateways redirect the clients to this URL for verifying the payments.
+* Gateway: The invoice will be sent to this gateway. 
 
 The gateways names are:
 * Mellat
