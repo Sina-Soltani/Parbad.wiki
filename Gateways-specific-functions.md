@@ -19,7 +19,7 @@ var result = _onlinePayment.Request(invoice =>
    invoice
        //other info...
        .SetAmount(50000)
-       .UseMellat(mellat => mellat.AddMellatCumulativeAccount(<SUB SERVICE ID>, <AMOUNT>));
+       .AddMellatCumulativeAccount(<SUB SERVICE ID>, <AMOUNT>);
 });
 ```
 
@@ -56,7 +56,7 @@ var result = _onlinePayment.RequestAsync(invoice =>
 {
    invoice
       .  // other invoice info
-      .UseZarinPal("<Description>");
+      .SetZarinPalData("<Description>");
 })
 ```
 
@@ -86,10 +86,7 @@ var additionalData = verifyResult.GetSepehrAdditionalData();
 var result = _onlinePayment.Request(invoice =>
 {
     invoice
-          .SetTrackingNumber(<TRACKING NUMBER>)
-          .SetAmount(<AMOUNT>)
-          .SetCallbackUrl("<CALLBACK URL>")
-          .UseYekPay(yekPay => 
+          .SetYekPayData(yekPay => 
           {
              // payment details go here...
           });
