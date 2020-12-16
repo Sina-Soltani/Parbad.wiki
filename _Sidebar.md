@@ -18,4 +18,4 @@
 
 **Links**
 * [Contributing](https://github.com/Sina-Soltani/Parbad/blob/master/CONTRIBUTING.md)  
-* [Any question, problem or suggestion?](https://github.com/Sina-Soltani/Parbad/issues/new/choose)
+* [Any question, problem or idea?](https://github.com/Sina-Soltani/Parbad/discussions)
