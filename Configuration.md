@@ -349,7 +349,7 @@ Now just add it like so:
 .ConfigureStorage(builder => builder.AddStorage<MyStorage>(provider => new MyStorage(), [SERVICE LIFETIME]));
 ```
 
-**Note**:
+**Note:**
 the IStorageManager interface acts as a manager for `IStorage`. Parbad has a default implementation for `IStorageManager`.
 
 You can also implement this interface and then introduce it to Parbad like so:
