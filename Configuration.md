@@ -350,9 +350,9 @@ Now just add it like so:
 ```
 
 **Note:**
-the IStorageManager interface acts as a manager for `IStorage`. Parbad has a default implementation for `IStorageManager`.
+the `IStorageManager` interface acts as a manager for `IStorage`. Parbad has a default implementation for `IStorageManager`.
 
-You can also implement this interface and then introduce it to Parbad like so:
+You can also implement this interface and introduce it to Parbad like so:
 ```c#
 .ConfigureStorage(builder => builder.AddStorageManager<YourStorageManager>([SERVICE LIFETIME]);
 ```
