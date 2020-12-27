@@ -249,7 +249,7 @@ Memory Cache usage:
 .ConfigureStorage(builder => builder.UseMemoryCache());
 ```
 
-**Note**: Use `MemoryCache` for testing and developing your applications. You should not use it for production.
+**Note**: `MemoryCache` is a suitable Storage for testing and developing your applications. But it's not stable and you shouldn't use it for production.
 
 Distributed Cache usage:
 ```csharp
