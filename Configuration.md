@@ -225,7 +225,7 @@ See also the [Installation](https://github.com/Sina-Soltani/Parbad/wiki/Installa
 
 # Storage
 
-Storage is a place where Parbad saves and loads the payment information to process them internally, so you don't need care about the internal payment processes.
+Storage is a place where Parbad saves and loads the payment information to process them internally, so you don't need to care about the internal payment processes.
 
 You can configure the storage by:
 * Using the pre-defined storages.
