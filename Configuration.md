@@ -279,7 +279,7 @@ dotnet add package Parbad.Storage.EntityFrameworkCore
 {
    builder.UseEfCore(options => 
    {
-      // Using SQL Server
+      // Example: Using SQL Server
       var assemblyName = typeof(Startup).Assembly.GetName().Name;
       options.ConfigureDbContext = db => db.UseSqlServer("Your Connection String", sql => sql.MigrationsAssembly(assemblyName));
 
