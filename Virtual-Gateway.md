@@ -33,7 +33,7 @@ Install-Package Parbad.AspNetCore
 ```
 `Startup.cs` file:
 ```csharp
-public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+public void Configure(IApplicationBuilder app)
 {
    app.UseMvc(routes =>
    {
