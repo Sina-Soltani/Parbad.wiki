@@ -57,17 +57,17 @@ public class HeroGateway : GatewayBase<HeroGatewayAccount>
    public HeroGateway(IGatewayAccountProvider<HeroGatewayAccount> accountProvider) : base(accountProvider)
    {
    }
-   public Task<IPaymentRequestResult> RequestAsnyc(Invoice invoice, CancellationToken cancellationToken = default)
+   public Task<IPaymentRequestResult> RequestAsync(Invoice invoice, CancellationToken cancellationToken = default)
    {
       // implementation...
    }
 
-   public Task<IPaymentVerifyResult> VerifyAsnyc(InvoiceContext context, CancellationToken cancellationToken = default)
+   public Task<IPaymentVerifyResult> VerifyAsync(InvoiceContext context, CancellationToken cancellationToken = default)
    {
       // implementation...
    }
 
-   public Task<IPaymentRefundResult> RefundAsnyc(InvoiceContext context, Money amount, CancellationToken cancellationToken = default)
+   public Task<IPaymentRefundResult> RefundAsync(InvoiceContext context, Money amount, CancellationToken cancellationToken = default)
    {
       // implementation...
    }
@@ -119,17 +119,17 @@ public class HeroGateway : GatewayBase<HeroGatewayAccount>
    {
    }
 
-   public async Task<IPaymentRequestResult> RequestAsnyc(Invoice invoice, CancellationToken cancellationToken = default)
+   public async Task<IPaymentRequestResult> RequestAsync(Invoice invoice, CancellationToken cancellationToken = default)
    {
       var account = await GetAccountAsync(invoice);
    }
 
-   public Task<IPaymentVerifyResult> VerifyAsnyc(InvoiceContext context, CancellationToken cancellationToken = default)
+   public Task<IPaymentVerifyResult> VerifyAsync(InvoiceContext context, CancellationToken cancellationToken = default)
    {
       var account = await GetAccountAsync(context.Payment);
    }
 
-   public Task<IPaymentRefundResult> RefundAsnyc(InvoiceContext context, Money amount, CancellationToken cancellationToken = default)
+   public Task<IPaymentRefundResult> RefundAsync(InvoiceContext context, Money amount, CancellationToken cancellationToken = default)
    {
       var account = await GetAccountAsync(context.Payment);
    }
@@ -157,7 +157,7 @@ The method `_httpClientFactory.CreateClient(this)` gives you the unique HttpClie
 Now you can communicate with the bank that you want like so:
 
 ```csharp
-public async Task<IPaymentRequestResult> RequestAsnyc(Invoice invoice, CancellationToken cancellationToken = default)
+public async Task<IPaymentRequestResult> RequestAsync(Invoice invoice, CancellationToken cancellationToken = default)
 {
    var responseMessage = await _httpClient.PostAsync([URL], [DATA], cancellationToken);
 }
@@ -176,7 +176,7 @@ public class HeroGateway : GatewayBase<HeroGatewayAccount>
       _httpContextAccessor = httpContextAccessor;
    }
 
-   public Task<IPaymentVerifyResult> VerifyAsnyc(InvoiceContext context, CancellationToken cancellationToken = default)
+   public Task<IPaymentVerifyResult> VerifyAsync(InvoiceContext context, CancellationToken cancellationToken = default)
    {
       var key1 = _httpContextAccessor.HttpContext.Request.Form["key1"];
       var key2 = _httpContextAccessor.HttpContext.Request.Form["key1"];
@@ -199,7 +199,7 @@ public class HeroGateway : GatewayBase<HeroGatewayAccount>
       _httpContextAccessor = httpContextAccessor;
    }
 
-   public async Task<IPaymentRequestResult> RequestAsnyc(Invoice invoice, CancellationToken cancellationToken = default)
+   public async Task<IPaymentRequestResult> RequestAsync(Invoice invoice, CancellationToken cancellationToken = default)
    {
       var transporter = new GatewayPost(
                 httpContextAccessor: httpContextAccessor,
@@ -234,7 +234,7 @@ public class HeroGateway : GatewayBase<HeroGatewayAccount>
       _httpContextAccessor = httpContextAccessor;
    }
 
-   public async Task<IPaymentRequestResult> RequestAsnyc(Invoice invoice, CancellationToken cancellationToken = default)
+   public async Task<IPaymentRequestResult> RequestAsync(Invoice invoice, CancellationToken cancellationToken = default)
    {
       var transporter = new GatewayRedirect(
                 httpContextAccessor: httpContextAccessor,
@@ -266,7 +266,7 @@ public class HeroGateway : GatewayBase<HeroGatewayAccount>
       _httpClient = httpClientFactory.CreateClient(this);
    }
 
-   public async Task<IPaymentRequestResult> RequestAsnyc(Invoice invoice, CancellationToken cancellationToken = default)
+   public async Task<IPaymentRequestResult> RequestAsync(Invoice invoice, CancellationToken cancellationToken = default)
    {
       var account = await GetAccountAsync(invoice);
 
@@ -300,7 +300,7 @@ public class HeroGateway : GatewayBase<HeroGatewayAccount>
       _httpClient = httpClientFactory.CreateClient(this);
    }
 
-   public Task<IPaymentVerifyResult> VerifyAsnyc(InvoiceContext context, CancellationToken cancellationToken = default)
+   public Task<IPaymentVerifyResult> VerifyAsync(InvoiceContext context, CancellationToken cancellationToken = default)
    {
       var account = await GetAccountAsync(context.Payment);
 
@@ -332,7 +332,7 @@ public class HeroGateway : GatewayBase<HeroGatewayAccount>
       _httpClient = httpClientFactory.CreateClient(this);
    }
 
-   public Task<IPaymentVerifyResult> RefundAsnyc(InvoiceContext context, Money amount, CancellationToken cancellationToken = default)
+   public Task<IPaymentVerifyResult> RefundAsync(InvoiceContext context, Money amount, CancellationToken cancellationToken = default)
    {
       var account = await GetAccountAsync(context.Payment);
 
@@ -364,7 +364,7 @@ public class HeroGateway : GatewayBase<HeroGatewayAccount>
    {
    }
 
-   public async Task<IPaymentRequestResult> RequestAsnyc(Invoice invoice, CancellationToken cancellationToken = default)
+   public async Task<IPaymentRequestResult> RequestAsync(Invoice invoice, CancellationToken cancellationToken = default)
    {
       var result = new PaymentRequestResult
       {
@@ -376,7 +376,7 @@ public class HeroGateway : GatewayBase<HeroGatewayAccount>
       return result;
    }
 
-   public Task<IPaymentVerifyResult> VerifyAsnyc(InvoiceContext context, CancellationToken cancellationToken = default)
+   public Task<IPaymentVerifyResult> VerifyAsync(InvoiceContext context, CancellationToken cancellationToken = default)
    {
       var transaction = context.Transactions.FirstOrDefault(); // geting a specific Transaction
 
