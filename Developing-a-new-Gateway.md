@@ -4,6 +4,7 @@ Do you like to develop a new gateway for Parbad and publish it in package manage
 
 In this article you will learn:
 * [Start from the beginning](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#start-from-the-beginning)
+  * [What do Request, Verify and Refund do?](#what-do-request-verify-and-refund-do)
   * [Creating the project](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#creating-the-project)
   * [Installing the Parbad package](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#installing-the-parbad-package)
   * [Creating the Gateway Account](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#creating-the-gateway-account)
@@ -23,9 +24,17 @@ In this article you will learn:
 
 # Start from the beginning
 
-We want to create a new gateway which called **Hero**.
+### What do Request, Verify and Refund do?
+As their name suggests, these are 3 main methods that a gateway must have.
+
+* **Request:** In this step, you usually send the invoice and user to the payment provider (read it bank). After that the user pays the invoice inside the payment provider website and will be transferred again to your website by payment provider. You need to know how does your payment provider accept the requests.
+* **Verify:** This methods will be called when a user comes back from the payment provider website and want to proceed the payment operation. In this step, you must verify the invoice and make sure if the invoice is paid successfully or not.
+* **Refund:** Not every gateway has this feature enabled. But it can be used to refund an already paid invoice.
 
 ### Creating the project
+
+We want to create a new gateway which called **Hero**.
+
 First of all, let's create the project.
 * Open the Visual Studio
 * File -> New -> Project -> Class Library (.NET Standard 2 or later)
