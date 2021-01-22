@@ -20,7 +20,7 @@ In this article you will learn:
   * [Implementing the Refund method](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#implementing-the-refund-method)
 * [Saving data inside the Storage](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#saving-data-inside-the-storage)
 * [Creating and publishing a Nuget](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway#creating-and-publishing-a-nuget)
-* [Samples](https://github.com/Sina-Soltani/Parbad/tree/master/src/Parbad/Gateway)
+* [Samples](https://github.com/Sina-Soltani/Parbad/tree/master/src/Parbad.Gateway)
 
 # Start from the beginning
 
