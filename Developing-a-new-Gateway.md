@@ -187,8 +187,10 @@ public class HeroGateway : GatewayBase<HeroGatewayAccount>
 
    public Task<IPaymentVerifyResult> VerifyAsync(InvoiceContext context, CancellationToken cancellationToken = default)
    {
-      var key1 = _httpContextAccessor.HttpContext.Request.Form["key1"];
-      var key2 = _httpContextAccessor.HttpContext.Request.Form["key1"];
+      var httpContext = _httpContextAccessor.HttpContext;
+
+      var key1 = httpContext.Request.Form["key1"];
+      var key2 = httpContext.Request.Form["key2"];
    }
 }
 ```
