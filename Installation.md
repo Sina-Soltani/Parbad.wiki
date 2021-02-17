@@ -6,13 +6,15 @@
 * [Storage](https://github.com/Sina-Soltani/Parbad/wiki/Installation#storage)
   * [Memory Cache and Distributed Cache](https://github.com/Sina-Soltani/Parbad/wiki/Installation#memory-cache-and-distributed-cache)
   * [EntityFramework CORE](https://github.com/Sina-Soltani/Parbad/wiki/Installation#entityframework-core)
-* [Gateways](https://github.com/Sina-Soltani/Parbad/wiki/Installation#gateways)
+* [Built-In Gateways](https://github.com/Sina-Soltani/Parbad/wiki/Installation#gateways)
   * [Mellat, Melli, Saman, Parsian, Pasargad, Iran Kish, Asan Pardakht](https://github.com/Sina-Soltani/Parbad/wiki/Installation#mellat-melli-saman-parsian-pasargad-iran-kish-asan-pardakht)
   * [Sepehr](https://github.com/Sina-Soltani/Parbad/wiki/Installation#sepehr)
   * [ZarinPal](https://github.com/Sina-Soltani/Parbad/wiki/Installation#zarinpal)
   * [Pay.ir](https://github.com/Sina-Soltani/Parbad/wiki/Installation#payir)
   * [IdPay.ir](https://github.com/Sina-Soltani/Parbad/wiki/Installation#idpayir)
   * [YekPay](https://github.com/Sina-Soltani/Parbad/wiki/Installation#yekpay)
+* External Developed Gateways
+  * [Pardakht Novin (Eghtesad Novin)](https://www.nuget.org/packages/PardakhtNovin.Parbad.Gateway/)
 
 ## [Main Package](https://www.nuget.org/packages/Parbad/)
 Including Mellat, Asan Pardakht, Melli, Saman, Parsian, Pasargad and Iran Kish gateways.
