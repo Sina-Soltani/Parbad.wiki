@@ -17,7 +17,7 @@
   * [ASP.NET MVC](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Web/Parbad.Sample.Mvc)
   * [ASP.NET WebForms](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Web/Parbad.Sample.WebForm)
 * Storage
-  * [EnityFramework Core](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Storage/Parbad.Sample.EntityFrameworkCore)
+  * [EntityFramework Core](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Storage/Parbad.Sample.EntityFrameworkCore)
 
 **Links**
 * [Contributing](https://github.com/Sina-Soltani/Parbad/blob/master/CONTRIBUTING.md)  
