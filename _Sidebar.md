@@ -12,9 +12,12 @@
 * [Developing a new Gateway](https://github.com/Sina-Soltani/Parbad/wiki/Developing-a-new-Gateway)
 
 **Samples**
-* [ASP.NET CORE](https://github.com/Sina-Soltani/Parbad/tree/master/samples/Parbad.Sample.AspNetCore)
-* [ASP.NET MVC](https://github.com/Sina-Soltani/Parbad/tree/master/samples/Parbad.Sample.Mvc)
-* [ASP.NET WebForms](https://github.com/Sina-Soltani/Parbad/tree/master/samples/Parbad.Sample.WebForm)
+* Web
+  * [ASP.NET CORE](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Web/Parbad.Sample.AspNetCore)
+  * [ASP.NET MVC](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Web/Parbad.Sample.Mvc)
+  * [ASP.NET WebForms](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Web/Parbad.Sample.WebForm)
+* Storage
+  * [EnityFramework Core](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Storage/Parbad.Sample.EntityFrameworkCore)
 
 **Links**
 * [Contributing](https://github.com/Sina-Soltani/Parbad/blob/master/CONTRIBUTING.md)  
