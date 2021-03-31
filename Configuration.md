@@ -11,6 +11,7 @@
    * [ASP.NET CORE](#aspnet-core)
    * [ASP.NET MVC & ASP.NET WebForms](#aspnet-mvc--aspnet-webforms)
 4. [Storage](#storage)
+   * [Why Storage is needed?](#why-storage-is-needed)
    * [Using Cached Storages (Memory Cache, Distributed Cache)](#using-cached-storage)
    * [Using EntityFramework Core](#using-entityframework-core)
    * [Using Custom Storage](#using-a-custom-storage)
