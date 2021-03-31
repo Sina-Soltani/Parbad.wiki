@@ -227,6 +227,11 @@ See also the [Installation](https://github.com/Sina-Soltani/Parbad/wiki/Installa
 
 Storage is a place where Parbad saves and loads the payment information to process them internally, so you don't need to care about the internal payment processes.
 
+### Why Storage is needed?
+* Auto-Prevent from double or multiple checking of a payment
+* Auto State Handling (Requested, Ready for Payment, Ready for verifying, Paid, Refunded, Failed)
+* Auto Tracking Number Management
+
 You can configure the storage by:
 * Using the pre-defined storages.
     * [Memory Cache and Distributed Cache](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-cached-storage)
