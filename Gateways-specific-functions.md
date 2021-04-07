@@ -6,7 +6,7 @@ Gateways:
 - [Pay.ir](#payir)
 - [Sepehr](#sepehr)
 - [YekPay](#yekpay)
-- [PayPing(#payping)
+- [PayPing](#payping)
 
 # Mellat
 ### Cumulative Dynamic Payment Request
