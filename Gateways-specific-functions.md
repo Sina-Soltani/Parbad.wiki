@@ -6,6 +6,7 @@ Gateways:
 - [Pay.ir](#payir)
 - [Sepehr](#sepehr)
 - [YekPay](#yekpay)
+- [PayPing(#payping)
 
 # Mellat
 ### Cumulative Dynamic Payment Request
@@ -89,6 +90,19 @@ var result = _onlinePayment.Request(invoice =>
           .SetYekPayData(yekPay => 
           {
              // payment details go here...
+          });
+});
+```
+
+# PayPing
+### Using the PayPing Gateway
+```csharp
+var result = _onlinePayment.Request(invoice =>
+{
+    invoice
+          .SetPayPingData(payPing => 
+          {
+             // optional
           });
 });
 ```
