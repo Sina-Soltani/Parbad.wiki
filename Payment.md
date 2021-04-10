@@ -176,9 +176,9 @@ public async Task<IActionResult> Verify()
 {
    var invoice = await _onlinePayment.FetchAsync();
 
-   // Check if the invoice is new or it's already processed before.
    if (invoice.Status != PaymentFetchResultStatus.ReadyForVerifying)
    {
+     // Check if the invoice is new or it's already processed before.
       var isAlreadyVerified = invoice.IsAlreadyVerified;
       return Content("The payment was not successful.");
    }
