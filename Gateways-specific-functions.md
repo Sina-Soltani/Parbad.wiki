@@ -2,6 +2,7 @@ Here you can see the specific functions of each gateway.
 
 Gateways:
 - [Mellat](#mellat)
+- [Parsian](#parsian)
 - [ZarinPal](#zarinpal)
 - [Pay.ir](#payir)
 - [Sepehr](#sepehr)
@@ -9,6 +10,21 @@ Gateways:
 - [PayPing](#payping)
 
 # Mellat
+
+### Set MobileNumber
+Sample:
+```csharp
+var result = _onlinePayment.Request(invoice =>
+{
+   invoice
+       //other invoice info...
+       .SetMellatMobileNumber("MobileNumber")
+       .SetGateway("Mellat")
+       // OR
+       .UseMellat();
+});
+```
+
 ### Cumulative Dynamic Payment Request
 
 Use the [Invoice Builder](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder) to create an invoice and then use the _AddMellatCumulativeAccount_ method for using Cumulative Dynamic Payment Request.
@@ -26,7 +42,28 @@ var result = _onlinePayment.Request(invoice =>
 
 **Note**: Maximum 10 accounts can be added.
 
-**Note**: You don't need to specify the Mellat Gateway by using the _UseGateway_ method. It will be done for you automatically.
+**Note**: By using the `AddMellatCumulativeAccount` method, you don't need to specify the Mellat Gateway by using the _UseGateway_ method. It will be done for you automatically.
+
+
+# Parsian
+
+### Set AdditionalData and Originator
+Sample:
+```csharp
+var result = _onlinePayment.Request(invoice =>
+{
+   invoice
+       //other invoice info...
+       .SetParsianAdditionalData(new ParsianGatewayAdditionalDataRequest
+       {
+          AdditionalData = "",
+          Originator = ""
+       })
+       .SetGateway("Parsian")
+       // OR
+       .UseParsian();
+});
+```
 
 # ZarinPal
 
