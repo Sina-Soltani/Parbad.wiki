@@ -47,6 +47,7 @@ The gateways names are:
 * PayIr
 * IdPay
 * YekPay
+* PayPing
 * ParbadVirtual
 
 **Note:** Gateway name is **NOT** case sensitive. "Mellat" = "mellat" = "MELLAT"
