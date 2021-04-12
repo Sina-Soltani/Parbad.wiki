@@ -16,6 +16,7 @@
   * [ASP.NET CORE](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Web/Parbad.Sample.AspNetCore)
   * [ASP.NET MVC](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Web/Parbad.Sample.Mvc)
   * [ASP.NET WebForms](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Web/Parbad.Sample.WebForm)
+  * [Angular](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Web/Parbad.Sample.Angular)
 * Storage
   * [EntityFramework Core](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Storage/Parbad.Sample.EntityFrameworkCore)
 
