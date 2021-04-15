@@ -27,7 +27,7 @@ To use the Virtual Gateway, first you need to configure it.
 ## Enabling the Virtual Gateway
 
 ### ASP.NET CORE
-Install the ASP.NET CORE package:
+Install the AspNetCore package:
 ```
 Install-Package Parbad.AspNetCore
 ```
