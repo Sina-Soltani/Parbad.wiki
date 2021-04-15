@@ -48,7 +48,7 @@ public void Configure(IApplicationBuilder app)
 ```
 
 ### ASP.NET MVC
-Install the ASP.NET MVC package:
+Install the MVC package:
 ```
 Install-Package Parbad.Mvc5
 ```
@@ -71,7 +71,7 @@ public void Configuration(IAppBuilder app)
 ```
 
 ### ASP.NET WebForms
-Install the ASP.NET WebForms package:
+Install the Owin package:
 ```
 Install-Package Parbad.Owin
 ```
