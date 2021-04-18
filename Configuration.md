@@ -15,9 +15,10 @@
    * [Using Cached Storages (Memory Cache, Distributed Cache)](#using-cached-storage)
    * [Using EntityFramework Core](#using-entityframework-core)
    * [Using Custom Storage](#using-a-custom-storage)
-5. [Parbad options](#parbad-options)
+5. [Options](#options)
    * [Messages](#messages)
    * [Enabling/Disabling the Logger](#enablingdisabling-the-logger)
+   * [Auto Tracking Number]()
 
 # General Configuration
 
@@ -389,7 +390,7 @@ Message | string | nvarchar(max)
 AdditionalData | string | nvarchar(max)
 PaymentId (Foreign Key) | long | bigint
 
-# Parbad options
+# Options
 
 ### Messages
 
@@ -407,5 +408,23 @@ PaymentId (Foreign Key) | long | bigint
 .ConfigureOptions(options =>
 {
    options.EnableLogging = true | false;
+});
+```
+
+### Auto Tracking Number
+Auto Increment Tracking Number Options
+```
+.ConfigureAutoIncrementTrackingNumberOptions(options => 
+{
+  options.MinimumValue = 1000;
+  options.Increment = 1;
+});
+```
+
+Auto Random Tracking Number Options
+```
+.ConfigureAutoRandomTrackingNumberOptions(options => 
+{
+  options.MinimumValue = 1000;
 });
 ```
