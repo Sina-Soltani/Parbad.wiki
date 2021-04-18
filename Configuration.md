@@ -18,7 +18,7 @@
 5. [Options](#options)
    * [Messages](#messages)
    * [Enabling/Disabling the Logger](#enablingdisabling-the-logger)
-   * [Auto Tracking Number]()
+   * [Auto Tracking Number](#auto-tracking-number)
 
 # General Configuration
 
