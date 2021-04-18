@@ -267,6 +267,7 @@ Distributed Cache usage:
 Note: Make sure that you already added a distributed cache provider such as Redis or SQL Server.
 
 ### Using EntityFramework Core
+[Sample](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Storage/Parbad.Sample.EntityFrameworkCore)
 
 By using the EntityFrameworkCore Storage you have the ability to save Parbad information inside your own database.
 You can also use many database providers such as SQL Server, Sqlite, MySql and so on.
@@ -335,6 +336,8 @@ Parbad database is **ONLY FOR INTERNAL OPERATIONS** like saving and loading the 
 You will get the important information such as Tracking Number, Amount and Transaction Code when you request a payment or verify a requested payment using the **Result** objects.
 
 ### Using a custom Storage
+
+[Sample](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Storage/Parbad.Sample.CustomStorage)
 
 If for any reasons you want to use your specific storage then you can implement the _IStorage_ interface as follows:
 ```csharp
