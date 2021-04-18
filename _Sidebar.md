@@ -19,6 +19,7 @@
   * [Angular](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Web/Parbad.Sample.Angular)
 * Storage
   * [EntityFramework Core](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Storage/Parbad.Sample.EntityFrameworkCore)
+  * [Custom Storage](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Storage/Parbad.Sample.CustomStorage)
 
 **Links**
 * [Contributing](https://github.com/Sina-Soltani/Parbad/blob/master/CONTRIBUTING.md)  
