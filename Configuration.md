@@ -394,7 +394,7 @@ PaymentId (Foreign Key) | long | bigint
 ### Auto Tracking Number
 Auto Increment Tracking Number Options
 ```
-.ConfigureAutoIncrementTrackingNumberOptions(options => 
+.ConfigureAutoIncrementTrackingNumber(options => 
 {
   options.MinimumValue = 1000;
   options.Increment = 1;
@@ -403,7 +403,7 @@ Auto Increment Tracking Number Options
 
 Auto Random Tracking Number Options
 ```
-.ConfigureAutoRandomTrackingNumberOptions(options => 
+.ConfigureAutoRandomTrackingNumber(options => 
 {
   options.MinimumValue = 1000;
 });
