@@ -4,7 +4,6 @@
    * [Using no Dependency Injection](#using-no-dependency-injection)
 2. [Gateways](#gateways)
    * [Adding an account](#adding-an-account)
-   * [Adding an account using IConfiguration (such as JSON files)](#adding-an-account-using-iconfiguration-such-as-json-files)
    * [Adding the accounts dynamically using a custom source (such as Database)](#adding-the-accounts-dynamically-using-a-custom-source)
    * [Adding multiple accounts](#adding-multiple-accounts)
 3. [Web Application Integration](#web-application-integration)
@@ -96,30 +95,6 @@ Example: Adding the Mellat gatway with an account
 })
 ```
 The `AddInMemory` method means you can add an account with static data.
-
-### Adding an account using IConfiguration (such as JSON files)
-
-A sample JSON file is something like this:
-```
-"Mellat": {
-    "TerminalId": 123,
-    "UserName": "MyUsername",
-    "UserPassword": "MyPassword"
-}
-```
-
-And use it as follows:
-```csharp
-.ConfigureGateways(gateways =>
-{
-   gateways
-        .AddMellat()
-        .WithAccounts(source =>
-        {
-           source.AddFromConfiguration(Configuration.GetSection("Section Name"));
-        });
-})
-```
 
 ### Adding the accounts dynamically using a custom source
 For adding the accounts using a source such as database or a service, you need to define a custom source and then add the accounts inside the source.
