@@ -15,7 +15,7 @@
    * [Using EntityFramework Core](#using-entityframework-core)
      * [Sample](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Storage/Parbad.Sample.EntityFrameworkCore)
    * [Using Custom Storage](#using-a-custom-storage)
-     * [Sample](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Storage/Parbad.Sample.CustomStorage)
+     * [Sample](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Storage/CustomStorage)
 5. [Options](#options)
    * [Messages](#messages)
    * [Enabling/Disabling the Logger](#enablingdisabling-the-logger)
@@ -312,7 +312,7 @@ You will get the important information such as Tracking Number, Amount and Trans
 
 ### Using a custom Storage
 
-[Sample](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Storage/Parbad.Sample.CustomStorage)
+[Sample](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Storage/CustomStorage)
 
 If for any reason you want to use your specific storage then you can implement the _IStorage_ interface as follows:
 
