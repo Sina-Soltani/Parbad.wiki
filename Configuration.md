@@ -316,7 +316,7 @@ You will get the important information such as Tracking Number, Amount and Trans
 
 If for any reason you want to use your specific storage then you can implement the _IStorage_ interface as follows:
 
-Note: If you want the Storage to be in a class library, you just need to install the [Parbad.Storage.Abstractions](https://www.nuget.org/packages/Parbad.Storage.Abstractions/) package.
+Note: If you want your Custom Storage to be in a class library, you just need to install the [Parbad.Storage.Abstractions](https://www.nuget.org/packages/Parbad.Storage.Abstractions/) package.
 
 ```csharp
 public class MyStorage : IStorage
