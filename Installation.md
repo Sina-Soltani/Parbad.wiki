@@ -13,6 +13,7 @@
   * [Pay.ir](#payir)
   * [IdPay.ir](#idpayir)
   * [YekPay](#yekpay)
+  * [PayPing](#payping)
 * Gateways developed by Developers
   * [Pardakht Novin (Eghtesad Novin)](https://www.nuget.org/packages/PardakhtNovin.Parbad.Gateway/)
 
@@ -127,4 +128,14 @@ Install-Package Parbad.Gateway.YekPay
 .NET CLI:
 ```
 dotnet add package Parbad.Gateway.YekPay
+```
+
+### [PayPing](https://www.nuget.org/packages/Parbad.Gateway.PayPing/)
+Nuget Package Manager:
+```
+Install-Package Parbad.Gateway.PayPing
+```
+.NET CLI:
+```
+dotnet add package Parbad.Gateway.PayPing
 ```
