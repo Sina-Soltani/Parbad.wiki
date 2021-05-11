@@ -290,14 +290,14 @@ dotnet add package Parbad.Storage.EntityFrameworkCore
 
 Open the Command Prompt (CMD) in your project's folder and run the following command:
 ```
-dotnet ef migrations add Migration1 -c ParbadDataContext
+dotnet ef migrations add <MigrationName> -c ParbadDataContext
 ```
 
 It will automatically add the Parbad Migrations in your project.
 
 If you prefer to have a separate folder for Parbad Migrations you can add an output parameter to the above command like so:
 ```
-dotnet ef migrations add Migration1 -c ParbadDataContext -o Parbad/Migrations
+dotnet ef migrations add <MigrationName> -c ParbadDataContext -o Parbad/Migrations
 ```
 
 **Step 4) Applying the Migrations on the database:**
