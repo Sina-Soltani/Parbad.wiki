@@ -19,7 +19,7 @@ var result = _onlinePayment.Request(invoice =>
           .SetTrackingNumber(123)
           .SetAmount(25000)
           .SetCallbackUrl("http://www.mywebsite.com/foo/bar/")
-          .SetGateway("Mellat");
+          .SetGateway("Mellat"); // Gateway name is NOT case sensitive. "Mellat" = "mellat" = "MELLAT"
 
         // OR
 
@@ -41,8 +41,6 @@ The gateways names are:
 * YekPay
 * ParbadVirtual
 * PayPing
-
-**Note:** Gateway name is **not** case sensitive. "Mellat" = "mellat" = "MELLAT"
 
 ### Using Auto Increment Tracking Number
 
