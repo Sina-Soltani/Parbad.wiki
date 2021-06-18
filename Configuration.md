@@ -102,14 +102,14 @@ For adding the accounts using a source such as database or a service, you need t
 This is an example of adding multiple gateways accounts using a service. You can define a source by implemeting the `IGatewayAccountSource` interface like so:
 
 ```csharp
-public class GatewaysSource : 
+public class GatewaysAccounts : 
    IGatewayAccountSource<MellatGatewayAccount>,
    IGatewayAccountSource<ParsianGatewayAccount>,
    IGatewayAccountSource<SamanGatewayAccount>
 {
     private readonly IYourSettingsService _settingsService;
 
-    public GatewaysSource(IYourSettingsService settingsService)
+    public GatewaysAccounts(IYourSettingsService settingsService)
     {
         _settingsService = settingsService;
     }
@@ -156,7 +156,7 @@ Then all you need to do is to tell Parbad about your custom source as follows:
 {
    gateways
         .AddMellat()
-        .WithAccounts(source => source.Add<GatewaysSource>(ServiceLifetime.Transient));
+        .WithAccounts(source => source.Add<GatewaysAccounts>(ServiceLifetime.Transient));
 
    // other gateways...
 })
