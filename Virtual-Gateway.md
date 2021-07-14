@@ -19,10 +19,10 @@ To use the Virtual Gateway, first you need to configure it.
            {
               gateways
                    .AddParbadVirtual()
-                   .WithOptions(options => options.GatewayPath = "/MyVirtualGateway");
+                   .WithOptions(options => options.GatewayPath = "/WriteAPathHere");
            })
 ```
-**Note**: Make sure that the _GatewayPath_ starts with a "/".
+**Note**: Make sure that the _GatewayPath_ starts with a "/". Example: `/MyVirtualGateway`
 
 ## Enabling the Virtual Gateway
 
