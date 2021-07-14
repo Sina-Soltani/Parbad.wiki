@@ -108,4 +108,4 @@ if (result.IsSucceed)
 }
 ```
 
-Parbad will redirect the client to Virtual Gateway.
+Parbad will redirect the client to the Virtual Gateway.
