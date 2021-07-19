@@ -208,7 +208,7 @@ Storage is a place where Parbad saves and loads the payment information to proce
 
 ### Why Storage is needed?
 * Auto-Prevent from double or multiple processing of a payment
-* Auto State Handling (Requested, Ready For Payment, Ready For Verifying, Paid, Refunded, Failed)
+* Auto State Handling (States are: Requested, Ready For Payment, Ready For Verifying, Paid, Refunded, Failed)
 * Auto Tracking Number Management
 
 You can configure the storage by:
