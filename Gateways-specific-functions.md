@@ -11,14 +11,14 @@ Gateways:
 
 # Mellat
 
-### Set MobileNumber
+### Set additional data
 Sample:
 ```csharp
 var result = _onlinePayment.Request(invoice =>
 {
    invoice
        //other invoice info...
-       .SetMellatMobileNumber("MobileNumber")
+       .SetMellatAdditionalData(...)
        .SetGateway("Mellat")
        // OR
        .UseMellat();
