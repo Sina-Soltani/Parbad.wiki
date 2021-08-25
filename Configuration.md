@@ -62,15 +62,16 @@ So you can inject the **IOnlinePayment** interface wherever you need.
 ```csharp
 public void Configuration(IAppBuilder app)
 {
-   var parbadBuilder = ParbadBuilder.CreateDefaultBuilder()
+   var onlinePaymentAccessor = ParbadBuilder.CreateDefaultBuilder()
                                   //.configuration...
                                   //.configuration...
                                   //.configuration...
                                     .Build();
 }
 ```
-Note: It's important to call the **Build** method for using the static class **StaticOnlinePayment**.
-You can now use the StaticOnlinePayment class wherever you need.
+The `onlinePaymentAccessor' object is an instance of `IOnlinePaymentAccessor` which gives you the ability to work with the `IOnlinePayment` interface.
+Note: It's important to call the **Build** method for using the static **StaticOnlinePayment** class.
+You can now use the StaticOnlinePayment class wherever you need. For example in projects that don't have any Dependency Injection.
 
 # Gateways
 
