@@ -69,7 +69,7 @@ public void Configuration(IAppBuilder app)
                                     .Build();
 }
 ```
-The `onlinePaymentAccessor' object is an instance of `IOnlinePaymentAccessor` which gives you the ability to work with the `IOnlinePayment` interface.
+The `onlinePaymentAccessor` object is an instance of `IOnlinePaymentAccessor` which gives you the ability to work with the `IOnlinePayment` interface.
 Note: It's important to call the **Build** method for using the static **StaticOnlinePayment** class.
 You can now use the StaticOnlinePayment class wherever you need. For example in projects that don't have any Dependency Injection.
 
