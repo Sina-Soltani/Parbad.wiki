@@ -4,6 +4,7 @@ The Invoice Builder helps you to create and customize an invoice.
 * [Using Auto Increment Tracking Number](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder#using-auto-increment-tracking-number)
 * [Using Auto Random Tracking Number](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder#using-auto-random-tracking-number)
 * [Requesting a payment with a specific account](https://github.com/Sina-Soltani/Parbad/wiki/Invoice-Builder#requesting-a-payment-with-a-specific-account)
+* [Gateways Specific Functions](https://github.com/Sina-Soltani/Parbad/wiki/Gateways-specific-functions)
 
 ### Requesting a payment
 
