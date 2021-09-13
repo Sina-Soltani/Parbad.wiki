@@ -19,6 +19,7 @@ var result = _onlinePayment.Request(invoice =>
    invoice
        //other invoice info...
        .SetMellatAdditionalData(...)
+
        .SetGateway("Mellat")
        // OR
        .UseMellat();
@@ -59,6 +60,7 @@ var result = _onlinePayment.Request(invoice =>
           AdditionalData = "",
           Originator = ""
        })
+
        .SetGateway("Parsian")
        // OR
        .UseParsian();
@@ -93,8 +95,12 @@ Note: MerchantID is not important if the Sandbox mode is true.
 var result = _onlinePayment.RequestAsync(invoice => 
 {
    invoice
-      .  // other invoice info
+      // other invoice info
       .SetZarinPalData("<Description>");
+
+      .SetGateway("ZarinPal")
+      // OR
+      .UseZarinPal();
 })
 ```
 
@@ -127,7 +133,11 @@ var result = _onlinePayment.Request(invoice =>
           .SetYekPayData(yekPay => 
           {
              // payment details go here...
-          });
+          })
+
+          .SetGateway("YekPay")
+          // OR
+          .UseYekPay();
 });
 ```
 
@@ -141,5 +151,9 @@ var result = _onlinePayment.Request(invoice =>
           {
              // optional
           });
+
+          .SetGateway("PayPing")
+          // OR
+          .UsePayPing();
 });
 ```
