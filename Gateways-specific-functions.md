@@ -105,6 +105,16 @@ var result = _onlinePayment.RequestAsync(invoice =>
 ```
 
 # Pay.ir
+
+### Set Request Additional Data
+```c#
+var result = _onlinePayment.RequestAsync(invoice => 
+{
+   invoice
+      .SetPayIrAdditionalData(...);
+})
+```
+
 ### Getting the additional data
 To get the FactorNumber, Mobile, Description and CardNumber do like so:
 
