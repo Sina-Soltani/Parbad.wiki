@@ -14,8 +14,6 @@
   * [IdPay.ir](#idpayir)
   * [YekPay](#yekpay)
   * [PayPing](#payping)
-* Gateways developed by Developers
-  * [Pardakht Novin (Eghtesad Novin)](https://www.nuget.org/packages/PardakhtNovin.Parbad.Gateway/)
 
 ## [Main Package](https://www.nuget.org/packages/Parbad/)
 Including Mellat, Asan Pardakht, Melli, Saman, Parsian, Pasargad and Iran Kish gateways.
