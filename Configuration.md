@@ -390,7 +390,7 @@ PaymentId (Foreign Key) | long | bigint
 ```
 
 ### Enabling/Disabling the Logger
-
+Parbad uses the [ILogger](https://www.nuget.org/packages/Microsoft.Extensions.Logging.Abstractions/) interface to log the operations.
 ```c#
 .ConfigureOptions(options =>
 {
