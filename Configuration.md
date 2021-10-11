@@ -233,6 +233,7 @@ Memory Cache usage:
 ```csharp
 .ConfigureStorage(builder => builder.UseMemoryCache());
 ```
+With this settings, Parbad will use the `IMemoryCache` interface to save/load the payment data.
 
 **Note**: `MemoryCache` is a suitable Storage for testing and developing your applications. But it's not stable and you shouldn't use it for production.
 
