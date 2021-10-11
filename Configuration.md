@@ -243,7 +243,7 @@ Distributed Cache usage:
 ```
 With this setting, Parbad will use the `IDistributedCache` interface to save/load the payment data.
 
-Note: Make sure that you already added a distributed cache provider such as Redis or SQL Server.
+Note: Make sure that you already added a distributed cache provider such as [Redis](https://www.nuget.org/packages/Microsoft.Extensions.Caching.StackExchangeRedis/6.0.0-rc.1.21452.15) or [SQL Server](https://www.nuget.org/packages/Microsoft.Extensions.Caching.SqlServer/6.0.0-rc.1.21452.15).
 
 ### Using EntityFramework Core
 [Sample](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Storage/Parbad.Sample.EntityFrameworkCore)
