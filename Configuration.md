@@ -233,7 +233,7 @@ Memory Cache usage:
 ```csharp
 .ConfigureStorage(builder => builder.UseMemoryCache());
 ```
-With this settings, Parbad will use the `IMemoryCache` interface to save/load the payment data.
+With this setting, Parbad will use the `IMemoryCache` interface to save/load the payment data.
 
 **Note**: `MemoryCache` is a suitable Storage for testing and developing your applications. But it's not stable and you shouldn't use it for production.
 
@@ -241,7 +241,7 @@ Distributed Cache usage:
 ```csharp
 .ConfigureStorage(builder => builder.UseDistributedCache());
 ```
-With this settings, Parbad will use the `IDistributedCache` interface to save/load the payment data.
+With this setting, Parbad will use the `IDistributedCache` interface to save/load the payment data.
 
 Note: Make sure that you already added a distributed cache provider such as Redis or SQL Server.
 
