@@ -268,11 +268,11 @@ dotnet add package Parbad.Storage.EntityFrameworkCore
 {
    builder.UseEfCore(options => 
    {
-      // Example: Using SQL Server
+      // Example 1: Using SQL Server
       var assemblyName = typeof(Startup).Assembly.GetName().Name;
       options.ConfigureDbContext = db => db.UseSqlServer("Your Connection String", sql => sql.MigrationsAssembly(assemblyName));
 
-      // If you prefer to have a separate MigrationHistory table for Parbad, you can change the above line to this:
+      // Example 2: If you prefer to have a separate MigrationHistory table for Parbad, you can change the above line to this:
       options.ConfigureDbContext = db => db.UseSqlServer("Your Connection String", sql =>
       {
          sql.MigrationsAssembly(assemblyName);
