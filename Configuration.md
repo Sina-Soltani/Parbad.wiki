@@ -240,6 +240,8 @@ Distributed Cache usage:
 ```csharp
 .ConfigureStorage(builder => builder.UseDistributedCache());
 ```
+With this settings, Parbad will use the `IDistributedCache` interface to save/load the payment data.
+
 Note: Make sure that you already added a distributed cache provider such as Redis or SQL Server.
 
 ### Using EntityFramework Core
