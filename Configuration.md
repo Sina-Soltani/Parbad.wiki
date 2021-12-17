@@ -29,7 +29,7 @@
 ```csharp
 public void ConfigureServices(IServiceCollection services)
 {
-   services.AddMvc();
+   services.AddControllers();
 
    services.AddParbad()
          //.configuration...
