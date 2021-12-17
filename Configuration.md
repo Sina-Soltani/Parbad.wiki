@@ -5,7 +5,7 @@
 2. [Gateways](#gateways)
    * [Adding an account](#adding-an-account)
    * [Adding the accounts dynamically using a custom source (such as Database)](#adding-the-accounts-dynamically-using-a-custom-source)
-   * [Adding multiple accounts](#adding-multiple-accounts)
+   * [Adding multiple accounts for a Gateway](#adding-multiple-accounts-for-a-gateway)
 3. [Web Application Integration](#web-application-integration)
    * [ASP.NET CORE](#aspnet-core)
    * [ASP.NET MVC & ASP.NET WebForms](#aspnet-mvc--aspnet-webforms)
@@ -163,7 +163,7 @@ Then all you need to do is to tell Parbad about your custom source as follows:
 })
 ```
 
-### Adding multiple accounts
+### Adding multiple accounts for a Gateway
 ```csharp
 .ConfigureGateways(gateways =>
 {
