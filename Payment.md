@@ -169,6 +169,7 @@ public async Task<IActionResult> Pay()
     }
 }
 ```
+See the complete [Angular Sample](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Web/Parbad.Sample.Angular) for more information.
 
 ## Verifying a payment
 When clients return from gateways, you need to check whether they have paid or not.
