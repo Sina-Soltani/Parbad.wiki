@@ -5,6 +5,7 @@
   * [APIs and Client-Side Applications](#apis-and-client-side-applications)
 * [Verifying a payment](#verifying-a-payment)
 * [Refunding a payment](#refunding-a-payment)
+* [Samples](https://github.com/Sina-Soltani/Parbad.Samples)
 
 Before starting, depends on your application choose either IOnlinePayment interface or StaticOnlinePayment class.
 [Learn more](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#general-configuration)
