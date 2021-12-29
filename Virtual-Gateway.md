@@ -11,7 +11,7 @@ In another word, you don't need to have a real bank account to test your applica
 * [Usage](https://github.com/Sina-Soltani/Parbad/wiki/Virtual-Gateway#usage)
 
 ## Configuration
-To use the Virtual Gateway, first you need to configure it.
+To use the Virtual Gateway, you need to add it to the list of gateways and configure it.
 
 ```csharp
    services.AddParbad()
