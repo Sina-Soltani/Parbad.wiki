@@ -95,7 +95,7 @@ Example: Adding the Mellat gateway with an account
         });
 })
 ```
-The `AddInMemory` method means you can add an account with static data.
+The `AddInMemory` method saves the gateway's data in your server's RAM.
 
 ### Adding the accounts dynamically using a custom source
 For adding the accounts using a source such as database or a service, you need to define a custom source and then add the accounts inside the source.
