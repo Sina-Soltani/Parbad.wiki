@@ -1,4 +1,4 @@
-### These 6 steps are everything you need to do to setup and use Parbad
+### These 6 steps are everything you need to setup and use Parbad
 
 1. [Install Parbad main package and any other packages you need](https://github.com/Sina-Soltani/Parbad/wiki/Installation)
 2. [Depend on your web application type, install one of the Web Integration packages](https://github.com/Sina-Soltani/Parbad/wiki/Installation#web-integration)
