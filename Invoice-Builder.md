@@ -60,7 +60,7 @@ var result = _onlinePayment.Request(invoice =>
     invoice.UseAutoRandomTrackingNumber();
 });
 ```
-It generates automatically a new tracking number which is an Int64 number.
+It generates randomly a tracking number which doesn't exist in Parbad Storage.
 
 ### Requesting a payment with a specific account
 ```csharp
