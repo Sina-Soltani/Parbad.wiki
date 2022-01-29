@@ -78,7 +78,7 @@ Note: It's important to call the **Build** method for using the static **StaticO
 ### Adding an account
 Add the gateway you want with its accounts as follows:
 
-Example: Adding the Mellat gatway with an account
+Example: Adding the Mellat gateway with an account
 ```csharp
 .ConfigureGateways(gateways =>
 {
