@@ -48,7 +48,7 @@ The gateways names are:
 ```csharp
 var result = _onlinePayment.Request(invoice =>
 {
-    invoice.UseAutoIncrementTrackingNumber()
+    invoice.UseAutoIncrementTrackingNumber();
 });
 ```
 It generates automatically a new tracking number which is one unit greater than the latest number.
@@ -57,7 +57,7 @@ It generates automatically a new tracking number which is one unit greater than 
 ```csharp
 var result = _onlinePayment.Request(invoice =>
 {
-    invoice.UseAutoRandomTrackingNumber()
+    invoice.UseAutoRandomTrackingNumber();
 });
 ```
 It generates automatically a new tracking number which is an Int64 number.
