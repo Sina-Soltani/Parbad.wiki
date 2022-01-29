@@ -98,7 +98,7 @@ Example: Adding the Mellat gateway with an account
 The `AddInMemory` method saves the gateway's data in your server's RAM.
 
 ### Adding the accounts dynamically using a custom source
-For adding the accounts using a source such as database or a service, you need to define a custom source and then add the accounts inside the source.
+For adding the accounts using a source such as database or an external service, you need to define a custom source and then add the accounts inside the source.
 
 This is an example of adding multiple gateways accounts using a service. You can define a source by implemeting the `IGatewayAccountSource` interface like so:
 
