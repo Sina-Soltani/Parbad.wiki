@@ -8,6 +8,7 @@ Gateways:
 - [Sepehr](#sepehr)
 - [YekPay](#yekpay)
 - [PayPing](#payping)
+- [Zibal](#zibal)
 
 # Mellat
 
@@ -165,5 +166,22 @@ var result = _onlinePayment.Request(invoice =>
           .SetGateway("PayPing")
           // OR
           .UsePayPing();
+});
+```
+
+# Zibal
+### Using the Zibal Gateway
+```csharp
+var result = _onlinePayment.Request(invoice =>
+{
+    invoice
+          .SetZibalData(new ZibalRequest
+          {
+             // optional Zibal data
+          })
+
+          .SetGateway("Zibal")
+          // OR
+          .UseZibal();
 });
 ```
