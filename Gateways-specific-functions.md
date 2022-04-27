@@ -39,6 +39,10 @@ var result = _onlinePayment.Request(invoice =>
        //other info...
        .SetAmount(50000)
        .AddMellatCumulativeAccount(<SUB SERVICE ID>, <AMOUNT>);
+
+       .SetGateway("Mellat")
+       // OR
+       .UseMellat();
 });
 ```
 
