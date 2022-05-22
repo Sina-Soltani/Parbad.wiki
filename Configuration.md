@@ -211,7 +211,7 @@ Storage is a place where Parbad saves and loads the payment information to proce
 * Auto-Prevent from double or multiple processing of a payment
 * Auto State Handling (States are: Requested, Ready For Payment, Ready For Verifying, Paid, Refunded, Failed)
 * Auto Tracking Number Management
-* No need to prepare and give any data by fetching and verifying.
+* No need to prepare and give any data by `Fetching` and `Verifying`.
 
 You can configure the storage by:
 * Using the pre-defined storages.
