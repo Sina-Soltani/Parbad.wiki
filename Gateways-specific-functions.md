@@ -91,7 +91,7 @@ var result = _onlinePayment.Request(invoice =>
         });
 })
 ```
-Note: MerchantID is not important if the Sandbox mode is true.
+Note: Set a random value for the `MerchantId` such as `test` if you want to work with the Sandbox option enabled.
 
 
 ### Making a request
