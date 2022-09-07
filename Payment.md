@@ -191,12 +191,20 @@ public async Task<IActionResult> Verify()
    {
       var cancelResult = await _onlinePayment.CancelAsync(invoice, cancellationReason: "Sorry, We have no more products to sell.");
 
-      return View("CancelResult", cancelResult);
+      return Content("Order failed.");
    }
 
    var verifyResult = await _onlinePayment.VerifyAsync(invoice);
 
-   return View(verifyResult);
+   // checking if the status of the verification method
+   if (verifyResult.Status != PaymentVerifyResultStatus.Succeed)
+   {
+      // checking if the payment is already verfied
+      var isAlreadyVerified = verifyResult.Status == PaymentVerifyResultStatus.AlreadyVerified;
+      return Content("The payment is already verified before.");
+   }
+
+   return Content("The payment was successful");
 }
 ```
 
