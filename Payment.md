@@ -196,7 +196,7 @@ public async Task<IActionResult> Verify()
 
    var verifyResult = await _onlinePayment.VerifyAsync(invoice);
 
-   // checking if the status of the verification method
+   // checking the status of the verification method
    if (verifyResult.Status != PaymentVerifyResultStatus.Succeed)
    {
       // checking if the payment is already verfied
