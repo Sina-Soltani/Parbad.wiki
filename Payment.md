@@ -182,6 +182,7 @@ public async Task<IActionResult> Verify()
    if (invoice.Status != PaymentFetchResultStatus.ReadyForVerifying)
    {
      // Check if the invoice is new or it's already processed before.
+      var isAlreadyVerified = invoice.Status == PaymentFetchResultStatus.AlreadyProcessed;
       var isAlreadyVerified = invoice.IsAlreadyVerified;
       return Content("The payment was not successful.");
    }
