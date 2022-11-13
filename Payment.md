@@ -175,6 +175,7 @@ See the complete [Angular Sample](https://github.com/Sina-Soltani/Parbad.Samples
 When clients return from gateways, you need to check whether they have paid or not.
 
 ```csharp
+[HttpGet, HttpPost]
 public async Task<IActionResult> Verify()
 {
    var invoice = await _onlinePayment.FetchAsync();
