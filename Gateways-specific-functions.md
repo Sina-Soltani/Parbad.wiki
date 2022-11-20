@@ -1,14 +1,15 @@
 Here you can see the specific functions of each gateway.
 
 Gateways:
-- [Mellat](#mellat)
-- [Parsian](#parsian)
-- [ZarinPal](#zarinpal)
-- [Pay.ir](#payir)
-- [Sepehr](#sepehr)
-- [YekPay](#yekpay)
-- [PayPing](#payping)
-- [Zibal](#zibal)
+* [Mellat](#mellat)
+* [Parsian](#parsian)
+* [ZarinPal](#zarinpal)
+* [Pay.ir](#payir)
+* [Sepehr](#sepehr)
+* [YekPay](#yekpay)
+* [PayPing](#payping)
+* [Zibal](#zibal)
+* [IdPay](#idpay)
 
 # Mellat
 
@@ -187,5 +188,22 @@ var result = _onlinePayment.Request(invoice =>
           .SetGateway("Zibal")
           // OR
           .UseZibal();
+});
+```
+
+# ID Pay
+### Using the ID Pay Gateway
+```csharp
+var result = _onlinePayment.Request(invoice =>
+{
+    invoice
+          .SetIdPayData(new ...
+          {
+             // optional data
+          })
+
+          .SetGateway("IdPay")
+          // OR
+          .UseIdPay();
 });
 ```
