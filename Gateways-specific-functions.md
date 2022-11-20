@@ -9,7 +9,7 @@ Gateways:
 * [YekPay](#yekpay)
 * [PayPing](#payping)
 * [Zibal](#zibal)
-* [IdPay](#idpay)
+* [IdPay](#id-pay)
 
 # Mellat
 
