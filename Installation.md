@@ -7,7 +7,7 @@
   * [Memory Cache and Distributed Cache](#memory-cache-and-distributed-cache)
   * [EntityFramework CORE](#entityframework-core)
 * [Gateways](#gateways)
-  * [Mellat, Melli, Saman, Parsian, Pasargad, Iran Kish, Asan Pardakht](#mellat-melli-saman-parsian-pasargad-iran-kish-asan-pardakht)
+  * [Mellat, Melli, Saman, Parsian, Pasargad, Asan Pardakht](#mellat-melli-saman-parsian-pasargad-asan-pardakht)
   * [Sepehr](#sepehr)
   * [ZarinPal](#zarinpal)
   * [Pay.ir](#payir)
@@ -16,7 +16,7 @@
   * [PayPing](#payping)
 
 ## [Main Package](https://www.nuget.org/packages/Parbad/)
-Including Mellat, Asan Pardakht, Melli, Saman, Parsian, Pasargad and Iran Kish gateways.
+Including Mellat, Asan Pardakht, Melli, Saman, Parsian, Pasargad gateways.
 
 Nuget Package Manager:
 ```
@@ -136,4 +136,14 @@ Install-Package Parbad.Gateway.PayPing
 .NET CLI:
 ```
 dotnet add package Parbad.Gateway.PayPing
+```
+
+### [IranKish](https://www.nuget.org/packages/Parbad.Gateway.IranKish/)
+Nuget Package Manager:
+```
+Install-Package Parbad.Gateway.IranKish
+```
+.NET CLI:
+```
+dotnet add package Parbad.Gateway.IranKish
 ```
