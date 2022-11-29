@@ -14,6 +14,7 @@
   * [IdPay.ir](#idpayir)
   * [YekPay](#yekpay)
   * [PayPing](#payping)
+  * [IranKish](#iran-kish)
 
 ## [Main Package](https://www.nuget.org/packages/Parbad/)
 Including Mellat, Asan Pardakht, Melli, Saman, Parsian, Pasargad gateways.
