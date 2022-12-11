@@ -20,15 +20,14 @@ You can also use the [Invoice Builder](https://github.com/Sina-Soltani/Parbad/wi
 ```csharp
 var result = _onlinePayment.Request(invoice =>
 {
-    invoice
-          .SetTrackingNumber(<TRACKING NUMBER>)
-          .SetAmount(<AMOUNT>)
-          .SetCallbackUrl("<CALLBACK URL>")
-          .SetGateway("<GATEWAY NAME>");
+    invoice.SetTrackingNumber(<TRACKING NUMBER>)
+           .SetAmount(<AMOUNT>)
+           .SetCallbackUrl("<CALLBACK URL>")
+           .SetGateway("<GATEWAY NAME>");
 
         // Or use a gateway directly
 
-          .UseMellat();
+           .UseMellat();
 });
 ```
 * Tracking Number: A unique number for each request.
