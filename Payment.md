@@ -1,8 +1,12 @@
 * [Requesting a payment](#requesting-a-payment)
   * [ASP.NET CORE](#aspnet-CORE)
+    * [Sample Project](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Web/Parbad.Sample.AspNetCore)
   * [ASP.NET MVC](#aspnet-mvc)
+    * [Sample Project](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Web/Parbad.Sample.Mvc)
   * [ASP.NET WebForms](#aspnet-webforms)
+    * [Sample Project](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Web/Parbad.Sample.WebForm)
   * [APIs and Client-Side Applications](#apis-and-client-side-applications)
+    * [Sample Project](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Web/Parbad.Sample.Angular)
 * [Verifying a payment](#verifying-a-payment)
 * [Refunding a payment](#refunding-a-payment)
 * [Samples](https://github.com/Sina-Soltani/Parbad.Samples)
@@ -84,6 +88,7 @@ public async Task<IActionResult> Pay()
     }
 }
 ```
+[ASP.NET Core Sample Project](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Web/Parbad.Sample.AspNetCore)
 
 #### ASP.NET MVC
 ```csharp
@@ -113,6 +118,7 @@ public async Task<ActionResult> Pay()
     }
 }
 ```
+[ASP.NET MVC Sample Project](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Web/Parbad.Sample.Mvc)
 
 #### ASP.NET WebForms
 ```csharp
@@ -136,6 +142,8 @@ protected async void BtnPay_Click(object sender, EventArgs e)
     }
 }
 ```
+
+[ASP.NET WebForms Sample Project](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Web/Parbad.Sample.WebForm)
 
 #### APIs and Client-Side Applications
 For APIs and Client-Side applications such as Angular, React, Ajax and so on you can send the `Descriptor` to the client.
@@ -168,7 +176,7 @@ public async Task<IActionResult> Pay()
     }
 }
 ```
-See the complete [Angular Sample](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Web/Parbad.Sample.Angular) for more information.
+[Angular Sample Project](https://github.com/Sina-Soltani/Parbad.Samples/tree/master/Web/Parbad.Sample.Angular)
 
 ## Verifying a payment
 When clients return from gateways, you need to check whether they have paid or not.
