@@ -213,6 +213,10 @@ Storage is a place where Parbad saves and loads the payment information to proce
 * Auto Tracking Number Management
 * No need to prepare and give any data when `Fetching` or `Verifying`.
 
+**Note:**
+Parbad database is **ONLY FOR INTERNAL OPERATIONS** like saving and loading the payment information.
+You will get the important information such as Tracking Number, Amount and Transaction Code when you request a payment or verify a requested payment using the **Result** objects.
+
 You can configure the storage by:
 * Using the pre-defined storages.
     * [Memory Cache and Distributed Cache](https://github.com/Sina-Soltani/Parbad/wiki/Configuration#using-cached-storage)
@@ -310,10 +314,6 @@ dotnet ef migrations add <MigrationName> -c ParbadDataContext -o Parbad/Migratio
 ```
 dotnet ef database update -c ParbadDataContext
 ```
-
-**Note:**
-Parbad database is **ONLY FOR INTERNAL OPERATIONS** like saving and loading the payment information.
-You will get the important information such as Tracking Number, Amount and Transaction Code when you request a payment or verify a requested payment using the **Result** objects.
 
 ### Using a custom Storage
 
