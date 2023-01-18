@@ -100,7 +100,7 @@ The `AddInMemory` method saves the gateway's data in your server's RAM.
 ### Adding the accounts dynamically using a custom source
 For adding the accounts using a source such as database or an external service, you need to define a custom source and then add the accounts inside the source.
 
-**Note:** After reading/adding the gateway accounts, they will not be saved anywhere and everytime a payment is being requested or verified, Parbad will ask your `Custom Source` to get the accounts.
+**Note:** After reading/adding the gateway accounts, they will not be saved anywhere and everytime a payment is being requested or verified, Parbad will ask your `Custom Source` to read/add the accounts again and again. This gives you the ability to use specific accounts each time a payment must be processed.
 
 This is an example of adding multiple gateways accounts using a service. You can define a source by implemeting the `IGatewayAccountSource` interface like so:
 
