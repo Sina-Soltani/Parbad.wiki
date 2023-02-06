@@ -76,7 +76,7 @@ dotnet add package Parbad.Storage.EntityFrameworkCore
 ```
 
 ## Gateways
-### Mellat, Melli, Saman, Parsian, Pasargad, Iran Kish, Asan Pardakht
+### Mellat, Melli, Saman, Parsian, Pasargad, Asan Pardakht
 The above gateways are included inside the main [Parbad](https://www.nuget.org/packages/Parbad/) package.
 
 ### [Sepehr](https://www.nuget.org/packages/Parbad.Gateway.Sepehr/)
