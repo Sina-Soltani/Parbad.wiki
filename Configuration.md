@@ -78,7 +78,7 @@ Note: It's important to call the **Build** method for using the static **StaticO
 ### Adding an account
 Add the gateway you want with its accounts as follows:
 
-Example: Adding the Mellat gateway with an account
+Example: Adding Mellat gateway with an account
 ```csharp
 .ConfigureGateways(gateways =>
 {
@@ -100,9 +100,9 @@ The `AddInMemory` method saves the gateway's data in your server's RAM.
 ### Adding the accounts dynamically using a custom source
 For adding the accounts using a source such as database or an external service, you need to define a custom source and then add the accounts inside the source.
 
-**Note:** After reading/adding the gateway accounts, they will not be saved anywhere and everytime a payment is being requested or verified, Parbad will ask your `Custom Source` to read/add the accounts again and again. This gives you the ability to use specific accounts each time a payment must be processed.
+**Note:** After reading/adding the gateway accounts, they will not be saved anywhere and every time a payment is being requested or verified, Parbad will ask your `Custom Source` to read/add the accounts again and again. This gives you the ability to use specific accounts each time a payment must be processed.
 
-This is an example of adding multiple gateways accounts using a service. You can define a source by implemeting the `IGatewayAccountSource` interface like so:
+This is an example of adding multiple gateways accounts. You can define a source by implementing the `IGatewayAccountSource` interface like so:
 
 ```csharp
 public class GatewaysAccounts : 
@@ -145,7 +145,7 @@ public class GatewaysAccounts :
 
         accounts.Add(new SamanGatewayAccount
         {
-           MerchantId = settings.MerchantId,
+           MerchantId = settings.TerminalId,
            Password = settings.Password
         });
     }
@@ -153,7 +153,7 @@ public class GatewaysAccounts :
 ```
 Note: As you see, you can also inject the services that you need inside your source. The injected services (IYourSettingsService in the above example) must be registered using your DI library before. Otherwise Parbad cannot create the source.
 
-Then all you need to do is to tell Parbad about your custom source as follows:
+After that, all you need to do is telling Parbad about your custom source as follows:
 ```csharp
 .ConfigureGateways(gateways =>
 {
