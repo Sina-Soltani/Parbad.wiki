@@ -1,7 +1,10 @@
 The Virtual Gateway is a simple internal gateway that simulates the online payment process, which helps the application development and testing.
 In another word, you don't need to have a real bank account to test your application.
 
-![Virtual Gateway](https://github.com/Sina-Soltani/Parbad/blob/master/images/ParbadVirtualGateway.v2.png)
+![Virtual Gateway Payment](https://github.com/user-attachments/assets/c028b0ba-a316-4b94-ba7d-2fd919ee41d2)
+
+![Virtual Gateway Result](https://github.com/user-attachments/assets/9b2f9af4-8757-4b78-8f74-d63ec3d5bf2c)
+
 
 * [Configuration](https://github.com/Sina-Soltani/Parbad/wiki/Virtual-Gateway#configuration)
 * [Enabling the Virtual Gateway](https://github.com/Sina-Soltani/Parbad/wiki/Virtual-Gateway#enabling-the-virtual-gateway)
