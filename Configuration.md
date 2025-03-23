@@ -20,6 +20,7 @@
    * [Messages](#messages)
    * [Enabling/Disabling the Logger](#enablingdisabling-the-logger)
    * [Auto Tracking Number](#auto-tracking-number)
+   * [Nonce - Content-Security-Policy](#nonce---content-security-policy)
 
 # General Configuration
 
