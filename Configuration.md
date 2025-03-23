@@ -410,3 +410,14 @@ Auto Random Tracking Number Options
   options.MinimumValue = 1000;
 });
 ```
+
+### Nonce - Content Security Policy
+In case you have enabled Nonce as Content-Security-Policy in your web application, you must then also tell Parbad how to get Nonce, so that Parbad can use it when redirecting clients to gateways, and also when showing the Virtual Gateway.
+
+To do this, you can use `NonceFactory` in `ParbadOptions` class like so:
+```c#
+.ConfigureOptions(options =>
+{
+   options.NonceFactory = httpContext => <your implementation goes here>
+})
+```
